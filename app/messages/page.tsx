@@ -91,6 +91,7 @@ type MessageRow = {
   body: string | null;
   created_at: string;
   is_read?: boolean | null;
+  read_at?: string | null;
   message_type?: "text" | "image" | null;
   image_path?: string | null;
   image_mime_type?: string | null;
@@ -236,7 +237,7 @@ const parachatSignedImageUrlCache = new Map<
 >();
 
 const DIRECT_MESSAGE_SELECT =
-  "id, conversation_id, sender_id, body, created_at, is_read, message_type, image_path, image_mime_type, image_size_bytes, image_width, image_height";
+  "id, conversation_id, sender_id, body, created_at, is_read, read_at, message_type, image_path, image_mime_type, image_size_bytes, image_width, image_height";
 
 function isImageMessage(message?: MessageRow | null) {
   return Boolean(message?.message_type === "image" || message?.image_path);
@@ -1309,6 +1310,19 @@ function MessagesPage() {
     );
   }, [acceptedFriendIds, activeConversationId, blockedUserIds, conversations]);
 
+  const latestOutgoingMessage = [...messages].reverse().find(
+    (message) =>
+      message.conversation_id === activeConversationId &&
+      message.sender_id === viewerId
+  );
+
+  const latestReadMessage = [...messages].reverse().find(
+    (message) =>
+      message.conversation_id === activeConversationId &&
+      message.sender_id === viewerId &&
+      message.is_read === true
+  );
+
   const groupedMessages = useMemo(() => {
     const groups: { label: string; items: MessageRow[] }[] = [];
 
@@ -1436,6 +1450,19 @@ function MessagesPage() {
     async (conversationId: string, currentViewerId: string) => {
       if (!conversationId || !currentViewerId) return;
 
+      if (
+        document.hidden ||
+        activeConversationIdRef.current !== conversationId
+      ) return;
+
+      const messageArea = messagesAreaRef.current;
+
+      if (
+        !messageArea ||
+        messageArea.getClientRects().length === 0 ||
+        window.getComputedStyle(messageArea).visibility === "hidden"
+      ) return;
+
       const { error } = await supabase
         .from("direct_messages")
         .update({ is_read: true })
@@ -1475,6 +1502,24 @@ function MessagesPage() {
     },
     []
   );
+
+  useEffect(() => {
+    const handleReadVisibility = () => {
+      if (document.hidden || !viewerId) return;
+
+      const conversationId = activeConversationIdRef.current;
+
+      if (conversationId) {
+        void markConversationRead(conversationId, viewerId);
+      }
+    };
+
+    document.addEventListener("visibilitychange", handleReadVisibility);
+
+    return () => {
+      document.removeEventListener("visibilitychange", handleReadVisibility);
+    };
+  }, [viewerId, markConversationRead]);
 
   const loadInbox = useCallback(async () => {
     if (!inboxLoadedOnceRef.current) setLoadingInbox(true);
@@ -4415,8 +4460,29 @@ function MessagesPage() {
                           <span>{group.label}</span>
                         </div>
 
-                        {group.items.map((message) => {
+                        {group.items.map((message, index) => {
                           const isMine = message.sender_id === viewerId;
+
+                          const previousMessage = group.items[index - 1];
+                          const nextMessage = group.items[index + 1];
+
+                          const continuesPrevious = Boolean(
+                            previousMessage &&
+                            previousMessage.sender_id === message.sender_id &&
+                            Math.abs(
+                              new Date(message.created_at).getTime() -
+                              new Date(previousMessage.created_at).getTime()
+                            ) < 5 * 60 * 1000
+                          );
+
+                          const continuesNext = Boolean(
+                            nextMessage &&
+                            nextMessage.sender_id === message.sender_id &&
+                            Math.abs(
+                              new Date(nextMessage.created_at).getTime() -
+                              new Date(message.created_at).getTime()
+                            ) < 5 * 60 * 1000
+                          );
                           const isEditing = editingMessageId === message.id;
                           const isSavingMessage = savingMessageId === message.id;
                           const isDeletingMessage = deletingMessageId === message.id;
@@ -4471,22 +4537,11 @@ function MessagesPage() {
                               key={message.id}
                               style={{
                                 ...messageRowStyle,
+                                marginTop: continuesPrevious ? 0 : 5,
                                 justifyContent: isMine ? "flex-end" : "flex-start",
                               }}
                             >
-                              {!isMine ? (
-                                <div style={smallAvatarStyle}>
-                                  {activeProfile?.avatar_url ? (
-                                    <img
-                                      src={activeProfile.avatar_url}
-                                      alt=""
-                                      style={smallAvatarImageStyle}
-                                    />
-                                  ) : (
-                                    <span>{getInitial(activeProfile)}</span>
-                                  )}
-                                </div>
-                              ) : null}
+
 
                               <div
                                 style={{
@@ -4597,11 +4652,23 @@ function MessagesPage() {
                                 </div>
                                 </ParachatMessageControls>
 
+                                {!continuesNext || isDeletingMessage ||
+                                  message.id === latestReadMessage?.id ||
+                                  message.id === latestOutgoingMessage?.id ? (
                                 <div style={messageMetaRowStyle}>
                                   <span style={messageTimeStyle}>
-                                    {isDeletingMessage ? "Deleting..." : formatMessageTime(message.created_at)}
+                                    {isDeletingMessage
+                                      ? "Deleting..."
+                                      : isMine && message.id === latestReadMessage?.id
+                                        ? message.read_at
+                                          ? `Read ${formatMessageTime(message.read_at)}`
+                                          : "Read"
+                                        : isMine && message.id === latestOutgoingMessage?.id
+                                          ? "Sent"
+                                          : formatMessageTime(message.created_at)}
                                   </span>
                                 </div>
+                                ) : null}
                               </div>
                             </div>
                           );
@@ -5784,12 +5851,12 @@ const retryButtonStyle: React.CSSProperties = {
 
 const messageStackStyle: React.CSSProperties = {
   display: "grid",
-  gap: "18px",
+  gap: "12px",
 };
 
 const messageGroupStyle: React.CSSProperties = {
   display: "grid",
-  gap: "10px",
+  gap: "4px",
 };
 
 const dateDividerStyle: React.CSSProperties = {
@@ -5831,27 +5898,26 @@ const bubbleWrapStyle: React.CSSProperties = {
   maxWidth: "min(700px, 78%)",
   display: "flex",
   flexDirection: "column",
-  gap: "4px",
+  gap: "2px",
+  minWidth: 0,
 };
 
 const myBubbleStyle: React.CSSProperties = {
-  background: "linear-gradient(135deg, #9333ea, #7c3aed)",
+  background: "#8640df",
   color: "#ffffff",
-  borderRadius: "20px 20px 6px 20px",
-  padding: "11px 14px",
-  lineHeight: 1.55,
+  borderRadius: "20px",
+  padding: "8px 13px",
+  lineHeight: 1.45,
   whiteSpace: "pre-wrap",
   wordBreak: "break-word",
-  boxShadow: "0 12px 30px rgba(124,58,237,0.24)",
 };
 
 const theirBubbleStyle: React.CSSProperties = {
-  background: "rgba(255,255,255,0.075)",
+  background: "#292b33",
   color: "#f9fafb",
-  border: "1px solid rgba(255,255,255,0.10)",
-  borderRadius: "20px 20px 20px 6px",
-  padding: "11px 14px",
-  lineHeight: 1.55,
+  borderRadius: "20px",
+  padding: "8px 13px",
+  lineHeight: 1.45,
   whiteSpace: "pre-wrap",
   wordBreak: "break-word",
 };
@@ -5889,9 +5955,9 @@ const messageImageCaptionStyle: React.CSSProperties = {
 };
 
 const messageTimeStyle: React.CSSProperties = {
-  color: "#6b7280",
+  color: "#9ca3af",
   fontSize: "11px",
-  fontWeight: 700,
+  fontWeight: 500,
   padding: "0 4px",
 };
 
@@ -5900,7 +5966,7 @@ const messageMetaRowStyle: React.CSSProperties = {
   alignItems: "center",
   justifyContent: "flex-end",
   gap: "4px",
-  minHeight: "20px",
+  minHeight: "14px",
   padding: "0 2px",
 };
 

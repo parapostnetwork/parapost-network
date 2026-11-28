@@ -2702,36 +2702,36 @@ const bubbleWrapStyle: React.CSSProperties = {
   maxWidth: "min(700px, 78%)",
   display: "flex",
   flexDirection: "column",
-  gap: "4px",
+  gap: "2px",
 };
 
 const myBubbleStyle: React.CSSProperties = {
-  background: "linear-gradient(135deg, #9333ea, #7c3aed)",
   color: "#ffffff",
-  borderRadius: "20px 20px 6px 20px",
-  padding: "11px 14px",
-  lineHeight: 1.55,
   whiteSpace: "pre-wrap",
   wordBreak: "break-word",
-  boxShadow: "0 12px 30px rgba(124,58,237,0.24)",
+  background: "#8640df",
+  borderRadius: "20px",
+  padding: "8px 13px",
+  lineHeight: 1.45,
+  boxShadow: "none",
 };
 
 const theirBubbleStyle: React.CSSProperties = {
-  background: "rgba(255,255,255,0.075)",
   color: "#f9fafb",
-  border: "1px solid rgba(255,255,255,0.10)",
-  borderRadius: "20px 20px 20px 6px",
-  padding: "11px 14px",
-  lineHeight: 1.55,
   whiteSpace: "pre-wrap",
   wordBreak: "break-word",
+  background: "#292b33",
+  border: "none",
+  borderRadius: "20px",
+  padding: "8px 13px",
+  lineHeight: 1.45,
 };
 
 const messageTimeStyle: React.CSSProperties = {
-  color: "#6b7280",
-  fontSize: "11px",
-  fontWeight: 700,
   padding: "0 4px",
+  color: "#9ca3af",
+  fontSize: "11px",
+  fontWeight: 500,
 };
 
 const messageMetaRowStyle: React.CSSProperties = {
@@ -2739,8 +2739,8 @@ const messageMetaRowStyle: React.CSSProperties = {
   alignItems: "center",
   justifyContent: "flex-end",
   gap: "4px",
-  minHeight: "20px",
   padding: "0 2px",
+  minHeight: "14px",
 };
 
 const messageOptionsButtonStyle: React.CSSProperties = {
