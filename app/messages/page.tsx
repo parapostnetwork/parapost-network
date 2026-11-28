@@ -5477,6 +5477,9 @@ const conversationDeleteConfirmButtonStyle: React.CSSProperties = {
 const conversationAvatarWrapStyle: React.CSSProperties = {
   width: "52px",
   height: "52px",
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
   borderRadius: "50%",
   position: "relative",
   flexShrink: 0,
