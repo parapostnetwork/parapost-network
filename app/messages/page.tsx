@@ -4652,20 +4652,33 @@ function MessagesPage() {
                                 </div>
                                 </ParachatMessageControls>
 
-                                {!continuesNext || isDeletingMessage ||
+                                {!continuesNext ||
+                                  (isMine && continuesNext &&
+                                    (message.is_read === true) !==
+                                    (nextMessage?.is_read === true)) ||
+                                  isDeletingMessage ||
                                   message.id === latestReadMessage?.id ||
                                   message.id === latestOutgoingMessage?.id ? (
                                 <div style={messageMetaRowStyle}>
                                   <span style={messageTimeStyle}>
                                     {isDeletingMessage
                                       ? "Deleting..."
-                                      : isMine && message.id === latestReadMessage?.id
-                                        ? message.read_at
-                                          ? `Read ${formatMessageTime(message.read_at)}`
-                                          : "Read"
-                                        : isMine && message.id === latestOutgoingMessage?.id
-                                          ? "Sent"
-                                          : formatMessageTime(message.created_at)}
+                                      : isMine
+                                        ? message.is_read === true
+                                          ? message.read_at
+                                            ? `Read ${new Date(message.read_at).toLocaleTimeString([], {
+                                                hour: "numeric",
+                                                minute: "2-digit",
+                                              })}`
+                                            : "Read"
+                                          : `Sent · ${new Date(message.created_at).toLocaleTimeString([], {
+                                              hour: "numeric",
+                                              minute: "2-digit",
+                                            })}`
+                                        : new Date(message.created_at).toLocaleTimeString([], {
+                                            hour: "numeric",
+                                            minute: "2-digit",
+                                          })}
                                   </span>
                                 </div>
                                 ) : null}
