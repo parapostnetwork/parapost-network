@@ -66,7 +66,7 @@ export default function ParachatGroupAvatar({
         height: size,
         flexShrink: 0,
         borderRadius: "50%",
-        background: "#65478e",
+        background: url ? "#ffffff" : "#65478e",
         color: "#fff",
         overflow: "hidden",
         display: "flex",
@@ -86,6 +86,10 @@ export default function ParachatGroupAvatar({
             width: "100%",
             height: "100%",
             objectFit: "cover",
+            display: "block",
+            opacity: 1,
+            filter: "none",
+            mixBlendMode: "normal",
           }}
         />
       ) : (
