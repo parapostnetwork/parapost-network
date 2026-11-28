@@ -50,6 +50,7 @@ import {
   reportGroupChatMessage,
 
   markGroupChatRead,
+  getGroupChatReadReceipts,
   manageGroupChat,
   type GroupChatMessage,
   type GroupChatMember,
@@ -188,7 +189,33 @@ export default function GroupConversation({
         setDetails(group);
         setPhotoPath(group?.photo_path || null);
         setMembers(people);
-        setMessages([...rows].reverse());
+        const ownMessageIds = rows
+          .filter((message) =>
+            message.sender_id === userId &&
+            message.message_type !== "system"
+          )
+          .map((message) => message.id);
+
+        const receipts = await getGroupChatReadReceipts(
+          conversationId,
+          ownMessageIds
+        ).catch(() => []);
+
+        if (disposed) return;
+
+        const receiptsById = new Map(
+          receipts.map((receipt) => [
+            receipt.message_id,
+            receipt,
+          ])
+        );
+
+        setMessages(
+          [...rows].reverse().map((message) => ({
+            ...message,
+            read_receipt: receiptsById.get(message.id),
+          }))
+        );
         setAvailable(true);
         setError("");
 
@@ -476,6 +503,55 @@ export default function GroupConversation({
 
           const day = date.toDateString();
 
+          const previousMessage = messages[index - 1];
+          const nextMessage = messages[index + 1];
+
+          const sameMessageGroup = (other?: GroupChatMessage) =>
+            Boolean(
+              other &&
+              other.message_type !== "system" &&
+              other.sender_id === message.sender_id &&
+              new Date(other.created_at).toDateString() === day &&
+              Math.abs(
+                new Date(other.created_at).getTime() -
+                date.getTime()
+              ) < 5 * 60 * 1000
+            );
+
+          const continuesPrevious = sameMessageGroup(previousMessage);
+          const continuesNext = sameMessageGroup(nextMessage);
+
+          const receipt = message.read_receipt;
+
+          const timeLabel = (value: string) =>
+            new Date(value).toLocaleTimeString([], {
+              hour: "numeric",
+              minute: "2-digit",
+            });
+
+          const statusLabel = !own
+            ? timeLabel(message.created_at)
+            : receipt && receipt.read_count > 0
+              ? `Read by ${receipt.read_count}${
+                  receipt.latest_read_at
+                    ? ` · ${timeLabel(receipt.latest_read_at)}`
+                    : ""
+                }`
+              : receipt && !receipt.has_unrecorded_reads
+                ? `Sent · ${timeLabel(message.created_at)}`
+                : timeLabel(message.created_at);
+
+          const receiptKey = (item?: GroupChatMessage) =>
+            JSON.stringify([
+              item?.read_receipt?.read_count,
+              item?.read_receipt?.latest_read_at,
+              item?.read_receipt?.has_unrecorded_reads,
+            ]);
+
+          const readStatusChanged =
+            own && continuesNext &&
+            receiptKey(message) !== receiptKey(nextMessage);
+
           const dateLabel =
             day === today.toDateString() ? "Today" :
             day === yesterday.toDateString() ? "Yesterday" :
@@ -557,20 +633,56 @@ export default function GroupConversation({
 
               <div style={{
                 ...messageRowStyle,
+                alignItems: "flex-start",
+                marginTop: continuesPrevious ? 0 : 5,
                 justifyContent: own ? "flex-end" : "flex-start",
               }}>
                 {!own ? (
-                  <div style={smallAvatarStyle}>
-                    {sender?.avatar_url ? (
-                      <img
-                        src={sender.avatar_url}
-                        alt=""
-                        style={smallAvatarImageStyle}
-                      />
-                    ) : (
-                      <span>{senderName.charAt(0).toUpperCase()}</span>
-                    )}
-                  </div>
+                  continuesPrevious ? (
+                    <div aria-hidden="true" style={{
+                      width: 30,
+                      flexShrink: 0,
+                    }} />
+                  ) : (
+                    <details style={{
+                      position: "relative",
+                      flexShrink: 0,
+                    }}>
+                      <summary
+                        title={senderName}
+                        aria-label={`Identify sender: ${senderName}`}
+                        style={{
+                          ...smallAvatarStyle,
+                          cursor: "pointer",
+                          listStyle: "none",
+                        }}
+                      >
+                        {sender?.avatar_url ? (
+                          <img
+                            src={sender.avatar_url}
+                            alt={senderName}
+                            style={smallAvatarImageStyle}
+                          />
+                        ) : (
+                          <span>{senderName.charAt(0).toUpperCase()}</span>
+                        )}
+                      </summary>
+                      <div style={{
+                        position: "absolute",
+                        top: 34,
+                        left: 0,
+                        zIndex: 20,
+                        background: "#292b33",
+                        color: "#ffffff",
+                        borderRadius: 8,
+                        padding: "6px 10px",
+                        fontSize: 12,
+                        whiteSpace: "nowrap",
+                      }}>
+                        {senderName}
+                      </div>
+                    </details>
+                  )
                 ) : null}
 
                 <div style={{
@@ -578,16 +690,7 @@ export default function GroupConversation({
                   minWidth: 0,
                   alignItems: own ? "flex-end" : "flex-start",
                 }}>
-                  {!own ? (
-                    <div style={{
-                      fontSize: 12,
-                      fontWeight: 700,
-                      color: "#bc92ef",
-                      padding: "0 4px",
-                    }}>
-                      {senderName}
-                    </div>
-                  ) : null}
+
 
                   <GroupMessageActions
                     conversationId={conversationId}
@@ -627,6 +730,15 @@ export default function GroupConversation({
                         />}
                   </div>
                   </GroupMessageActions>
+
+                  {!continuesNext || readStatusChanged || message.edited_at ? (
+                    <div style={messageMetaRowStyle}>
+                      <span style={messageTimeStyle}>
+                        {statusLabel}
+                        {message.edited_at ? " · Edited" : ""}
+                      </span>
+                    </div>
+                  ) : null}
                 </div>
               </div>
             </div>
@@ -2198,15 +2310,7 @@ function GroupMessageActions({
         {children}
       </ParachatMessageControls>
 
-      <div style={messageMetaRowStyle}>
-        <span style={messageTimeStyle}>
-          {new Date(message.created_at).toLocaleTimeString([], {
-            hour: "numeric",
-            minute: "2-digit",
-          })}
-          {message.edited_at ? " · Edited" : ""}
-        </span>
-      </div>
+
 
       {shareStatus ? (
         <span role="status" style={{

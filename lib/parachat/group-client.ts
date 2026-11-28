@@ -46,7 +46,15 @@ export type GroupChatReactionSummary = {
   mine: GroupChatReaction | null;
 };
 
+export type GroupChatReadReceipt = {
+  message_id: string;
+  read_count: number;
+  latest_read_at: string | null;
+  has_unrecorded_reads: boolean;
+};
+
 export type GroupChatMessage = {
+  read_receipt?: GroupChatReadReceipt;
   reactions: GroupChatReactionSummary | null;
   id: string;
   conversation_id: string;
@@ -304,6 +312,35 @@ export async function sendGroupChatMessage(
   }
 
   return validateId(data);
+}
+
+export async function getGroupChatReadReceipts(
+  conversationId: string,
+  messageIds: string[]
+): Promise<GroupChatReadReceipt[]> {
+  await requireGroupSession();
+
+  const ids = [...new Set(messageIds.map(validateId))];
+
+  if (!ids.length) return [];
+
+  if (ids.length > 100) {
+    throw new Error("Invalid message selection.");
+  }
+
+  const { data, error } = await supabase.rpc(
+    "parachat_group_get_read_receipts",
+    {
+      p_conversation_id: validateId(conversationId),
+      p_message_ids: ids,
+    }
+  );
+
+  if (error || !Array.isArray(data)) {
+    throw new Error("Unable to load read receipts.");
+  }
+
+  return data as GroupChatReadReceipt[];
 }
 
 export async function markGroupChatRead(
