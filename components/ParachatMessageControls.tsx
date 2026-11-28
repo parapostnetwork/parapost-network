@@ -55,12 +55,8 @@ export default function ParachatMessageControls({
   const root = useRef<HTMLDivElement>(null);
   const bubble = useRef<HTMLDivElement>(null);
   const picker = useRef<HTMLDivElement>(null);
-  const timer = useRef<number | null>(null);
-  const start = useRef({ x: 0, y: 0 });
-  const suppressClick = useRef(false);
   const busyRef = useRef(false);
 
-  const [touchActive, setTouchActive] = useState(false);
   const [pickerOpen, setPickerOpen] = useState(false);
   const [position, setPosition] = useState({
     top: 0,
@@ -72,13 +68,6 @@ export default function ParachatMessageControls({
   const active = reactions.filter(
     (reaction) => (counts[reaction] || 0) > 0
   );
-
-  function cancelPress() {
-    if (timer.current !== null) {
-      window.clearTimeout(timer.current);
-      timer.current = null;
-    }
-  }
 
   function openPicker() {
     if (!onReact || disabled || busyRef.current) return;
@@ -115,7 +104,6 @@ export default function ParachatMessageControls({
     try {
       await onReact(mine === reaction ? null : reaction);
       setPickerOpen(false);
-      setTouchActive(false);
     } catch {
       setError("Unable to update reaction.");
     } finally {
@@ -125,19 +113,10 @@ export default function ParachatMessageControls({
   }
 
   useEffect(() => {
-    return () => {
-      if (timer.current !== null) {
-        window.clearTimeout(timer.current);
-      }
-    };
-  }, []);
-
-  useEffect(() => {
-    if (!pickerOpen && !touchActive) return;
+    if (!pickerOpen) return;
 
     function close() {
       setPickerOpen(false);
-      setTouchActive(false);
     }
 
     function outside(event: PointerEvent) {
@@ -166,7 +145,7 @@ export default function ParachatMessageControls({
       window.removeEventListener("resize", close);
       window.removeEventListener("scroll", close, true);
     };
-  }, [pickerOpen, touchActive]);
+  }, [pickerOpen]);
 
   return (
     <div
@@ -174,7 +153,7 @@ export default function ParachatMessageControls({
       className={[
         styles.root,
         own ? styles.own : styles.received,
-        touchActive || pickerOpen || menuOpen
+        pickerOpen || menuOpen
           ? styles.active : "",
         active.length ? styles.hasReactions : "",
       ].join(" ")}
@@ -182,48 +161,31 @@ export default function ParachatMessageControls({
       <div
         ref={bubble}
         className={styles.bubble}
-        onPointerDown={(event) => {
-          if (event.pointerType === "mouse" || disabled) return;
-
-          if (
-            (event.target as HTMLElement).closest(
-              "button,input,textarea,a,video"
-            )
-          ) return;
-
-          suppressClick.current = false;
-
-          start.current = {
-            x: event.clientX,
-            y: event.clientY,
-          };
-
-          cancelPress();
-
-          timer.current = window.setTimeout(() => {
-            suppressClick.current = true;
-            setTouchActive(true);
-            timer.current = null;
-          }, 450);
-        }}
-        onPointerMove={(event) => {
-          if (
-            Math.abs(event.clientX - start.current.x) > 10 ||
-            Math.abs(event.clientY - start.current.y) > 10
-          ) cancelPress();
-        }}
-        onPointerUp={cancelPress}
-        onPointerCancel={cancelPress}
-        onPointerLeave={cancelPress}
-        onClickCapture={(event) => {
-          if (suppressClick.current) {
-            event.preventDefault();
-            event.stopPropagation();
-            suppressClick.current = false;
-          }
-        }}
       >
         {children}
+
+        {active.length ? (
+          <button
+            type="button"
+            className={styles.reactionBadge}
+            aria-label="Message reactions"
+            disabled={!onReact || disabled || busy}
+            onClick={openPicker}
+          >
+            {active.map((reaction) => (
+              <span key={reaction}>
+                {PARACHAT_REACTIONS[reaction]}
+              </span>
+            ))}
+            <span className={styles.count}>
+              {active.reduce(
+                (sum, reaction) =>
+                  sum + (counts[reaction] || 0),
+                0
+              )}
+            </span>
+          </button>
+        ) : null}
       </div>
 
       <div className={styles.actions}>
@@ -261,7 +223,6 @@ export default function ParachatMessageControls({
             disabled={disabled}
             onClick={() => {
               setPickerOpen(false);
-              setTouchActive(false);
               onReply();
             }}
           >
@@ -293,29 +254,6 @@ export default function ParachatMessageControls({
           ⋯
         </button>
       </div>
-
-      {active.length ? (
-        <button
-          type="button"
-          className={styles.reactionBadge}
-          aria-label="Message reactions"
-          disabled={!onReact || disabled || busy}
-          onClick={openPicker}
-        >
-          {active.map((reaction) => (
-            <span key={reaction}>
-              {PARACHAT_REACTIONS[reaction]}
-            </span>
-          ))}
-          <span className={styles.count}>
-            {active.reduce(
-              (sum, reaction) =>
-                sum + (counts[reaction] || 0),
-              0
-            )}
-          </span>
-        </button>
-      ) : null}
 
       {pickerOpen && typeof document !== "undefined"
         ? createPortal(
