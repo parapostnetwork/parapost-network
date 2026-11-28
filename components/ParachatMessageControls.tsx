@@ -247,6 +247,7 @@ export default function ParachatMessageControls({
           aria-expanded={menuOpen}
           disabled={disabled}
           onClick={(event) => {
+            event.stopPropagation();
             setPickerOpen(false);
             onMore(event.currentTarget);
           }}
