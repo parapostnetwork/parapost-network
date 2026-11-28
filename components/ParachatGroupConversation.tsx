@@ -653,6 +653,9 @@ export default function GroupConversation({
                         aria-label={`Identify sender: ${senderName}`}
                         style={{
                           ...smallAvatarStyle,
+                          background: sender?.avatar_url
+                            ? "#ffffff"
+                            : "rgba(255,255,255,0.07)",
                           cursor: "pointer",
                           listStyle: "none",
                         }}
@@ -701,6 +704,10 @@ export default function GroupConversation({
                     onRefresh={() => refreshRef.current()}>
                   <div style={{
                     ...(own ? myBubbleStyle : theirBubbleStyle),
+                    ...((message.message_type === "photo" || message.message_type === "video") ? {
+                      background: "#292b33",
+                      boxShadow: "none",
+                    } : {}),
                     maxWidth: "100%",
                     boxSizing: "border-box",
                     overflowWrap: "anywhere",
@@ -876,40 +883,87 @@ function GroupAttachment({
   conversationId: string;
   message: GroupChatMessage;
 }) {
+  const element = useRef<HTMLDivElement>(null);
   const [url, setUrl] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [retry, setRetry] = useState(0);
 
-  async function load() {
-    if (loading) return;
+  const photo = message.attachment_mime_type
+    ? message.attachment_mime_type.startsWith("image/")
+    : message.message_type === "photo";
 
-    setLoading(true);
-    setError("");
+  useEffect(() => {
+    let active = true;
+    let started = false;
+    let visible = false;
+    let observer: IntersectionObserver | undefined;
+
     setUrl("");
+    setError("");
+    setLoading(false);
 
-    try {
-      const attachment = await getGroupChatAttachment(
-        conversationId,
-        message.id
-      );
+    async function load() {
+      if (!active || started || !visible || document.hidden) return;
 
-      setUrl(attachment.signed_url);
-    } catch {
-      setError("Attachment unavailable.");
-    } finally {
-      setLoading(false);
+      started = true;
+      observer?.disconnect();
+      setLoading(true);
+
+      try {
+        const attachment = await getGroupChatAttachment(
+          conversationId,
+          message.id
+        );
+
+        if (active) {
+          setUrl(attachment.signed_url);
+        }
+      } catch {
+        if (active) {
+          setError("Attachment unavailable.");
+        }
+      } finally {
+        if (active) setLoading(false);
+      }
     }
-  }
+
+    if (element.current && "IntersectionObserver" in window) {
+      observer = new IntersectionObserver((entries) => {
+        visible = entries.some((entry) => entry.isIntersecting);
+        if (visible) void load();
+      });
+
+      observer.observe(element.current);
+    } else {
+      visible = true;
+      void load();
+    }
+
+    const onVisibility = () => {
+      if (!document.hidden) void load();
+    };
+
+    document.addEventListener("visibilitychange", onVisibility);
+
+    return () => {
+      active = false;
+      observer?.disconnect();
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
+  }, [conversationId, message.id, retry]);
 
   function failed() {
     setUrl("");
     setError("Attachment unavailable or expired.");
   }
 
-  const photo = message.message_type === "photo";
-
   return (
-    <div style={{ maxWidth: 260 }}>
+    <div ref={element} style={{
+      maxWidth: 260,
+      minWidth: 0,
+      minHeight: 32,
+    }}>
       {url ? (
         photo ? (
           <img
@@ -922,49 +976,64 @@ function GroupAttachment({
               maxWidth: "100%",
               maxHeight: 280,
               objectFit: "contain",
-              borderRadius: 6,
+              borderRadius: 12,
+              background: "#ffffff",
+              opacity: 1,
+              filter: "none",
+              mixBlendMode: "normal",
             }}
           />
         ) : (
           <video
-            src={url}
+            src={`${url}#t=0.001`}
             controls
             playsInline
             preload="metadata"
             onError={failed}
             style={{
               display: "block",
+              width: 260,
               maxWidth: "100%",
               maxHeight: 280,
-              borderRadius: 6,
+              borderRadius: 12,
+              background: "#101010",
+              objectFit: "contain",
+              opacity: 1,
+              filter: "none",
+              mixBlendMode: "normal",
             }}
           />
         )
-      ) : null}
-
-      <button
-        type="button"
-        disabled={loading}
-        onClick={() => void load()}
-        style={{
-          background: "transparent",
-          border: 0,
-          padding: "4px 0",
-          color: "#fff",
-          fontSize: 13,
-          cursor: "pointer",
-        }}
-      >
-        {loading ? "Loading..." :
-          url ? "Reload attachment" :
-          photo ? "View photo" : "Play video"}
-      </button>
-
-      {error ? (
-        <div role="alert" style={{ fontSize: 12 }}>
-          {error}
+      ) : error ? (
+        <div>
+          <div role="alert" style={{ fontSize: 12 }}>
+            {error}
+          </div>
+          <button
+            type="button"
+            onClick={() => setRetry((value) => value + 1)}
+            style={{
+              background: "transparent",
+              border: 0,
+              color: "#fff",
+              cursor: "pointer",
+              padding: "6px 0",
+            }}
+          >
+            Retry {photo ? "photo" : "video"}
+          </button>
         </div>
-      ) : null}
+      ) : (
+        <div style={{
+          padding: "8px 4px",
+          fontSize: 12,
+          color: "#d1d5db",
+        }}>
+          {loading
+            ? (photo ? "Loading photo..." : "Loading video...")
+            : (photo ? "Photo" : "Video")}
+        </div>
+      )}
     </div>
   );
 }
@@ -2800,6 +2869,10 @@ const smallAvatarImageStyle: React.CSSProperties = {
   width: "100%",
   height: "100%",
   objectFit: "cover",
+  display: "block",
+  opacity: 1,
+  filter: "none",
+  mixBlendMode: "normal",
 };
 
 const bubbleWrapStyle: React.CSSProperties = {
