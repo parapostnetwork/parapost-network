@@ -22,8 +22,8 @@ export const GROUP_PHOTO_MAX_BYTES = 8388608;
 export const GROUP_VIDEO_MAX_BYTES = 33554432;
 export const GROUP_VIDEO_MAX_SECONDS = 120;
 
-export const GROUP_MEDIA_ACCEPT =
-  `${PAGE_IMAGE_ACCEPT},video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov`;
+// Video messaging deferred until engineering handover.
+export const GROUP_MEDIA_ACCEPT = PAGE_IMAGE_ACCEPT;
 
 function ensureStaging() {
   if (
@@ -122,6 +122,10 @@ export async function uploadGroupChatMedia(
 
   const mime = isQuickTime ? "video/mp4" : actualMime;
 
+  if (!mime.startsWith("image/")) {
+    throw new Error("Only photo uploads are currently supported.");
+  }
+
   const uploadBucket = isQuickTime
     ? "parachat-group-conversion"
     : bucket;
@@ -132,7 +136,7 @@ export async function uploadGroupChatMedia(
 
   if (!Object.hasOwn(extensions, mime)) {
     throw new Error(
-      "Choose a supported photo, MP4, WebM or MOV video."
+      "Choose a supported photo."
     );
   }
 

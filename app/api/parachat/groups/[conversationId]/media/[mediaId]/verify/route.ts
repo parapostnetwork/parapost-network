@@ -75,6 +75,17 @@ export async function POST(
       throw new GroupChatError(400, "Unsupported media type.");
     }
 
+    // Video messaging deferred until engineering handover.
+    if (
+      !mime.startsWith("image/") ||
+      new URL(request.url).searchParams.get("source") === "quicktime"
+    ) {
+      throw new GroupChatError(
+        400,
+        "Only photo uploads are currently supported."
+      );
+    }
+
     const expectedPath =
       `${conversationId}/${userId}/${mediaId}.${extensions[mime]}`;
 
