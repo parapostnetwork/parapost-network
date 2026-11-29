@@ -354,7 +354,7 @@ export default function GroupConversation({
           <h2 className="parachat-group-name" style={headerTitleStyle}>{name}</h2>
 
           <div className="parachat-group-subtitle" style={headerSubtitleStyle}>
-            {members.length} visible members
+            {members.length} {members.length === 1 ? "member" : "members"}
           </div>
         </div>
         </div>
@@ -1705,7 +1705,7 @@ function GroupSettings({
           <strong style={{ fontSize: 20 }}>{name}</strong>
 
           <span className="pgs-muted">
-            {members.length} visible members
+            {members.length} {members.length === 1 ? "member" : "members"}
           </span>
 
           {admin ? (
