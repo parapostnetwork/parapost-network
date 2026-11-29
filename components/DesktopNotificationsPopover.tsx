@@ -39,7 +39,8 @@ type Notice = {
 function destination(n: Notice) {
   if (
     n.type === "parachat_group_message" ||
-    n.type === "parachat_group_invitation"
+    n.type === "parachat_group_invitation" ||
+    n.type === "parachat_group_invitation_accepted"
   ) {
     const id = n.parachat_group_conversation_id;
     const valid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -91,6 +92,11 @@ function destination(n: Notice) {
 }
 
 function description(n: Notice, name: string) {
+  if (n.type === "parachat_group_invitation_accepted") {
+    return n.message?.trim() ||
+      `${name} accepted the invitation to join a Parachat group.`;
+  }
+
   if (n.type === "parachat_group_invitation") {
     return `${name} invited you to join a Parachat group.`;
   }

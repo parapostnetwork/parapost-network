@@ -312,6 +312,11 @@ function getNotificationTitle(notification: NotificationCard) {
   const actorName = getDisplayName(notification.actor);
   const type = notification.type || "";
 
+  if (type === "parachat_group_invitation_accepted") {
+    return notification.message?.trim() ||
+      `${actorName} accepted the invitation to join a Parachat group.`;
+  }
+
   if (type === "parachat_group_invitation") {
     return `${actorName} invited you to join a Parachat group.`;
   }
@@ -436,7 +441,8 @@ function getNotificationHref(notification: NotificationCard) {
 
   if (
     type === "parachat_group_message" ||
-    type === "parachat_group_invitation"
+    type === "parachat_group_invitation" ||
+    type === "parachat_group_invitation_accepted"
   ) {
     const id = notification.parachat_group_conversation_id;
     const valid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -2023,6 +2029,23 @@ export default function NotificationsPage() {
 
   const handleOpenNotification = async (notification: NotificationCard) => {
     const href = getNotificationHref(notification);
+
+    if (notification.type === "parachat_group_invitation_accepted") {
+      if (!notification.is_read) {
+        const { error } = await supabase
+          .from("notifications")
+          .update({ is_read: true })
+          .eq("id", notification.id)
+          .eq("user_id", notification.user_id);
+
+        if (error) {
+          console.warn("Could not mark acceptance notification read.");
+        }
+      }
+
+      window.location.assign(href);
+      return;
+    }
 
     if (
       notification.type === "parachat_group_message" ||

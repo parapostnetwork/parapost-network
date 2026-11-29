@@ -154,12 +154,17 @@ export async function POST(req: Request) {
 
     let destination = "/notifications";
     let groupMention = false;
+    let acceptanceBody = "";
 
     const groupInvitation =
       record.type === "parachat_group_invitation";
 
+    const groupAcceptance =
+      record.type === "parachat_group_invitation_accepted";
+
     const groupNotification =
       groupInvitation ||
+      groupAcceptance ||
       record.type === "parachat_group_message";
 
     if (groupNotification) {
@@ -185,9 +190,11 @@ export async function POST(req: Request) {
           .eq("user_id", record.user_id)
           .eq(
             "type",
-            groupInvitation
-              ? "parachat_group_invitation"
-              : "parachat_group_message"
+            groupAcceptance
+              ? "parachat_group_invitation_accepted"
+              : groupInvitation
+                ? "parachat_group_invitation"
+                : "parachat_group_message"
           )
           .maybeSingle();
 
@@ -210,7 +217,12 @@ export async function POST(req: Request) {
         return NextResponse.json({ ignored: true });
       }
 
-      groupMention = !groupInvitation &&
+      if (groupAcceptance) {
+        acceptanceBody = notification.message?.trim() ||
+          "A member accepted an invitation to join your Parachat group.";
+      }
+
+      groupMention = record.type === "parachat_group_message" &&
         notification.message ===
         "You were mentioned in a Parachat group.";
 
@@ -276,9 +288,11 @@ export async function POST(req: Request) {
     if (groupNotification) {
       const { data: allowedDestination, error: eligibilityError } =
         await supabase.rpc(
-          groupInvitation
-            ? "parachat_group_invitation_push_destination"
-            : "parachat_group_push_destination",
+          groupAcceptance
+            ? "parachat_group_acceptance_push_destination"
+            : groupInvitation
+              ? "parachat_group_invitation_push_destination"
+              : "parachat_group_push_destination",
           {
             p_notification_id: record.id,
             p_recipient_id: record.user_id,
@@ -304,10 +318,14 @@ export async function POST(req: Request) {
 
     const payload = JSON.stringify({
       recipientUserId: record.user_id,
-      title: getNotificationTitle(record),
-      body: groupMention
-      ? "You were mentioned in a Parachat group."
-      : getNotificationBody(record),
+      title: groupAcceptance
+        ? "Group invitation accepted"
+        : getNotificationTitle(record),
+      body: groupAcceptance
+        ? acceptanceBody
+        : groupMention
+          ? "You were mentioned in a Parachat group."
+          : getNotificationBody(record),
       icon: "/icons/parapost-192.png",
       badge: "/icons/parapost-notification-badge.png",
       url: destination,
