@@ -1229,6 +1229,8 @@ function GroupSettings({
     }
   }
 
+  const [confirmDelete, setConfirmDelete] = useState(false);
+
   async function run(
     action: Parameters<typeof manageGroupChat>[1]
   ) {
@@ -1241,7 +1243,11 @@ function GroupSettings({
     try {
       await manageGroupChat(conversationId, action);
 
-      if (action.action === "leave") {
+      if (
+        action.action === "leave" ||
+        action.action === "delete"
+      ) {
+        setConfirmDelete(false);
         router.replace("/messages");
         return;
       }
@@ -1553,6 +1559,89 @@ function GroupSettings({
           height: 38px;
         }
 
+        .pgs-delete-overlay {
+          position: absolute;
+          inset: 0;
+          z-index: 100;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          background: rgba(3,5,10,.86);
+          padding: 18px;
+        }
+
+        .pgs-delete-card {
+          width: 100%;
+          max-width: 360px;
+          box-sizing: border-box;
+          max-height: 100%;
+          overflow-y: auto;
+          padding: 24px;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 15px;
+          text-align: center;
+          border-radius: 22px;
+          border: 1px solid #493845;
+          background: #14121d;
+          color: #fff;
+        }
+
+        .pgs-delete-icon {
+          display: grid;
+          place-items: center;
+          width: 60px;
+          height: 60px;
+          border-radius: 50%;
+          background: #40202c;
+          color: #f87171;
+        }
+
+        .pgs-delete-card h2 {
+          margin: 0;
+          font-size: 21px;
+        }
+
+        .pgs-delete-card p {
+          margin: 0;
+          font-size: 14px;
+          line-height: 1.6;
+          color: #c4bece;
+        }
+
+        .pgs-delete-card strong {
+          font-size: 13px;
+          color: #fca5a5;
+        }
+
+        .pgs-delete-confirm,
+        .pgs-delete-cancel {
+          width: 100%;
+          min-height: 46px;
+          border: 0;
+          border-radius: 12px;
+          cursor: pointer;
+          font-weight: 700;
+          font-size: 15px;
+        }
+
+        .pgs-delete-confirm {
+          background: #b91c1c;
+          color: #fff;
+        }
+
+        .pgs-delete-cancel {
+          background: #282332;
+          color: #fff;
+        }
+
+        .pgs-delete-confirm:disabled,
+        .pgs-delete-cancel:disabled {
+          opacity: .55;
+          cursor: not-allowed;
+        }
+
         .pgs-leave {
           display: flex;
           align-items: center;
@@ -1584,7 +1673,7 @@ function GroupSettings({
         }
       `}</style>
 
-      <header className="pgs-header">
+      <header className="pgs-header" inert={confirmDelete && admin}>
         <h2
           id="parachat-group-settings-title"
           style={{ margin: 0, fontSize: 18, fontWeight: 800 }}
@@ -1603,7 +1692,7 @@ function GroupSettings({
         </button>
       </header>
 
-      <div className="pgs-body">
+      <div className="pgs-body" inert={confirmDelete && admin}>
         <div className="pgs-identity">
           <ParachatGroupAvatar
             key={photoPath || "default"}
@@ -2056,6 +2145,29 @@ function GroupSettings({
           Leave group
         </button>
 
+        {admin ? (
+          <button
+            type="button"
+            className="pgs-leave"
+            disabled={busy}
+            onClick={() => {
+              setError("");
+              setConfirmDelete(true);
+            }}
+          >
+            <svg width="20" height="20"
+              viewBox="0 0 24 24"
+              fill="none" stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true">
+              <path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/>
+            </svg>
+            Delete Group
+          </button>
+        ) : null}
+
         {busy ? <p role="status">Updating...</p> : null}
         {status ? (
           <p role="status" style={{ color: "#c4b5fd" }}>
@@ -2068,6 +2180,76 @@ function GroupSettings({
           </p>
         ) : null}
       </div>
+
+      {confirmDelete && admin ? (
+        <div
+          className="pgs-delete-overlay"
+          role="alertdialog"
+          aria-modal="true"
+          aria-labelledby="pgs-delete-title"
+          aria-describedby="pgs-delete-description"
+          onKeyDown={event => {
+            if (event.key === "Escape") {
+              event.preventDefault();
+              event.stopPropagation();
+              if (!busyRef.current) setConfirmDelete(false);
+            }
+          }}
+        >
+          <div className="pgs-delete-card">
+            <div className="pgs-delete-icon">
+              <svg width="28" height="28"
+                viewBox="0 0 24 24"
+                fill="none" stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true">
+                <path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/>
+              </svg>
+            </div>
+
+            <h2 id="pgs-delete-title">Delete Group?</h2>
+
+            <p id="pgs-delete-description">
+              This will close the group chat for everyone,
+              remove all members and cancel outstanding
+              invitations. Members will no longer be able
+              to access the conversation.
+            </p>
+
+            <strong>This action cannot be undone.</strong>
+
+            {error ? (
+              <p role="alert" style={{color: "#fca5a5"}}>
+                {error}
+              </p>
+            ) : null}
+
+            <button
+              type="button"
+              className="pgs-delete-confirm"
+              disabled={busy}
+              onClick={() => {
+                if (admin) void run({ action: "delete" });
+              }}
+            >
+              {busy ? "Deleting..." : "Delete Group"}
+            </button>
+
+            <button
+              type="button"
+              className="pgs-delete-cancel"
+              autoFocus
+              disabled={busy}
+              onClick={() => setConfirmDelete(false)}
+            >
+              Cancel
+            </button>
+          </div>
+        </div>
+      ) : null}
+
     </dialog>
   );
 }

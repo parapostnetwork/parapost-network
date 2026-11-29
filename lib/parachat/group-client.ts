@@ -86,6 +86,7 @@ export type GroupInboxCursor = {
 
 type GroupAction =
   | { action: "leave" }
+  | { action: "delete" }
   | { action: "mute"; mutedUntil: string }
   | { action: "unmute" }
   | { action: "rename"; name: string }
