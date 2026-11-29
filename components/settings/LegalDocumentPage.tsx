@@ -1,4 +1,5 @@
-import Link from "next/link";
+import Link from "@/components/SettingsReturnLink";
+import BackToPrevious from "@/components/BackToPrevious";
 
 export type LegalDocumentSection = {
   title: string;
@@ -74,7 +75,7 @@ export default function LegalDocumentPage({
           }
 
           .legal-document-title {
-            font-size: clamp(36px, 12vw, 46px) !important;
+            font-size: var(--pp-page-title) !important;
             line-height: 0.98 !important;
             letter-spacing: -0.05em !important;
           }
@@ -114,21 +115,11 @@ export default function LegalDocumentPage({
 
       <div className="legal-document-shell relative z-10 mx-auto w-full max-w-6xl">
         <div className="legal-document-topbar mb-5 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-3">
-            <Link
-              href="/settings/legal"
-              className="text-sm font-bold no-underline transition hover:text-white"
-              style={{ color: "var(--parapost-accent-text)" }}
-            >
-              {"\u2190 Back to Legal & Policies"}
-            </Link>
-
-            <Link
-              href="/settings"
-              className="text-sm font-bold text-slate-300 no-underline transition hover:text-white"
-            >
-              Settings
-            </Link>
+          <div className="parapost-settings-back">
+            <BackToPrevious
+              label="Back"
+              fallbackHref="/settings/legal"
+            />
           </div>
 
           <span

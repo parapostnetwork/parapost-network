@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/SettingsReturnLink";
 import Image from "next/image";
 import { supabase } from "@/lib/supabase";
 import BackToPrevious from "@/components/BackToPrevious";
@@ -351,7 +351,7 @@ export default function ContentFeedSettingsPage() {
           }
 
           .content-feed-settings-page h1 {
-            font-size: clamp(2.2rem, 11vw, 3.35rem) !important;
+            font-size: var(--pp-page-title) !important;
             line-height: 0.96 !important;
           }
         }
@@ -406,18 +406,11 @@ export default function ContentFeedSettingsPage() {
 
       <div className="relative z-10 mx-auto w-full max-w-4xl">
         <div className="content-feed-back-row mb-5 flex items-center justify-between gap-3">
-          <div className="content-feed-back-desktop flex items-center gap-1.5 min-w-0">
-            <BackToPrevious label="Back to Privacy & Safety" fallbackHref="/settings/privacy-safety" />
-            <span className="text-slate-700 select-none">/</span>
-            <Link href="/settings" className="truncate text-xs font-bold text-slate-500 no-underline transition hover:text-white">Settings</Link>
-          </div>
-
-          <div className="content-feed-back-mobile">
+          <div className="parapost-settings-back">
             <BackToPrevious
-              label="Back to Privacy & Safety"
-              fallbackHref="/dashboard?menu=settings-privacy"
-              alwaysUseFallback
-             />
+              label="Back"
+              fallbackHref="/settings/privacy-safety"
+            />
           </div>
 
           <span className="shrink-0 rounded-full border border-white/[0.08] bg-white/[0.04] px-3 py-1.5 text-[10px] font-black uppercase tracking-[0.18em] text-slate-400">
@@ -495,7 +488,7 @@ export default function ContentFeedSettingsPage() {
           >
             <div className="flex items-center gap-4">
               <div
-                className="grid h-16 w-16 shrink-0 place-items-center overflow-hidden rounded-full text-2xl font-black ring-1 ring-white/15"
+                className="grid h-16 w-16 shrink-0 parapost-settings-avatar-frame place-items-center overflow-hidden rounded-full text-2xl font-black ring-1 ring-white/15"
                 style={{
                   background:
                     "linear-gradient(135deg, var(--parapost-accent-1), var(--parapost-accent-2), var(--parapost-accent-3))",
@@ -509,7 +502,7 @@ export default function ContentFeedSettingsPage() {
                     height={64}
                     sizes="64px"
                     unoptimized
-                    className="h-full w-full object-cover object-center"
+                    className="parapost-settings-avatar h-full w-full object-cover object-center"
                   />
                 ) : (
                   getInitial(currentProfile)

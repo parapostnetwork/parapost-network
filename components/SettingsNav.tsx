@@ -2,7 +2,7 @@
 
 import SettingsCategoryIcon from "@/components/SettingsCategoryIcon";
 
-import Link from "next/link";
+import Link from "@/components/SettingsReturnLink";
 import { usePathname } from "next/navigation";
 
 type NavLink = {

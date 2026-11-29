@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/SettingsReturnLink";
+import BackToPrevious from "@/components/BackToPrevious";
 import Image from "next/image";
 import { supabase } from "@/lib/supabase";
 import { acceptFriendRequest, declineFriendRequest } from "@/lib/friends";
@@ -445,7 +446,7 @@ export default function FriendRequestsPage() {
             }}
           >
             <div>
-              <h1
+              <h1 data-parapost-social-title="true"
                 style={{
                   margin: 0,
                   fontSize: "30px",
@@ -462,9 +463,10 @@ export default function FriendRequestsPage() {
             </div>
 
             <div className="friend-request-top-actions" style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
-              <Link href="/friends" style={secondaryLinkStyle}>
-                Back to Friends
-              </Link>
+              <BackToPrevious
+                label="Back"
+                fallbackHref="/friends"
+              />
               <span style={countPillStyle}>
                 {pendingCount} pending
               </span>
@@ -575,6 +577,10 @@ export default function FriendRequestsPage() {
                                 height: "54px",
                                 borderRadius: "50%",
                                 objectFit: "cover",
+                                objectPosition: "center center",
+                                display: "block",
+                                flexShrink: 0,
+                                boxSizing: "border-box",
                               }}
                             />
                           ) : (

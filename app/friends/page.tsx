@@ -1,7 +1,8 @@
 "use client";
 
 import { CSSProperties, useCallback, useEffect, useMemo, useRef, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/SettingsReturnLink";
+import BackToPrevious from "@/components/BackToPrevious";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
@@ -347,7 +348,7 @@ export default function FriendsListPage() {
           <div className="friends-hero-top" style={heroTopStyle}>
             <div>
               <div style={eyebrowStyle}>Parapost Network</div>
-              <h1 style={titleStyle}>Friends</h1>
+              <h1 data-parapost-social-title="true" style={titleStyle}>Friends</h1>
               <p style={subtitleStyle}>Your accepted connections across Parapost.</p>
             </div>
 
@@ -377,25 +378,12 @@ export default function FriendsListPage() {
               style={searchInputStyle}
             />
 
-            <Link
-              href="/dashboard"
-              className="friends-pill-action friends-back-desktop"
-              style={secondaryLinkStyle}
-            >
-              Back to Dashboard
-            </Link>
-
-            <button
-              type="button"
-              className="friends-pill-action friends-back-mobile"
-              style={secondaryLinkStyle}
-              onClick={() => {
-                router.push("/dashboard?menu=main");
-              }}
-            >
-              <span aria-hidden="true">←</span>
-              <span>Back to Menu</span>
-            </button>
+            <div className="parapost-social-back">
+              <BackToPrevious
+                label="Back"
+                fallbackHref="/dashboard"
+              />
+            </div>
           </div>
 
           <div className="friends-stats-grid" style={statsGridStyle}>
@@ -813,7 +801,7 @@ const eyebrowStyle: CSSProperties = {
 
 const titleStyle: CSSProperties = {
   margin: 0,
-  fontSize: "clamp(32px, 5vw, 58px)",
+  fontSize: "clamp(22px, 2.5vw, 32px)",
   lineHeight: 0.95,
   letterSpacing: "-0.06em",
   fontWeight: 950,
@@ -947,6 +935,8 @@ const avatarCropStyle: CSSProperties = {
 
 const avatarImageStyle: CSSProperties = {
   display: "block",
+  flexShrink: 0,
+  boxSizing: "border-box",
   width: "100%",
   height: "100%",
   minWidth: "100%",

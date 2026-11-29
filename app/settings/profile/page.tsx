@@ -4,7 +4,7 @@ import { uploadImageWithVariant } from "@/lib/images/media-variants";
 import { optimizeImageUpload, IMAGE_SOURCE_MAX_BYTES } from "@/lib/images/optimize-upload";
 
 import { ChangeEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/SettingsReturnLink";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
@@ -363,19 +363,11 @@ export default function ProfileSettingsPage() {
     <main className="profile-settings-root min-h-svh touch-pan-y overflow-x-hidden px-4 py-6 pb-[calc(9.5rem+env(safe-area-inset-bottom))] text-white sm:px-6 lg:min-h-0 lg:px-6">
       <section className="relative z-10 mx-auto w-full max-w-4xl">
         <div className="profile-settings-topbar mb-5 flex items-center justify-between gap-3">
-          <div className="flex min-w-0 items-center gap-1.5">
+          <div className="parapost-settings-back">
             <BackToPrevious
-               label="Back to Your Account"
-               fallbackHref="/dashboard?menu=settingsAccount"
-               alwaysUseFallback
-              />
-            <span className="select-none text-slate-700">/</span>
-            <Link
-              href="/settings"
-              className="truncate text-xs font-bold text-slate-500 no-underline transition hover:text-white"
-            >
-              Settings
-            </Link>
+              label="Back"
+              fallbackHref="/settings"
+            />
           </div>
 
           {userId ? (
@@ -443,7 +435,7 @@ export default function ProfileSettingsPage() {
                     height={80}
                     sizes="80px"
                     unoptimized
-                    className="h-full w-full object-cover object-center"
+                    className="parapost-settings-avatar h-full w-full object-cover object-center"
                   />
                 ) : (
                   <span>{getInitial(form.full_name, username)}</span>
@@ -762,7 +754,7 @@ export default function ProfileSettingsPage() {
           }
 
           .profile-settings-root h1 {
-            font-size: clamp(2.25rem, 12vw, 3.35rem) !important;
+            font-size: var(--pp-page-title) !important;
             line-height: 0.96 !important;
           }
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/SettingsReturnLink";
 import Image from "next/image";
 import { supabase } from "@/lib/supabase";
 import BackToPrevious from "@/components/BackToPrevious";
@@ -238,23 +238,11 @@ export default function BlockedUsersSettingsPage() {
       `}</style>
       <div className="relative z-10 mx-auto w-full max-w-4xl">
         <div className="blocked-users-back-row mb-5 flex items-center justify-between gap-3">
-          <div className="blocked-users-back-desktop flex min-w-0 items-center gap-1.5">
-            <BackToPrevious label="Back" fallbackHref="/settings/privacy-safety" />
-            <span className="select-none text-slate-700">/</span>
-            <Link
-              href="/settings"
-              className="truncate text-xs font-bold text-slate-500 no-underline transition hover:text-white"
-            >
-              Settings
-            </Link>
-          </div>
-
-          <div className="blocked-users-back-mobile">
+          <div className="parapost-settings-back">
             <BackToPrevious
-              label="Back to Privacy & Safety"
-              fallbackHref="/dashboard?menu=settings-privacy"
-              alwaysUseFallback
-             />
+              label="Back"
+              fallbackHref="/settings/privacy-safety"
+            />
           </div>
 
           <span className="shrink-0 rounded-full border border-white/[0.08] bg-white/[0.04] px-3 py-1.5 text-[10px] font-black uppercase tracking-[0.18em] text-slate-400">
@@ -396,7 +384,7 @@ export default function BlockedUsersSettingsPage() {
                         <div className="flex w-full min-w-0 gap-3 sm:w-auto">
                           <Link
                             href={`/profile/${item.blockedId}`}
-                            className="relative grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-full text-xl font-black no-underline"
+                            className="relative grid h-14 w-14 shrink-0 parapost-settings-avatar-frame place-items-center overflow-hidden rounded-full text-xl font-black no-underline"
                             style={{
                               background:
                                 "linear-gradient(135deg, var(--parapost-accent-1), var(--parapost-accent-2), var(--parapost-accent-3))",
@@ -412,7 +400,7 @@ export default function BlockedUsersSettingsPage() {
                     height={56}
                     sizes="56px"
                     unoptimized
-                    className="h-full w-full object-cover object-center"
+                    className="parapost-settings-avatar h-full w-full object-cover object-center"
                   />
                             ) : (
                               getInitial(profile)

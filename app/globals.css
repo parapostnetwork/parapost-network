@@ -1542,3 +1542,128 @@ html body .modern-control-centre .modern-account-centre:focus-visible {
   outline: 2px solid #b99ae7;
   outline-offset: 2px;
 }
+
+/* PARAPOST SOCIAL PAGE TYPOGRAPHY */
+
+html body h1[data-parapost-social-title="true"] {
+  font-size: 2rem !important;
+  line-height: 1.2 !important;
+  letter-spacing: -0.025em !important;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 701px) and (max-width: 1180px) {
+  html body h1[data-parapost-social-title="true"] {
+    font-size: 1.75rem !important;
+  }
+}
+
+@media (max-width: 700px) {
+  html body h1[data-parapost-social-title="true"] {
+    font-size: 1.4375rem !important;
+    line-height: 1.25 !important;
+  }
+}
+
+.parapost-social-back {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.parapost-social-back button {
+  min-height: 44px;
+  touch-action: manipulation;
+}
+
+/* PARAPOST ACCOUNT AVATAR ALIGNMENT */
+
+html body .modern-control-centre .modern-account-avatar {
+  display: grid !important;
+  place-items: center !important;
+  width: 52px !important;
+  height: 52px !important;
+  min-width: 52px !important;
+  min-height: 52px !important;
+  flex: 0 0 52px !important;
+  aspect-ratio: 1 / 1;
+  box-sizing: border-box;
+  padding: 0 !important;
+  margin: 0 !important;
+  overflow: visible !important;
+  background: transparent;
+}
+
+.modern-control-centre .modern-account-avatar > div {
+  flex-shrink: 0;
+  align-self: center;
+  justify-self: center;
+  box-sizing: border-box;
+}
+
+.modern-control-centre .modern-account-avatar
+> div > div:first-child {
+  box-sizing: border-box;
+  overflow: hidden;
+  flex-shrink: 0;
+  aspect-ratio: 1 / 1;
+}
+
+.modern-control-centre .modern-account-avatar img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center center !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+}
+
+@media (max-width: 700px) {
+  html body .modern-control-centre .modern-account-centre {
+    gap: 12px;
+    padding: 12px;
+    min-height: 80px;
+  }
+
+  .modern-control-centre .modern-account-copy strong {
+    font-size: 15px;
+    line-height: 1.35;
+  }
+
+  .modern-control-centre .modern-account-description {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+}
+
+/* PARAPOST SCROLLING REFINEMENT */
+
+@media (max-width: 1180px) {
+  html:has(.friends-page-root) {
+    height: auto !important;
+    overflow-x: clip !important;
+    overflow-y: auto !important;
+    scroll-behavior: auto !important;
+  }
+
+  html body:has(.friends-page-root) {
+    height: auto !important;
+    max-height: none !important;
+    overflow-x: clip !important;
+    overflow-y: visible !important;
+    touch-action: pan-y pinch-zoom !important;
+  }
+
+  html body .friends-page-root,
+  html body .friends-page-inner,
+  html body .friends-page-shell {
+    height: auto !important;
+    max-height: none !important;
+    overflow-x: clip !important;
+    overflow-y: visible !important;
+    touch-action: pan-y pinch-zoom !important;
+    scroll-behavior: auto !important;
+  }
+}

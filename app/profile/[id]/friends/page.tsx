@@ -1,6 +1,7 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/SettingsReturnLink";
+import BackToPrevious from "@/components/BackToPrevious";
 import { CSSProperties, useEffect, useMemo, useState } from "react";
 import { useParams } from "next/navigation";
 import { supabase } from "@/lib/supabase";
@@ -118,7 +119,10 @@ function FriendAvatar({ profile }: { profile: ProfileRow }) {
             width: "72px",
             height: "72px",
             objectFit: "cover",
+            objectPosition: "center center",
             display: "block",
+            flexShrink: 0,
+            boxSizing: "border-box",
             borderRadius: "50%",
           }}
         />
@@ -382,7 +386,7 @@ export default function ProfileFriendsPage() {
                   }}
                 >
                   <div>
-                    <h1 style={{ margin: 0, fontSize: "30px", lineHeight: 1.1 }}>
+                    <h1 data-parapost-social-title="true" style={{ margin: 0, fontSize: "30px", lineHeight: 1.1 }}>
                       {profile ? `${getDisplayName(profile)}'s friends` : "Friends"}
                     </h1>
                     <p
@@ -407,12 +411,10 @@ export default function ProfileFriendsPage() {
 
                   <div style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
                     {profile ? (
-                      <Link
-                        href={`/profile/${profile.id}`}
-                        style={{ ...secondaryButtonStyle, textDecoration: "none" }}
-                      >
-                        Back to profile
-                      </Link>
+                      <BackToPrevious
+                          label="Back"
+                          fallbackHref={`/profile/${profile.id}`}
+                        />
                     ) : null}
                     <Link
                       href="/friends"

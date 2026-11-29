@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/SettingsReturnLink";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
@@ -324,7 +324,7 @@ export default function LegalSettingsPage() {
           }
 
           .legal-settings-hero-title {
-            font-size: clamp(34px, 12vw, 44px) !important;
+            font-size: var(--pp-page-title) !important;
             line-height: 0.98 !important;
             letter-spacing: -0.05em !important;
           }
@@ -446,22 +446,10 @@ export default function LegalSettingsPage() {
 
       <div className="legal-settings-inner relative z-10 mx-auto w-full max-w-4xl">
         <div className="legal-settings-topbar mb-5 flex items-center justify-between gap-3">
-          <div className="legal-settings-back-desktop flex min-w-0 items-center gap-1.5">
-            <BackToPrevious label="Back" fallbackHref="/settings/help-support" />
-            <span className="select-none text-slate-700">/</span>
-            <Link
-              href="/settings"
-              className="truncate text-xs font-bold text-slate-500 no-underline transition hover:text-white"
-            >
-              Settings
-            </Link>
-          </div>
-
-          <div className="legal-settings-back-mobile">
+          <div className="parapost-settings-back">
             <BackToPrevious
-              label="Back to Help & Legal"
-              fallbackHref="/dashboard?menu=settings-help"
-              alwaysUseFallback
+              label="Back"
+              fallbackHref="/settings/help-support"
             />
           </div>
 
@@ -556,7 +544,7 @@ export default function LegalSettingsPage() {
           >
             <div className="legal-profile-row flex items-center gap-4">
               <div
-                className="grid h-16 w-16 shrink-0 place-items-center overflow-hidden rounded-full text-2xl font-black ring-1 ring-white/15"
+                className="grid h-16 w-16 shrink-0 parapost-settings-avatar-frame place-items-center overflow-hidden rounded-full text-2xl font-black ring-1 ring-white/15"
                 style={{
                   background:
                     "linear-gradient(135deg, var(--parapost-accent-1), var(--parapost-accent-2), var(--parapost-accent-3))",
@@ -570,7 +558,7 @@ export default function LegalSettingsPage() {
                     height={64}
                     sizes="64px"
                     unoptimized
-                    className="h-full w-full object-cover object-center"
+                    className="parapost-settings-avatar h-full w-full object-cover object-center"
                   />
                 ) : (
                   getInitial(currentProfile)

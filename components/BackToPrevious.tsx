@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { isReturnPage, safeReturnHref } from "@/components/settingsReturnNavigation";
 
 export default function BackToPrevious({
   label = "Back",
@@ -16,6 +17,41 @@ export default function BackToPrevious({
   const cleanLabel = label.replace(/^[←‹<]\s*/, "").trim() || "Back";
 
   const handleBack = () => {
+    if (isReturnPage(window.location.pathname)) {
+      const parent = safeReturnHref(
+        new URLSearchParams(window.location.search).get("returnTo")
+      );
+
+      if (
+        parent &&
+        new URL(parent, window.location.origin).pathname.replace(/\/$/, "") !==
+          window.location.pathname.replace(/\/$/, "")
+      ) {
+        router.replace(parent);
+        return;
+      }
+    }
+
+    const returnMenu = new URLSearchParams(
+      window.location.search
+    ).get("returnMenu");
+
+    const allowedMenus = new Set([
+      "main",
+      "settings",
+      "settingsAccount",
+      "settingsPrivacy",
+      "settingsHelp",
+      "ads",
+    ]);
+
+    if (returnMenu && allowedMenus.has(returnMenu)) {
+      router.replace(
+        `/dashboard?menu=${encodeURIComponent(returnMenu)}`
+      );
+      return;
+    }
+
     if (alwaysUseFallback) {
       router.push(fallbackHref);
       return;

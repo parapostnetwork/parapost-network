@@ -1,4 +1,5 @@
 import BackToPrevious from "@/components/BackToPrevious";
+import Link from "@/components/SettingsReturnLink";
 
 export const metadata = {
   title: "Child Safety Standards | Parapost Network",
@@ -14,7 +15,7 @@ export default function ChildSafetyPage() {
       <div className="page-container">
         <div className="back-navigation">
           <BackToPrevious
-            label="← Back to Legal & Policies"
+            label="Back"
             fallbackHref="/settings/legal"
           />
         </div>
@@ -130,14 +131,14 @@ export default function ChildSafetyPage() {
             <h2>Related policies</h2>
 
             <div className="policy-links">
-              <a href="/settings/legal/privacy">Privacy Policy</a>
-              <a href="/settings/legal/terms">Terms of Service</a>
-              <a href="/settings/legal/community-guidelines">
+              <Link href="/settings/legal/privacy">Privacy Policy</Link>
+              <Link href="/settings/legal/terms">Terms of Service</Link>
+              <Link href="/settings/legal/community-guidelines">
                 Community Guidelines
-              </a>
-              <a href="/settings/legal/safety-reporting">
+              </Link>
+              <Link href="/settings/legal/safety-reporting">
                 Safety &amp; Reporting Policy
-              </a>
+              </Link>
             </div>
           </section>
         </article>

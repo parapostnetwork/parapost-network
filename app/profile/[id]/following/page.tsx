@@ -1,7 +1,8 @@
 "use client";
 
 import { CSSProperties, useEffect, useMemo, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/SettingsReturnLink";
+import BackToPrevious from "@/components/BackToPrevious";
 import { useParams, useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 
@@ -41,7 +42,7 @@ function ProfileAvatar({ profile }: { profile: ProfileListRow }) {
         {profile.avatar_url ? (
           <span
             aria-hidden="true"
-            style={{ ...avatarPhotoStyle, backgroundImage: `url(${profile.avatar_url})` }}
+            style={{ ...avatarPhotoStyle, backgroundImage: `url(${profile.avatar_url})`, backgroundPosition: "center center", backgroundSize: "cover", backgroundRepeat: "no-repeat" }}
           />
         ) : (
           <span style={avatarFallbackStyle}>{getInitial(profile.full_name, profile.username)}</span>
@@ -169,30 +170,16 @@ export default function ProfileFollowingPage() {
   return (
     <main style={pageStyle}>
       <section style={shellStyle}>
-        <button
-          type="button"
-          onClick={() => router.back()}
-          className="following-back-desktop"
-          style={backButtonStyle}
-        >
-          ‹ Back
-        </button>
-
-        <button
-          type="button"
-          className="following-back-mobile"
-          style={backButtonStyle}
-          onClick={() => {
-            router.push("/dashboard?menu=main");
-          }}
-        >
-          <span aria-hidden="true">←</span>
-          <span>Back to Menu</span>
-        </button>
+        <div className="parapost-social-back">
+          <BackToPrevious
+            label="Back"
+            fallbackHref={`/profile/${profileId}`}
+          />
+        </div>
 
         <div style={headerCardStyle}>
           <p style={eyebrowStyle}>Parapost Network</p>
-          <h1 style={titleStyle}>Following</h1>
+          <h1 data-parapost-social-title="true" style={titleStyle}>Following</h1>
           <p style={subtitleStyle}>
             Profiles {profile ? getDisplayName(profile) : "this member"} follows.
           </p>
@@ -321,7 +308,7 @@ const eyebrowStyle: CSSProperties = {
 
 const titleStyle: CSSProperties = {
   margin: "8px 0 0",
-  fontSize: "clamp(32px, 6vw, 54px)",
+  fontSize: "clamp(22px, 2.5vw, 32px)",
   letterSpacing: "-0.06em",
   lineHeight: 1,
   fontWeight: 950,

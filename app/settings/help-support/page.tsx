@@ -1,7 +1,7 @@
 "use client";
 
 import { ChangeEvent, FormEvent, useEffect, useMemo, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/SettingsReturnLink";
 import Image from "next/image";
 import { supabase } from "@/lib/supabase";
 import BackToPrevious from "@/components/BackToPrevious";
@@ -131,6 +131,21 @@ export default function HelpSupportSettingsPage() {
   const [pageLoading, setPageLoading] = useState(true);
 
   const [supportTopic, setSupportTopic] = useState<SupportTopic>("account");
+
+  useEffect(() => {
+    const requestedTopic = new URLSearchParams(
+      window.location.search
+    ).get("topic");
+
+    const matchedTopic = SUPPORT_TOPICS.find(
+      (item) => item.value === requestedTopic
+    );
+
+    if (matchedTopic) {
+      setSupportTopic(matchedTopic.value);
+    }
+  }, []);
+
   const [supportMessage, setSupportMessage] = useState("");
   const [supportSubmitting, setSupportSubmitting] = useState(false);
   const [supportStatus, setSupportStatus] = useState("");
@@ -283,7 +298,7 @@ export default function HelpSupportSettingsPage() {
           }
 
           .help-support-hero-title {
-            font-size: clamp(34px, 11vw, 44px) !important;
+            font-size: var(--pp-page-title) !important;
             line-height: 0.98 !important;
             letter-spacing: -0.05em !important;
           }
@@ -321,15 +336,10 @@ export default function HelpSupportSettingsPage() {
       `}</style>
       <div className="relative z-10 mx-auto w-full max-w-4xl">
         <div className="help-support-back-row mb-5 flex items-center justify-between gap-3">
-          <div className="help-support-back-desktop">
-            <BackToPrevious label="Back" fallbackHref="/settings" />
-          </div>
-
-          <div className="help-support-back-mobile">
+          <div className="parapost-settings-back">
             <BackToPrevious
-              label="Back to Help & Legal"
-              fallbackHref="/dashboard?menu=settings-help"
-              alwaysUseFallback
+              label="Back"
+              fallbackHref="/settings"
             />
           </div>
 
@@ -408,7 +418,7 @@ export default function HelpSupportSettingsPage() {
           >
             <div className="flex items-center gap-4">
               <div
-                className="grid h-16 w-16 shrink-0 place-items-center overflow-hidden rounded-full text-2xl font-black ring-1 ring-white/15"
+                className="grid h-16 w-16 shrink-0 parapost-settings-avatar-frame place-items-center overflow-hidden rounded-full text-2xl font-black ring-1 ring-white/15"
                 style={{
                   background:
                     "linear-gradient(135deg, var(--parapost-accent-1), var(--parapost-accent-2), var(--parapost-accent-3))",
@@ -422,7 +432,7 @@ export default function HelpSupportSettingsPage() {
                     height={64}
                     sizes="64px"
                     unoptimized
-                    className="h-full w-full object-cover object-center"
+                    className="parapost-settings-avatar h-full w-full object-cover object-center"
                   />
                 ) : (
                   getInitial(currentProfile)

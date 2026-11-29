@@ -1,7 +1,7 @@
 "use client";
 
 import { ChangeEvent, FormEvent, useEffect, useMemo, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/SettingsReturnLink";
 import Image from "next/image";
 import { supabase } from "@/lib/supabase";
 import BackToPrevious from "@/components/BackToPrevious";
@@ -312,22 +312,10 @@ export default function DataAccountSettingsPage() {
       `}</style>
       <div className="relative z-10 mx-auto w-full max-w-4xl max-[480px]:max-w-full">
         <div className="data-account-back-row mb-5 flex items-center justify-between gap-3">
-          <div className="data-account-back-desktop flex min-w-0 items-center gap-1.5">
-            <BackToPrevious label="Back" fallbackHref="/settings/account" />
-            <span className="select-none text-slate-700">/</span>
-            <Link
-              href="/settings"
-              className="truncate text-xs font-bold text-slate-500 no-underline transition hover:text-white"
-            >
-              Settings
-            </Link>
-          </div>
-
-          <div className="data-account-back-mobile">
+          <div className="parapost-settings-back">
             <BackToPrevious
-              label="Back to Your Account"
-              fallbackHref="/dashboard?menu=settingsAccount"
-              alwaysUseFallback
+              label="Back"
+              fallbackHref="/settings/account"
             />
           </div>
 
@@ -411,7 +399,7 @@ export default function DataAccountSettingsPage() {
           >
             <div className="flex items-center gap-4">
               <div
-                className="grid h-16 w-16 shrink-0 place-items-center overflow-hidden rounded-full text-2xl font-black ring-1 ring-white/15"
+                className="grid h-16 w-16 shrink-0 parapost-settings-avatar-frame place-items-center overflow-hidden rounded-full text-2xl font-black ring-1 ring-white/15"
                 style={{
                   background:
                     "linear-gradient(135deg, var(--parapost-accent-1), var(--parapost-accent-2), var(--parapost-accent-3))",
@@ -425,7 +413,7 @@ export default function DataAccountSettingsPage() {
                     height={64}
                     sizes="64px"
                     unoptimized
-                    className="h-full w-full object-cover object-center"
+                    className="parapost-settings-avatar h-full w-full object-cover object-center"
                   />
                 ) : (
                   getInitial(currentProfile)

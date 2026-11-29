@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/SettingsReturnLink";
 import Image from "next/image";
 import { supabase } from "@/lib/supabase";
 import BackToPrevious from "@/components/BackToPrevious";
@@ -210,7 +210,7 @@ export default function ProfileVisibilitySettingsPage() {
           }
 
           .profile-visibility-page h1{
-            font-size:clamp(2.25rem,11vw,3.3rem)!important;
+            font-size: var(--pp-page-title) !important;
           }
         }
 
@@ -242,22 +242,10 @@ export default function ProfileVisibilitySettingsPage() {
       `}</style>
       <div className="relative z-10 mx-auto w-full max-w-4xl">
         <div className="profile-visibility-back-row mb-5 flex items-center justify-between gap-3">
-          <div className="profile-visibility-back-desktop flex min-w-0 items-center gap-1.5">
-            <BackToPrevious label="Back" fallbackHref="/settings/privacy-safety" />
-            <span className="select-none text-slate-700">/</span>
-            <Link
-              href="/settings"
-              className="truncate text-xs font-bold text-slate-500 no-underline transition hover:text-white"
-            >
-              Settings
-            </Link>
-          </div>
-
-          <div className="profile-visibility-back-mobile">
+          <div className="parapost-settings-back">
             <BackToPrevious
-              label="Back to Privacy & Safety"
-              fallbackHref="/dashboard?menu=settingsPrivacy"
-              alwaysUseFallback
+              label="Back"
+              fallbackHref="/settings/privacy-safety"
             />
           </div>
 
@@ -343,7 +331,7 @@ export default function ProfileVisibilitySettingsPage() {
           >
             <div className="flex items-center gap-4">
               <div
-                className="grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-full text-xl font-black ring-1 ring-white/15 sm:h-16 sm:w-16 sm:text-2xl"
+                className="grid h-14 w-14 shrink-0 parapost-settings-avatar-frame place-items-center overflow-hidden rounded-full text-xl font-black ring-1 ring-white/15 sm:h-16 sm:w-16 sm:text-2xl"
                 style={{
                   background:
                     "linear-gradient(135deg, var(--parapost-accent-1), var(--parapost-accent-2), var(--parapost-accent-3))",
@@ -357,7 +345,7 @@ export default function ProfileVisibilitySettingsPage() {
                     height={64}
                     sizes="64px"
                     unoptimized
-                    className="h-full w-full object-cover object-center"
+                    className="parapost-settings-avatar h-full w-full object-cover object-center"
                   />
                 ) : (
                   getInitial(currentProfile)

@@ -2452,6 +2452,7 @@ export default function DashboardPage() {
             ? "settingsHelp"
             : requestedMenu === "main" ||
                 requestedMenu === "ads" ||
+                requestedMenu === "settings" ||
                 requestedMenu === "settingsAccount" ||
                 requestedMenu === "settingsPrivacy" ||
                 requestedMenu === "settingsHelp"
@@ -15761,9 +15762,9 @@ function MobileDashboardMenuDrawer({
       <div className="dashboard-mobile-menu-backdrop" style={mobileMenuBackdropStyle} onClick={onClose} />
       <aside ref={menuDrawerRef} className="dashboard-mobile-menu-drawer modern-control-centre" data-section={activeSection} style={mobileMenuDrawerStyle} role="dialog" aria-modal="true" aria-label="Dashboard menu">
         <div className="modern-menu-header" style={mobileMenuTopBarStyle}>
-          <button type="button" onClick={goBack} className="modern-menu-back" style={mobileMenuBackButtonStyle} aria-label={activeSection === "main" ? "Close dashboard menu" : "Back to previous menu"}>
+          <button type="button" onClick={goBack} disabled={activeSection === "main"} aria-hidden={activeSection === "main"} tabIndex={activeSection === "main" ? -1 : 0} className="modern-menu-back" style={mobileMenuBackButtonStyle} aria-label={activeSection === "main" ? "Close dashboard menu" : "Back to previous menu"}>
             {activeSection === "main" ? (
-              <span style={mobileMenuBackTextStyle}>Close</span>
+              <span aria-hidden="true" />
             ) : (
               <>
                 <span style={mobileMenuBackArrowStyle}>‹</span>
@@ -15779,9 +15780,9 @@ function MobileDashboardMenuDrawer({
         {activeSection === "main" ? (
           <div className="modern-menu-list" style={mobileMenuListWrapStyle}>
             <div className="modern-menu-section" style={mobileMenuSectionHeadingStyle}>Dashboard Extras</div>
-            <MobileMenuLink href="/friends" label="Friends" badge={pendingFriendRequestCount || undefined} />
-            <MobileMenuLink href={currentUserId ? `/profile/${currentUserId}/followers` : "/dashboard"} label="Followers" />
-            <MobileMenuLink href={currentUserId ? `/profile/${currentUserId}/following` : "/dashboard"} label="Following" />
+            <MobileMenuLink returnMenu={activeSection} href="/friends" label="Friends" badge={pendingFriendRequestCount || undefined} />
+            <MobileMenuLink returnMenu={activeSection} href={currentUserId ? `/profile/${currentUserId}/followers` : "/dashboard"} label="Followers" />
+            <MobileMenuLink returnMenu={activeSection} href={currentUserId ? `/profile/${currentUserId}/following` : "/dashboard"} label="Following" />
             {groupsNavigationEnabled() ? <MobileMenuLink href="/groups" label="Groups" /> : <MobileMenuMutedRow label="Groups" />}
             <MobileMenuButton label="Discover" onClick={() => setActiveSection("discover")} />
             <MobileMenuButton label="Parapost Hub" onClick={() => setActiveSection("hub")} />
@@ -15867,9 +15868,9 @@ function MobileDashboardMenuDrawer({
         {activeSection === "ads" ? (
           <div className="modern-menu-list" style={mobileMenuListWrapStyle}>
             <div className="modern-menu-section" style={mobileMenuSectionHeadingStyle}>Ads & Sponsors</div>
-            <MobileMenuLink href="/settings/payments" label="Payments & Promotions" />
-            <MobileMenuLink href="/settings/payments" label="Sponsor Placements" />
-            <MobileMenuLink href="/settings/payments" label="Advertise with Parapost Network" />
+            <MobileMenuLink returnMenu={activeSection} href="/settings/payments" label="Payments & Promotions" />
+            <MobileMenuLink returnMenu={activeSection} href="/settings/payments" label="Sponsor Placements" />
+            <MobileMenuLink returnMenu={activeSection} href="/settings/payments" label="Advertise with Parapost Network" />
             <MobileMenuMutedRow label="Boosted Posts" />
             <MobileMenuMutedRow label="Sponsored Reels" />
 
@@ -15926,12 +15927,12 @@ function MobileDashboardMenuDrawer({
         {activeSection === "settingsAccount" ? (
           <div className="modern-menu-list" style={mobileMenuListWrapStyle}>
             <div className="modern-menu-section" style={mobileMenuSectionHeadingStyle}>Your Account</div>
-            <MobileMenuLink href="/settings" label="Settings Home" />
-            <MobileMenuLink href="/settings/profile" label="Profile Settings" />
-            <MobileMenuLink href="/settings/account" label="Account & Security" />
-            <MobileMenuLink href="/settings/personalization" label="Personalization" />
-            <MobileMenuLink href="/settings/data" label="Data & Account Files" />
-            <MobileMenuLink href="/settings/payments" label="Payments" />
+            <MobileMenuLink returnMenu={activeSection} href="/settings" label="Settings Home" />
+            <MobileMenuLink returnMenu={activeSection} href="/settings/profile" label="Profile Settings" />
+            <MobileMenuLink returnMenu={activeSection} href="/settings/account" label="Account & Security" />
+            <MobileMenuLink returnMenu={activeSection} href="/settings/personalization" label="Personalization" />
+            <MobileMenuLink returnMenu={activeSection} href="/settings/data" label="Data & Account Files" />
+            <MobileMenuLink returnMenu={activeSection} href="/settings/payments" label="Payments" />
             <MobileMenuInfoCardText text="Manage your profile, sign-in security, personalization, account files, and future payment settings from one clean area." />
           </div>
         ) : null}
@@ -15939,14 +15940,14 @@ function MobileDashboardMenuDrawer({
         {activeSection === "settingsPrivacy" ? (
           <div className="modern-menu-list" style={mobileMenuListWrapStyle}>
             <div className="modern-menu-section" style={mobileMenuSectionHeadingStyle}>Privacy & Safety</div>
-            <MobileMenuLink href="/settings/profile-visibility" label="Profile Visibility" />
-            <MobileMenuLink href="/settings/privacy-safety" label="Privacy & Safety Center" />
-            <MobileMenuLink href="/settings/blocked-users" label="Blocked Users" />
-            <MobileMenuLink href="/settings/notifications" label="Notifications" badge={notificationsCount || undefined} />
-            <MobileMenuLink href="/settings/content-feed" label="Posts, Comments & Feed" />
-            <MobileMenuLink href="/settings/content-feed" label="Reels Preferences" />
-            <MobileMenuLink href="/settings/privacy-safety" label="Message Requests" />
-            <MobileMenuLink href="/settings/privacy-safety" label="Reporting & Moderation" />
+            <MobileMenuLink returnMenu={activeSection} href="/settings/profile-visibility" label="Profile Visibility" />
+            <MobileMenuLink returnMenu={activeSection} href="/settings/privacy-safety" label="Privacy & Safety Center" />
+            <MobileMenuLink returnMenu={activeSection} href="/settings/blocked-users" label="Blocked Users" />
+            <MobileMenuLink returnMenu={activeSection} href="/settings/notifications" label="Notifications" badge={notificationsCount || undefined} />
+            <MobileMenuLink returnMenu={activeSection} href="/settings/content-feed" label="Posts, Comments & Feed" />
+            <MobileMenuLink returnMenu={activeSection} href="/settings/reel-preferences" label="Reels Preferences" />
+            <MobileMenuLink returnMenu={activeSection} href="/settings/message-requests" label="Message Requests" />
+            <MobileMenuLink returnMenu={activeSection} href="/settings/reporting-moderation" label="Reporting & Moderation" />
             <MobileMenuInfoCardText text="Control visibility, blocked accounts, notifications, reports, feed preferences, and who can interact with you." />
           </div>
         ) : null}
@@ -15954,14 +15955,14 @@ function MobileDashboardMenuDrawer({
         {activeSection === "settingsHelp" ? (
           <div className="modern-menu-list" style={mobileMenuListWrapStyle}>
             <div className="modern-menu-section" style={mobileMenuSectionHeadingStyle}>Help & Legal</div>
-            <MobileMenuLink href="/settings/help-support" label="Contact Parapost Network" />
-            <MobileMenuLink href="/settings/help-support" label="Report a Problem" />
-            <MobileMenuLink href="/settings/help-support" label="Account Help" />
-            <MobileMenuLink href="/settings/help-support" label="Safety Resources" />
-            <MobileMenuLink href="/settings/legal" label="Legal Center" />
-            <MobileMenuLink href="/settings/legal" label="Terms of Service" />
-            <MobileMenuLink href="/settings/legal" label="Privacy Policy" />
-            <MobileMenuLink href="/settings/legal" label="Community Guidelines" />
+            <MobileMenuLink returnMenu={activeSection} href="/settings/help-support?topic=other" label="Contact Parapost Network" />
+            <MobileMenuLink returnMenu={activeSection} href="/settings/help-support?topic=report_problem" label="Report a Problem" />
+            <MobileMenuLink returnMenu={activeSection} href="/settings/help-support?topic=account" label="Account Help" />
+            <MobileMenuLink returnMenu={activeSection} href="/settings/help-support?topic=privacy_safety" label="Safety Resources" />
+            <MobileMenuLink returnMenu={activeSection} href="/settings/legal" label="Legal Center" />
+            <MobileMenuLink returnMenu={activeSection} href="/settings/legal/terms" label="Terms of Service" />
+            <MobileMenuLink returnMenu={activeSection} href="/settings/legal/privacy" label="Privacy Policy" />
+            <MobileMenuLink returnMenu={activeSection} href="/settings/legal/community-guidelines" label="Community Guidelines" />
             {pendingFriendRequestCount > 0 ? <MobileMenuInfoCardText text={`${pendingFriendRequestCount} pending friend request${pendingFriendRequestCount === 1 ? "" : "s"} may need your attention.`} /> : null}
           </div>
         ) : null}
@@ -15976,13 +15977,21 @@ function MobileMenuLink({
   href,
   label,
   badge,
+  returnMenu,
 }: {
   href: string;
   label: string;
   badge?: number | string;
+  returnMenu?: string;
 }) {
   return (
-    <Link href={href} className="modern-menu-row" data-label={label} style={mobileMenuListRowStyle}>
+    <Link
+      href={
+        returnMenu && href !== "/dashboard"
+          ? `${href}${href.includes("?") ? "&" : "?"}returnMenu=${encodeURIComponent(returnMenu)}`
+          : href
+      }
+      className="modern-menu-row" data-label={label} style={mobileMenuListRowStyle}>
       <span className="modern-menu-label" style={mobileMenuRowLabelStyle}>
         <MobileControlCentreIcon label={label} />
         <span className="modern-menu-label-copy">

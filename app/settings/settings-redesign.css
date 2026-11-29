@@ -831,3 +831,460 @@ button[class~="min-h-11"] {
     scroll-snap-type: none !important;
   }
 }
+
+
+/* PARAPOST SETTINGS RESPONSIVE FOUNDATION */
+
+.settings-app-shell {
+  --pp-page-title: 32px;
+  --pp-section-title: 22px;
+  --pp-card-title: 18px;
+}
+
+html body .settings-app-shell .settings-content-scroll h1 {
+  font-size: var(--pp-page-title) !important;
+  line-height: 1.2 !important;
+  letter-spacing: -0.025em !important;
+  overflow-wrap: anywhere;
+}
+
+html body .settings-app-shell .settings-content-scroll h2 {
+  font-size: var(--pp-section-title) !important;
+  line-height: 1.3 !important;
+}
+
+html body .settings-app-shell .settings-content-scroll h3 {
+  font-size: var(--pp-card-title) !important;
+  line-height: 1.4 !important;
+}
+
+/* Consistent avatar containers and photographs. */
+
+.settings-content-scroll .parapost-settings-avatar-frame {
+  aspect-ratio: 1 / 1;
+  flex-shrink: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+
+.settings-content-scroll img.parapost-settings-avatar {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: cover !important;
+  object-position: center center !important;
+  transform: none !important;
+  margin: 0 !important;
+}
+
+/* Inner pages must not compete with the main scroller. */
+
+html body .settings-app-shell .settings-content-scroll main {
+  overflow-x: clip !important;
+  overflow-y: visible !important;
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Tablet typography. */
+
+@media (min-width: 701px) and (max-width: 1180px) {
+  .settings-app-shell {
+    --pp-page-title: 28px;
+    --pp-section-title: 20px;
+    --pp-card-title: 17px;
+  }
+}
+
+/* Mobile typography. */
+
+@media (max-width: 700px) {
+  .settings-app-shell {
+    --pp-page-title: 23px;
+    --pp-section-title: 18px;
+    --pp-card-title: 16px;
+  }
+}
+
+/* Reduce touch-device rendering overhead. */
+
+@media (max-width: 1180px) {
+  .settings-app-shell > .pointer-events-none.blur-3xl,
+  .settings-content-scroll .pointer-events-none.blur-3xl {
+    display: none !important;
+  }
+
+  .settings-content-scroll [class*="backdrop-blur"] {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}
+
+/* Native document scrolling on smaller screens. */
+
+@media (max-width: 1023px) {
+  html body .settings-app-shell,
+  html body .settings-app-shell .settings-content-scroll {
+    height: auto !important;
+    max-height: none !important;
+    overflow-x: clip !important;
+    overflow-y: visible !important;
+    scrollbar-gutter: auto !important;
+    touch-action: pan-y pinch-zoom !important;
+  }
+}
+
+
+/* PARAPOST SETTINGS BACK CONTROL */
+
+.settings-content-scroll .parapost-settings-back {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  min-height: 44px;
+}
+
+.settings-content-scroll .parapost-settings-back button {
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 600;
+  touch-action: manipulation;
+}
+
+/* PARAPOST NOTIFICATION SETTINGS POLISH */
+
+.settings-content-scroll .notification-preference-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.settings-content-scroll .notification-preference-row > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.settings-content-scroll .notification-preference-row button {
+  flex-shrink: 0;
+  align-self: flex-start;
+  min-height: 44px;
+  touch-action: manipulation;
+}
+
+.settings-content-scroll .notification-preference-card {
+  padding: 14px !important;
+  border-radius: 16px !important;
+  box-shadow: none !important;
+}
+
+.settings-content-scroll .notification-preference-card h3 {
+  font-weight: 600 !important;
+  overflow-wrap: anywhere;
+}
+
+.settings-content-scroll .notification-preference-card p {
+  font-size: 14px !important;
+  line-height: 1.5 !important;
+}
+
+.settings-content-scroll .notification-settings-hero-grid > *,
+.settings-content-scroll .notification-info-card {
+  box-shadow: none !important;
+  border-radius: 18px !important;
+  min-width: 0;
+}
+
+@media (max-width: 1180px) {
+  html body .settings-content-scroll
+  .notification-settings-hero-grid,
+  html body .settings-content-scroll
+  .notification-settings-content-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  html body .settings-content-scroll
+  .notification-settings-hero-grid > * {
+    height: auto !important;
+  }
+}
+
+@media (max-width: 700px) {
+  .settings-content-scroll .notification-preference-card {
+    padding: 12px !important;
+  }
+
+  .settings-content-scroll .notification-preference-row {
+    gap: 10px;
+  }
+
+  .settings-content-scroll .notification-settings-page h1 {
+    line-height: 1.25 !important;
+  }
+
+  .settings-content-scroll .notification-preference-card
+  .rounded-full {
+    max-width: 100%;
+  }
+
+  .settings-content-scroll .notification-settings-page {
+    min-height: 0 !important;
+  }
+}
+
+/* PARAPOST SCROLLING REFINEMENT */
+
+html:has(.settings-app-shell) {
+  scroll-behavior: auto !important;
+}
+
+html body .settings-app-shell .settings-content-scroll {
+  min-width: 0 !important;
+  box-sizing: border-box;
+  scroll-behavior: auto !important;
+}
+
+html body .settings-app-shell .settings-content-scroll main {
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow-x: clip !important;
+  overflow-y: visible !important;
+  scrollbar-gutter: auto !important;
+}
+
+@media (max-width: 1023px) {
+  html body:has(.settings-app-shell) {
+    height: auto !important;
+    max-height: none !important;
+    overflow-x: clip !important;
+    overflow-y: visible !important;
+    overscroll-behavior-y: auto;
+  }
+
+  html body .settings-app-shell,
+  html body .settings-app-shell .settings-content-scroll {
+    height: auto !important;
+    max-height: none !important;
+    overflow-x: clip !important;
+    overflow-y: visible !important;
+  }
+
+  html body .settings-app-shell .settings-content-scroll main {
+    touch-action: pan-y pinch-zoom !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  html body .settings-app-shell {
+    height: 100dvh !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+  }
+
+  html body .settings-app-shell .settings-content-scroll {
+    height: 100% !important;
+    min-height: 0 !important;
+    max-height: 100% !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior-y: contain;
+    scrollbar-gutter: stable;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .settings-app-shell {
+    scroll-behavior: auto !important;
+  }
+
+  .settings-content-scroll {
+    scroll-behavior: auto !important;
+  }
+}
+
+/* PARAPOST SETTINGS TYPOGRAPHY REFINEMENT */
+
+.settings-app-shell {
+  --pp-body-size: 15px;
+  --pp-description-size: 14px;
+  --pp-label-size: 14px;
+  --pp-small-size: 12px;
+}
+
+html body .settings-app-shell .settings-content-scroll h1 {
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+}
+
+html body .settings-app-shell .settings-content-scroll h2 {
+  font-weight: 700 !important;
+  line-height: 1.35 !important;
+  letter-spacing: -0.02em !important;
+  overflow-wrap: anywhere;
+}
+
+html body .settings-app-shell .settings-content-scroll h3 {
+  font-weight: 650 !important;
+  line-height: 1.4 !important;
+  letter-spacing: -0.01em !important;
+  overflow-wrap: anywhere;
+}
+
+/* Descriptions and readable body text. */
+
+.settings-content-scroll p {
+  overflow-wrap: anywhere;
+}
+
+html body .settings-app-shell .settings-content-scroll
+p:not([class~="text-xs"]):not([class~="text-sm"]) {
+  font-size: var(--pp-body-size) !important;
+  line-height: 1.6 !important;
+}
+
+html body .settings-app-shell .settings-content-scroll
+p[class~="text-sm"] {
+  font-size: var(--pp-description-size) !important;
+  line-height: 1.55 !important;
+}
+
+html body .settings-app-shell .settings-content-scroll
+p[class~="text-xs"] {
+  font-size: var(--pp-small-size) !important;
+  line-height: 1.5 !important;
+}
+
+/* Forms and controls. */
+
+.settings-content-scroll label {
+  font-size: var(--pp-label-size);
+  line-height: 1.5;
+}
+
+.settings-content-scroll input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+.settings-content-scroll textarea,
+.settings-content-scroll select {
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.settings-content-scroll textarea {
+  line-height: 1.5;
+}
+
+.settings-content-scroll button {
+  overflow-wrap: anywhere;
+}
+
+/* Prevent long content from expanding cards. */
+
+.settings-content-scroll section,
+.settings-content-scroll article,
+.settings-content-scroll aside {
+  min-width: 0;
+}
+
+.settings-content-scroll section > *,
+.settings-content-scroll article > * {
+  min-width: 0;
+}
+
+/* Legal documents remain comfortable to read. */
+
+html body .settings-app-shell .settings-content-scroll
+.legal-document-title {
+  font-size: var(--pp-page-title) !important;
+  line-height: 1.25 !important;
+}
+
+/* Tablet. */
+
+@media (min-width: 701px) and (max-width: 1180px) {
+  .settings-app-shell {
+    --pp-body-size: 15px;
+    --pp-description-size: 14px;
+    --pp-label-size: 14px;
+  }
+}
+
+/* Mobile. */
+
+@media (max-width: 700px) {
+  .settings-app-shell {
+    --pp-body-size: 14px;
+    --pp-description-size: 13px;
+    --pp-label-size: 14px;
+    --pp-small-size: 12px;
+  }
+
+  html body .settings-app-shell .settings-content-scroll
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+  html body .settings-app-shell .settings-content-scroll textarea,
+  html body .settings-app-shell .settings-content-scroll select {
+    font-size: 16px !important;
+  }
+
+  .settings-content-scroll .grid > * {
+    min-width: 0;
+  }
+
+  .settings-content-scroll .parapost-settings-back {
+    margin-bottom: 4px;
+  }
+}
+
+/* PARAPOST NOTIFICATION FINAL LAYOUT */
+
+.settings-content-scroll .notification-preference-card {
+  background: rgba(255,255,255,0.025);
+}
+
+.settings-content-scroll .notification-preference-row button {
+  width: 64px;
+  height: 36px;
+  min-height: 36px;
+  margin-top: 4px;
+}
+
+.settings-content-scroll .notification-preference-row button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.settings-content-scroll .notification-preference-row h3 {
+  margin-top: 0;
+}
+
+.settings-content-scroll .notification-preference-row p {
+  margin-top: 6px;
+}
+
+.settings-content-scroll .notification-preference-row
+div.flex.flex-wrap.gap-2 {
+  gap: 6px;
+}
+
+@media (max-width: 1180px) {
+  html body .settings-content-scroll
+  .notification-settings-content-grid,
+  html body .settings-content-scroll
+  .notification-settings-hero-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+
+@media (max-width: 700px) {
+  .settings-content-scroll .notification-settings-page
+  .notification-preference-row {
+    align-items: flex-start;
+  }
+
+  .settings-content-scroll .notification-settings-page
+  .notification-preference-card {
+    border-radius: 14px !important;
+  }
+}

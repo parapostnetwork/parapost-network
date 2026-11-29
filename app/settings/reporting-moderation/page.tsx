@@ -8,10 +8,9 @@ export default function ReportingModerationPage() {
       <div className="mx-auto w-full max-w-4xl">
         <div className="mb-6">
           <BackToPrevious
-            label="Back to Privacy & Safety"
-            fallbackHref="/dashboard?menu=settings-privacy"
-            alwaysUseFallback
-          />
+              label="Back"
+              fallbackHref="/settings/privacy-safety"
+            />
         </div>
 
         <section className="rounded-[28px] border border-white/10 bg-white/[0.05] p-5 shadow-2xl sm:p-8">

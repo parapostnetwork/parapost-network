@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/SettingsReturnLink";
 import Image from "next/image";
 import { supabase } from "@/lib/supabase";
 import BackToPrevious from "@/components/BackToPrevious";
@@ -205,7 +205,7 @@ export default function PaymentsSettingsPage() {
           }
 
           .payments-hero-card h1 {
-            font-size: clamp(32px, 12vw, 42px) !important;
+            font-size: var(--pp-page-title) !important;
             line-height: 0.98 !important;
             letter-spacing: -0.05em !important;
           }
@@ -308,15 +308,10 @@ export default function PaymentsSettingsPage() {
 
       <div className="payments-page-inner relative z-10 mx-auto w-full max-w-4xl">
         <div className="payments-back-row mb-5 flex items-center justify-between gap-3">
-          <div className="payments-back-desktop">
-            <BackToPrevious label="Back" fallbackHref="/settings" />
-          </div>
-
-          <div className="payments-back-mobile">
+          <div className="parapost-settings-back">
             <BackToPrevious
-              label="Back to Ads & Sponsors"
-              fallbackHref="/dashboard?menu=ads"
-              alwaysUseFallback
+              label="Back"
+              fallbackHref="/settings"
             />
           </div>
 
@@ -401,7 +396,7 @@ export default function PaymentsSettingsPage() {
           >
             <div className="payments-user-row flex items-center gap-4">
               <div
-                className="grid h-16 w-16 shrink-0 place-items-center overflow-hidden rounded-full text-2xl font-black ring-1 ring-white/15"
+                className="grid h-16 w-16 shrink-0 parapost-settings-avatar-frame place-items-center overflow-hidden rounded-full text-2xl font-black ring-1 ring-white/15"
                 style={{
                   background:
                     "linear-gradient(135deg, var(--parapost-accent-1), var(--parapost-accent-2), var(--parapost-accent-3))",
@@ -415,7 +410,7 @@ export default function PaymentsSettingsPage() {
                     height={64}
                     sizes="64px"
                     unoptimized
-                    className="h-full w-full object-cover object-center"
+                    className="parapost-settings-avatar h-full w-full object-cover object-center"
                   />
                 ) : (
                   getInitial(currentProfile)

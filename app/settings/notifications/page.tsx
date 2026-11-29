@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/SettingsReturnLink";
 import Image from "next/image";
 import { supabase } from "@/lib/supabase";
 import BackToPrevious from "@/components/BackToPrevious";
@@ -387,7 +387,7 @@ export default function NotificationSettingsPage() {
           }
 
           .notification-settings-page h1 {
-            font-size: clamp(2.2rem, 11vw, 3.35rem) !important;
+            font-size: var(--pp-page-title) !important;
             line-height: 0.96 !important;
           }
         }
@@ -442,16 +442,11 @@ export default function NotificationSettingsPage() {
 
       <div className="relative z-10 mx-auto w-full max-w-4xl">
         <div className="notification-settings-back-row mb-5 flex items-center justify-between gap-3">
-          <div className="notification-settings-back-desktop">
-            <BackToPrevious label="Back to Settings" fallbackHref="/settings" />
-          </div>
-
-          <div className="notification-settings-back-mobile">
+          <div className="parapost-settings-back">
             <BackToPrevious
-              label="Back to Privacy & Safety"
-              fallbackHref="/dashboard?menu=settings-privacy"
-              alwaysUseFallback
-             />
+              label="Back"
+              fallbackHref="/settings/privacy-safety"
+            />
           </div>
 
           <span className="shrink-0 rounded-full border border-white/[0.08] bg-white/[0.04] px-3 py-1.5 text-[10px] font-black uppercase tracking-[0.18em] text-slate-400">
@@ -525,7 +520,7 @@ export default function NotificationSettingsPage() {
           >
             <div className="flex items-center gap-4">
               <div
-                className="grid h-16 w-16 shrink-0 place-items-center overflow-hidden rounded-full text-2xl font-black ring-1 ring-white/15"
+                className="grid h-16 w-16 shrink-0 parapost-settings-avatar-frame place-items-center overflow-hidden rounded-full text-2xl font-black ring-1 ring-white/15"
                 style={{
                   background:
                     "linear-gradient(135deg, var(--parapost-accent-1), var(--parapost-accent-2), var(--parapost-accent-3))",
@@ -539,7 +534,7 @@ export default function NotificationSettingsPage() {
                     height={64}
                     sizes="64px"
                     unoptimized
-                    className="h-full w-full object-cover object-center"
+                    className="parapost-settings-avatar h-full w-full object-cover object-center"
                   />
                 ) : (
                   getInitial(currentProfile)
@@ -654,7 +649,7 @@ export default function NotificationSettingsPage() {
                       key={item.key}
                       className="notification-preference-card h-auto rounded-[20px] border border-purple-200/15 bg-black/25 p-4 sm:rounded-[24px]"
                     >
-                      <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+                      <div className="notification-preference-row flex items-start justify-between gap-3">
                         <div className="min-w-0">
                           <div className="flex flex-wrap items-center gap-2">
                             <h3 className="m-0 text-lg font-black tracking-[-0.02em]">
@@ -691,7 +686,9 @@ export default function NotificationSettingsPage() {
                         <button
                           type="button"
                           aria-pressed={enabled}
+                          aria-label={item.title}
                           onClick={() => handleToggle(item.key)}
+                          disabled={saving || pageLoading || !accountPrefsLoaded}
                           className={`relative inline-flex h-8 w-16 shrink-0 self-start items-center rounded-full border transition sm:self-auto ${
                             enabled ? "" : "border-white/10 bg-white/15"
                           }`}
@@ -735,7 +732,7 @@ export default function NotificationSettingsPage() {
                   <button
                     type="button"
                     onClick={handleSavePreferences}
-                    disabled={saving || pageLoading || !currentUserId}
+                    disabled={saving || pageLoading || !currentUserId || !accountPrefsLoaded}
                     className="rounded-2xl px-5 py-3 text-sm font-black shadow-lg transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60"
                     style={{
                       background:

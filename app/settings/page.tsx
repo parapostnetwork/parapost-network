@@ -3,7 +3,7 @@
 import SettingsCategoryIcon from "@/components/SettingsCategoryIcon";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/SettingsReturnLink";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
@@ -411,10 +411,9 @@ export default function SettingsPage() {
         {/* Top bar */}
         <div className="mb-5 flex items-center gap-3">
           <BackToPrevious
-            label="Back to Your Account"
-            fallbackHref="/dashboard?menu=settingsAccount"
-            alwaysUseFallback
-          />
+              label="Back"
+              fallbackHref="/dashboard?menu=settingsAccount"
+            />
         </div>
 
         <h1 className="settings-modern-heading">Settings</h1>
@@ -423,7 +422,7 @@ export default function SettingsPage() {
         <div className="settings-modern-account mb-4">
           <div className="flex items-center gap-4">
             {/* Avatar */}
-            <div className="grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded-full bg-gradient-to-br from-violet-500 to-slate-900 text-sm font-black ring-2 ring-white/10">
+            <div className="grid h-11 w-11 shrink-0 parapost-settings-avatar-frame place-items-center overflow-hidden rounded-full bg-gradient-to-br from-violet-500 to-slate-900 text-sm font-black ring-2 ring-white/10">
               {currentProfile?.avatar_url ? (
                 <Image
                   src={currentProfile.avatar_url}
@@ -432,7 +431,7 @@ export default function SettingsPage() {
                   height={44}
                   sizes="44px"
                   unoptimized
-                  className="h-full w-full object-cover object-center"
+                  className="parapost-settings-avatar h-full w-full object-cover object-center"
                 />
               ) : (
                 getInitial(currentProfile)
