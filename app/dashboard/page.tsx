@@ -15765,7 +15765,11 @@ function MobileDashboardMenuDrawer({
               <span aria-hidden="true" />
             ) : (
               <>
-                <span style={mobileMenuBackArrowStyle}>‹</span>
+                <span className="modern-menu-back-icon" style={mobileMenuBackArrowStyle}><svg aria-hidden="true" width="16" height="16"
+    viewBox="0 0 24 24" fill="none" stroke="currentColor"
+    strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="m15 18-6-6 6-6" />
+  </svg></span>
                 <span style={mobileMenuBackTextStyle}>Back</span>
               </>
             )}
@@ -15915,7 +15919,11 @@ function MobileDashboardMenuDrawer({
       Manage your account and preferences
     </span>
   </span>
-  <span className="modern-account-chevron" aria-hidden="true">›</span>
+  <span className="modern-account-chevron" aria-hidden="true"><svg aria-hidden="true" width="16" height="16"
+    viewBox="0 0 24 24" fill="none" stroke="currentColor"
+    strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="m9 18 6-6-6-6" />
+  </svg></span>
 </button>
             <MobileMenuButton label="Privacy & Safety" onClick={() => setActiveSection("settingsPrivacy")} />
             <MobileMenuButton label="Help & Legal" onClick={() => setActiveSection("settingsHelp")} />
@@ -15998,7 +16006,11 @@ function MobileMenuLink({
       </span>
       <span style={mobileMenuRowRightStyle}>
         {badge ? <span style={mobileMenuBadgeStyle}>{badge}</span> : null}
-        <span className="modern-menu-chevron" style={mobileMenuArrowStyle}>›</span>
+        <span className="modern-menu-chevron" style={mobileMenuArrowStyle}><svg aria-hidden="true" width="16" height="16"
+    viewBox="0 0 24 24" fill="none" stroke="currentColor"
+    strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="m9 18 6-6-6-6" />
+  </svg></span>
       </span>
     </Link>
   );
@@ -16019,7 +16031,11 @@ function MobileMenuButton({
           {label}
         </span>
       </span>
-      <span className="modern-menu-chevron" style={mobileMenuArrowStyle}>›</span>
+      <span className="modern-menu-chevron" style={mobileMenuArrowStyle}><svg aria-hidden="true" width="16" height="16"
+    viewBox="0 0 24 24" fill="none" stroke="currentColor"
+    strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="m9 18 6-6-6-6" />
+  </svg></span>
     </button>
   );
 }
@@ -16072,7 +16088,11 @@ function MobileMenuProfileLinkRow({ profile }: { profile: ProfilePreview }) {
         <span style={mobileMenuProfileNameStyle}>{displayName}</span>
         <span style={mobileMenuProfileMetaStyle}>{subline}</span>
       </span>
-      <span className="modern-menu-chevron" style={mobileMenuArrowStyle}>›</span>
+      <span className="modern-menu-chevron" style={mobileMenuArrowStyle}><svg aria-hidden="true" width="16" height="16"
+    viewBox="0 0 24 24" fill="none" stroke="currentColor"
+    strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="m9 18 6-6-6-6" />
+  </svg></span>
     </Link>
   );
 }

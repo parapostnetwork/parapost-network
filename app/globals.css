@@ -1784,3 +1784,176 @@ html body .modern-control-centre .modern-menu-info {
     margin-inline: auto !important;
   }
 }
+
+/* PARAPOST CONTROL CENTRE PAGE DESIGN */
+
+html body button.parapost-centred-back {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 7px !important;
+  min-height: 44px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  line-height: 20px !important;
+  vertical-align: middle !important;
+}
+
+html body button.parapost-centred-back > span {
+  display: inline-flex !important;
+  align-items: center !important;
+  line-height: 20px !important;
+  margin: 0 !important;
+}
+
+html body .modern-control-centre
+:is(.modern-menu-chevron, .modern-account-chevron,
+.modern-menu-back-icon) {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  align-self: center !important;
+  width: 20px !important;
+  height: 20px !important;
+  line-height: 20px !important;
+  flex-shrink: 0 !important;
+  margin-block: 0 !important;
+  padding: 0 !important;
+  transform: none !important;
+}
+
+html body .modern-control-centre
+:is(.modern-menu-chevron, .modern-account-chevron,
+.modern-menu-back-icon) svg {
+  display: block !important;
+  flex-shrink: 0 !important;
+}
+
+html body .modern-control-centre .modern-menu-back {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 4px !important;
+  line-height: 20px !important;
+}
+
+html body .modern-control-centre .modern-menu-row,
+html body .modern-control-centre .modern-account-centre {
+  align-items: center !important;
+}
+
+html body .parapost-social-topbar {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  margin-bottom: 12px !important;
+}
+
+html body .parapost-modern-social-page {
+  background: var(--parapost-page-bg, #101116) !important;
+}
+
+html body .parapost-modern-social-shell {
+  width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+
+html body .parapost-modern-social-heading,
+html body .parapost-modern-social-list {
+  background: rgba(255,255,255,.035) !important;
+  border: 1px solid rgba(255,255,255,.10) !important;
+  border-radius: 16px !important;
+  padding: 18px !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+html body .parapost-modern-social-heading > p {
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  line-height: 1.5 !important;
+  margin-block: 6px !important;
+}
+
+html body .parapost-modern-social-heading > p:first-child {
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: .06em !important;
+}
+
+html body .parapost-modern-social-list-header {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 6px 12px !important;
+  font-size: 14px !important;
+}
+
+html body .parapost-modern-social-list-header small {
+  font-size: 12px !important;
+  font-weight: 400 !important;
+}
+
+html body .friends-page-root .friends-stats-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3,minmax(0,1fr)) !important;
+  gap: 8px !important;
+}
+
+html body .friends-page-root .friends-stats-grid > div {
+  min-width: 0 !important;
+  min-height: 0 !important;
+  padding: 12px !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+  background: rgba(255,255,255,.035) !important;
+}
+
+html body .friends-page-root .friends-stats-grid strong {
+  font-size: 22px !important;
+}
+
+html body .friends-page-root .friends-stats-grid span {
+  font-size: 10px !important;
+  letter-spacing: .03em !important;
+}
+
+html body .friends-page-root .friends-top-actions {
+  display: grid !important;
+  grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+  gap: 8px !important;
+}
+
+html body .friends-page-root .friends-top-actions > a {
+  grid-column: 1 / -1 !important;
+}
+
+html body .friends-page-root .friends-top-actions > * {
+  min-height: 36px !important;
+  padding: 8px 12px !important;
+  border-radius: 10px !important;
+  font-size: 13px !important;
+  box-sizing: border-box !important;
+}
+
+@media (max-width: 700px) {
+  html body .parapost-modern-social-heading,
+  html body .parapost-modern-social-list {
+    padding: 14px !important;
+    border-radius: 14px !important;
+  }
+
+  html body .friends-page-root .friends-stats-grid > div {
+    padding: 9px 6px !important;
+  }
+
+  html body .friends-page-root .friends-search-input {
+    min-height: 44px !important;
+    font-size: 14px !important;
+  }
+}

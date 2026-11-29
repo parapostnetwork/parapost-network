@@ -168,8 +168,8 @@ export default function ProfileFollowersPage() {
   };
 
   return (
-    <main style={pageStyle}>
-      <section style={shellStyle}>
+    <main className="parapost-modern-social-page" style={pageStyle}>
+      <section className="parapost-modern-social-shell" style={shellStyle}>
         <div className="parapost-social-back">
           <BackToPrevious
             label="Back"
@@ -177,7 +177,7 @@ export default function ProfileFollowersPage() {
           />
         </div>
 
-        <div style={headerCardStyle}>
+        <div className="parapost-modern-social-heading" style={headerCardStyle}>
           <p style={eyebrowStyle}>Parapost Network</p>
           <h1 data-parapost-social-title="true" style={titleStyle}>Followers</h1>
           <p style={subtitleStyle}>
@@ -189,8 +189,8 @@ export default function ProfileFollowersPage() {
           </div>
         </div>
 
-        <div style={listCardStyle}>
-          <div style={listHeaderStyle}>
+        <div className="parapost-modern-social-list" style={listCardStyle}>
+          <div className="parapost-modern-social-list-header" style={listHeaderStyle}>
             <span>{followers.length} follower{followers.length === 1 ? "" : "s"}</span>
             {isOwnProfile ? <small style={helperTextStyle}>You can remove followers from this list.</small> : null}
           </div>

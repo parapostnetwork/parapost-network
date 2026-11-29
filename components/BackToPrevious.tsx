@@ -69,16 +69,17 @@ export default function BackToPrevious({
     <button
       type="button"
       onClick={handleBack}
-      className="inline-flex items-center gap-1.5 text-sm font-bold leading-none no-underline transition hover:text-white"
+      className="parapost-centred-back inline-flex items-center gap-1.5 text-sm font-bold leading-none no-underline transition hover:text-white"
       style={{ color: "var(--parapost-accent-text)" }}
       aria-label={cleanLabel}
     >
-      <span
-        aria-hidden="true"
-        className="inline-flex shrink-0 items-center text-[1.15em] leading-none"
-      >
-        ←
-      </span>
+      <svg aria-hidden="true" width="16" height="16"
+        viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" strokeWidth="2"
+        strokeLinecap="round" strokeLinejoin="round"
+        style={{ display: "block", flexShrink: 0 }}>
+        <path d="M19 12H5M12 19l-7-7 7-7" />
+      </svg>
 
       <span className="inline-flex items-center leading-none">
         {cleanLabel}

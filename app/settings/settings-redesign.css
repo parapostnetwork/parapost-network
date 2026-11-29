@@ -1401,3 +1401,65 @@ div:has(> .parapost-settings-back) > :is(span, button) {
     letter-spacing: 0.08em !important;
   }
 }
+
+/* PARAPOST MODERN SETTINGS CARD DESIGN */
+
+html body .settings-app-shell
+:is(.help-support-back-row, .payments-back-row,
+.notification-settings-back-row, .account-settings-back-row,
+.blocked-users-back-row, .content-feed-back-row,
+.data-account-back-row, .legal-settings-topbar,
+.personalization-back-row, .privacy-safety-back-row,
+.profile-settings-topbar, .profile-visibility-back-row,
+.legal-document-topbar) {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-direction: row !important;
+  min-height: 44px !important;
+  gap: 12px !important;
+}
+
+html body .settings-app-shell
+.parapost-settings-back {
+  align-self: center !important;
+  display: flex !important;
+  align-items: center !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+html body .settings-app-shell
+div:has(> .parapost-settings-back) > span {
+  align-self: center !important;
+  transform: none !important;
+  margin-block: 0 !important;
+}
+
+html body .settings-app-shell
+:is(.help-support-back-row, .payments-back-row) + section > div {
+  border-radius: 16px !important;
+  background: rgba(255,255,255,.035) !important;
+  border: 1px solid rgba(255,255,255,.10) !important;
+  padding: 18px !important;
+  box-shadow: none !important;
+}
+
+html body .settings-app-shell
+:is(.help-support-back-row, .payments-back-row) + section h1 {
+  font-weight: 650 !important;
+  line-height: 1.25 !important;
+}
+
+@media (max-width: 700px) {
+  html body .settings-app-shell
+  :is(.help-support-back-row, .payments-back-row) + section > div {
+    padding: 14px !important;
+    border-radius: 14px !important;
+  }
+
+  html body .settings-app-shell
+  :is(.help-support-back-row, .payments-back-row) + section h1 {
+    font-size: 21px !important;
+  }
+}

@@ -347,7 +347,12 @@ export default function FriendsListPage() {
         <section className="friends-hero-shell" style={heroShellStyle}>
           <div className="friends-hero-top" style={heroTopStyle}>
             <div>
-              <div style={eyebrowStyle}>Parapost Network</div>
+              <div className="parapost-social-topbar"><div className="parapost-social-back">
+              <BackToPrevious
+                label="Back"
+                fallbackHref="/dashboard"
+              />
+            </div><div style={eyebrowStyle}>Parapost Network</div></div>
               <h1 data-parapost-social-title="true" style={titleStyle}>Friends</h1>
               <p style={subtitleStyle}>Your accepted connections across Parapost.</p>
             </div>
@@ -378,12 +383,7 @@ export default function FriendsListPage() {
               style={searchInputStyle}
             />
 
-            <div className="parapost-social-back">
-              <BackToPrevious
-                label="Back"
-                fallbackHref="/dashboard"
-              />
-            </div>
+
           </div>
 
           <div className="friends-stats-grid" style={statsGridStyle}>
