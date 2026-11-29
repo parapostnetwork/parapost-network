@@ -7831,9 +7831,7 @@ export default function DashboardPage() {
           overscroll-behavior: none !important;
         }
 
-        .dashboard-mobile-menu-drawer * {
-          overscroll-behavior: contain;
-        }
+
 
         .dashboard-mobile-menu-scroll-area {
           min-width: 0;
@@ -17260,7 +17258,7 @@ const mobileMenuScrollAreaStyle: CSSProperties = {
   height: "auto",
   overflowY: "auto",
   overflowX: "hidden",
-  padding: "0 max(16px, env(safe-area-inset-right)) calc(112px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left))",
+  padding: "0 max(12px, env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left))",
   WebkitOverflowScrolling: "touch",
   overscrollBehaviorY: "contain",
   overscrollBehaviorX: "none",
