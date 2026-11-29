@@ -4391,7 +4391,9 @@ function MessagesPage() {
                               fontWeight: unread > 0 ? 850 : 500,
                             }}>
                               {group.last_body
-                                ? `${group.last_sender_name || "Member"}: ${group.last_body}`
+                                ? group.last_sender_id === null
+                                  ? group.last_body
+                                  : `${group.last_sender_name || "Member"}: ${group.last_body}`
                                 : `${group.member_count} members · Group chat`}
                             </span>
 
