@@ -167,3 +167,79 @@
     touch-action: manipulation;
   }
 }
+
+
+/* Compact Parachat phone controls */
+@media (max-width: 640px) {
+  .actions {
+    gap: 0;
+  }
+
+  .own .actions {
+    padding-right: 3px;
+  }
+
+  .received .actions {
+    padding-left: 3px;
+  }
+
+  .actions button {
+    width: 30px;
+    height: 40px;
+    font-size: 18px;
+  }
+
+  .actions button svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+
+/* Expandable phone message actions */
+.compactToggle {
+  display: none;
+}
+
+.mobileExpanded {
+  isolation: isolate;
+}
+
+@media (max-width: 640px) {
+  .compactToggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 36px;
+    width: 36px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: #a8a5b1;
+    font-size: 20px;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  .compactToggle:focus-visible {
+    outline: 2px solid #bc92ef;
+    outline-offset: -3px;
+  }
+
+  .root:not(.mobileExpanded) .actions {
+    display: none;
+  }
+
+  .root.mobileExpanded .actions {
+    display: flex;
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .mobileExpanded .actions button {
+    width: 32px;
+    height: 44px;
+  }
+}

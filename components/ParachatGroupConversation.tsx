@@ -330,7 +330,7 @@ export default function GroupConversation({
         minHeight: 86,
         boxSizing: "border-box",
       }}>
-        <div style={headerLeftStyle}>
+        <div className="parachat-group-header-left" style={headerLeftStyle}>
         <Link
           href="/messages"
           className="parachat-mobile-back"
@@ -351,19 +351,19 @@ export default function GroupConversation({
         ) : null}
 
         <div style={{ minWidth: 0 }}>
-          <h2 style={headerTitleStyle}>{name}</h2>
+          <h2 className="parachat-group-name" style={headerTitleStyle}>{name}</h2>
 
-          <div style={headerSubtitleStyle}>
+          <div className="parachat-group-subtitle" style={headerSubtitleStyle}>
             {members.length} visible members
           </div>
         </div>
         </div>
 
-        <div style={headerActionsStyle}>
+        <div className="parachat-group-header-actions" style={headerActionsStyle}>
         {available ? (
           <button
             type="button"
-            aria-label="Group settings"
+            className="parachat-group-settings-button" aria-label="Group settings"
             aria-expanded={settingsOpen}
             onClick={() => setSettingsOpen(!settingsOpen)}
             style={closeChatButtonStyle}
@@ -374,7 +374,7 @@ export default function GroupConversation({
 
         <Link
           href="/messages"
-          aria-label="Close group conversation"
+          className="parachat-group-close" aria-label="Close group conversation"
           style={{
             ...closeChatButtonStyle,
             textDecoration: "none",
@@ -525,6 +525,7 @@ export default function GroupConversation({
 
           const timeLabel = (value: string) =>
             new Date(value).toLocaleTimeString([], {
+              hour12: true,
               hour: "numeric",
               minute: "2-digit",
             });
@@ -631,7 +632,7 @@ export default function GroupConversation({
                 </div>
               ) : null}
 
-              <div style={{
+              <div className="parachat-group-message-row" style={{
                 ...messageRowStyle,
                 alignItems: "flex-start",
                 marginTop: continuesPrevious ? 0 : 5,
@@ -688,7 +689,7 @@ export default function GroupConversation({
                   )
                 ) : null}
 
-                <div style={{
+                <div className="parachat-group-bubble-wrap" style={{
                   ...bubbleWrapStyle,
                   minWidth: 0,
                   alignItems: own ? "flex-end" : "flex-start",

@@ -164,6 +164,7 @@ function formatMessageTime(value?: string | null) {
 
   if (sameDay) {
     return date.toLocaleTimeString([], {
+      hour12: true,
       hour: "numeric",
       minute: "2-digit",
     });
@@ -3735,6 +3736,258 @@ function MessagesPage() {
           }
         }
 
+
+        /* Compact private Parachat mobile layout */
+        @media (max-width: 640px) {
+          .parachat-mobile-chat-open .parachat-panel > .parachat-private-header {
+            padding: calc(8px + env(safe-area-inset-top, 0px)) 10px 8px !important;
+            gap: 6px !important;
+          }
+
+          .parachat-private-header-left {
+            flex: 1 !important;
+            min-width: 0 !important;
+            gap: 7px !important;
+          }
+
+          .parachat-private-header-left > div:last-child {
+            flex: 1 !important;
+            min-width: 0 !important;
+          }
+
+          .parachat-private-avatar {
+            width: 40px !important;
+            height: 40px !important;
+            flex: 0 0 40px !important;
+            box-sizing: border-box !important;
+            border-width: 1px !important;
+            padding: 1px !important;
+          }
+
+          .parachat-private-avatar > img,
+          .parachat-private-avatar > div {
+            width: 100% !important;
+            height: 100% !important;
+            border-width: 0 !important;
+          }
+
+          .parachat-private-name {
+            font-size: 17px !important;
+            line-height: 1.2 !important;
+            margin: 0 !important;
+            white-space: nowrap !important;
+            overflow: hidden !important;
+            text-overflow: ellipsis !important;
+          }
+
+          .parachat-private-subtitle {
+            font-size: 12px !important;
+            line-height: 1.3 !important;
+            white-space: nowrap !important;
+            overflow: hidden !important;
+            text-overflow: ellipsis !important;
+          }
+
+          .parachat-private-header-actions {
+            gap: 5px !important;
+            flex-shrink: 0 !important;
+          }
+
+          .parachat-private-profile {
+            min-height: 38px !important;
+            padding: 7px 10px !important;
+            font-size: 12px !important;
+            box-sizing: border-box !important;
+          }
+
+          .parachat-private-close {
+            display: none !important;
+          }
+
+          .parachat-private-header .parachat-mobile-back {
+            width: 40px !important;
+            height: 40px !important;
+            min-width: 40px !important;
+            padding: 0 !important;
+            font-size: 18px !important;
+          }
+
+          .parachat-mobile-chat-open .parachat-messages {
+            padding: 10px 10px 12px !important;
+            scrollbar-width: none !important;
+          }
+
+          .parachat-messages::-webkit-scrollbar {
+            display: none !important;
+          }
+
+          .parachat-private-stack {
+            gap: 8px !important;
+          }
+
+          .parachat-private-message-group {
+            gap: 4px !important;
+          }
+
+          .parachat-private-message-row {
+            min-width: 0 !important;
+            margin-bottom: 0 !important;
+          }
+
+          .parachat-private-bubble-wrap {
+            max-width: 100% !important;
+            min-width: 0 !important;
+            width: fit-content !important;
+          }
+
+          .parachat-private-meta {
+            margin-top: 3px !important;
+          }
+
+          .parachat-private-time {
+            font-size: 11px !important;
+            line-height: 1.3 !important;
+          }
+
+          .parachat-mobile-chat-open .parachat-composer {
+            padding: 8px 10px calc(10px + env(safe-area-inset-bottom, 0px)) !important;
+            box-shadow: 0 -4px 12px rgba(0,0,0,.15) !important;
+          }
+
+          .parachat-composer-row {
+            gap: 6px !important;
+          }
+
+          .parachat-composer-row > button:not([type="submit"]) {
+            width: 40px !important;
+            min-width: 40px !important;
+            height: 40px !important;
+            padding: 0 !important;
+          }
+
+          .parachat-mobile-chat-open .parachat-composer-row textarea {
+            flex: 1 1 0% !important;
+            min-width: 0 !important;
+            font-size: 16px !important;
+            padding: 10px !important;
+          }
+
+          .parachat-private-send {
+            min-width: 56px !important;
+            width: auto !important;
+            height: 44px !important;
+            padding: 0 12px !important;
+            font-size: 13px !important;
+            white-space: nowrap !important;
+          }
+
+          .parachat-private-send:disabled {
+            opacity: 1 !important;
+            background: #30263e !important;
+            color: #a9a0b7 !important;
+            box-shadow: none !important;
+          }
+        }
+
+
+        /* Compact group Parachat mobile layout */
+        @media (max-width: 640px) {
+          .parachat-mobile-chat-open .parachat-group-header {
+            min-height: 60px !important;
+            padding: calc(8px + env(safe-area-inset-top, 0px)) 10px 8px !important;
+            gap: 6px !important;
+          }
+
+          .parachat-group-header-left {
+            flex: 1 !important;
+            min-width: 0 !important;
+            gap: 7px !important;
+          }
+
+          .parachat-group-header-left > div:last-child {
+            flex: 1 !important;
+            min-width: 0 !important;
+          }
+
+          .parachat-group-name {
+            font-size: 17px !important;
+            line-height: 1.2 !important;
+            white-space: nowrap !important;
+            overflow: hidden !important;
+            text-overflow: ellipsis !important;
+          }
+
+          .parachat-group-subtitle {
+            font-size: 12px !important;
+            white-space: nowrap !important;
+            overflow: hidden !important;
+            text-overflow: ellipsis !important;
+          }
+
+          .parachat-group-header-actions {
+            flex-shrink: 0 !important;
+            gap: 4px !important;
+          }
+
+          .parachat-group-close {
+            display: none !important;
+          }
+
+          .parachat-group-settings-button,
+          .parachat-group-header .parachat-mobile-back {
+            width: 40px !important;
+            height: 40px !important;
+            min-width: 40px !important;
+            padding: 0 !important;
+          }
+
+          .parachat-group-message-row {
+            gap: 5px !important;
+            min-width: 0 !important;
+          }
+
+          .parachat-group-bubble-wrap {
+            max-width: 100% !important;
+            min-width: 0 !important;
+          }
+
+          section.parachat-messages[aria-label="Group messages"] {
+            gap: 6px !important;
+            scrollbar-width: none !important;
+          }
+
+          .parachat-composer-row button[type="submit"] {
+            min-width: 56px !important;
+            height: 44px !important;
+            padding: 0 12px !important;
+            font-size: 13px !important;
+          }
+
+          .parachat-composer-row button[type="submit"]:disabled {
+            opacity: 1 !important;
+            background: #30263e !important;
+            color: #a9a0b7 !important;
+            box-shadow: none !important;
+          }
+        }
+
+
+        /* Mobile Parachat rendering stabilization */
+        @media (max-width: 980px) {
+          .parachat-mobile-chat-open .parachat-panel,
+          .parachat-mobile-chat-open .parachat-private-header,
+          .parachat-mobile-chat-open .parachat-group-header,
+          .parachat-mobile-chat-open .parachat-composer,
+          .parachat-mobile-chat-open .parachat-messages {
+            backdrop-filter: none !important;
+            -webkit-backdrop-filter: none !important;
+          }
+
+          .parachat-mobile-chat-open .parachat-panel {
+            background: #070a10 !important;
+          }
+        }
+
         @media (min-width: 981px) {
           .parachat-inbox {
             overflow-x: hidden !important;
@@ -4345,8 +4598,8 @@ function MessagesPage() {
             </div>
           ) : (
             <>
-              <header style={chatHeaderStyle}>
-                <div style={headerLeftStyle}>
+              <header className="parachat-private-header" style={chatHeaderStyle}>
+                <div className="parachat-private-header-left" style={headerLeftStyle}>
                   <button
                     type="button"
                     className="parachat-mobile-back"
@@ -4357,7 +4610,7 @@ function MessagesPage() {
                     ←
                   </button>
 
-                  <div style={avatarWrapStyle}>
+                  <div className="parachat-private-avatar" style={avatarWrapStyle}>
                     {activeProfile?.avatar_url ? (
                       <img src={activeProfile.avatar_url} alt="" style={avatarImageStyle} />
                     ) : (
@@ -4368,8 +4621,8 @@ function MessagesPage() {
                   </div>
 
                   <div style={{ minWidth: 0 }}>
-                    <h2 style={headerTitleStyle}>{activeName}</h2>
-                    <div style={headerSubtitleStyle}>
+                    <h2 className="parachat-private-name" style={headerTitleStyle}>{activeName}</h2>
+                    <div className="parachat-private-subtitle" style={headerSubtitleStyle}>
                       {activeConversationIsAcceptedFriend
                         ? isParachatProfileActuallyOnline(activeProfile)
                           ? "Online now"
@@ -4379,11 +4632,11 @@ function MessagesPage() {
                   </div>
                 </div>
 
-                <div style={headerActionsStyle}>
+                <div className="parachat-private-header-actions" style={headerActionsStyle}>
                   {activeConversation?.otherUserId ? (
                     <Link
                       href={`/profile/${activeConversation.otherUserId}`}
-                      style={profileButtonStyle}
+                      className="parachat-private-profile" style={profileButtonStyle}
                     >
                       Profile
                     </Link>
@@ -4392,7 +4645,7 @@ function MessagesPage() {
                   <button
                     type="button"
                     onClick={handleCloseActiveConversation}
-                    style={closeChatButtonStyle}
+                    className="parachat-private-close" style={closeChatButtonStyle}
                     aria-label="Close this Parachat"
                     title="Close Parachat"
                   >
@@ -4438,7 +4691,7 @@ function MessagesPage() {
                     <div ref={messagesEndRef} />
                   </>
                 ) : (
-                  <div style={messageStackStyle}>
+                  <div className="parachat-private-stack" style={messageStackStyle}>
                     {hasMoreMessages || loadingOlderMessages ? (
                       <div
                         style={{
@@ -4455,7 +4708,7 @@ function MessagesPage() {
                     ) : null}
 
                     {groupedMessages.map((group) => (
-                      <div key={group.label} style={messageGroupStyle}>
+                      <div key={group.label} className="parachat-private-message-group" style={messageGroupStyle}>
                         <div style={dateDividerStyle}>
                           <span>{group.label}</span>
                         </div>
@@ -4535,7 +4788,7 @@ function MessagesPage() {
                           return (
                             <div
                               key={message.id}
-                              style={{
+                              className="parachat-private-message-row" style={{
                                 ...messageRowStyle,
                                 marginTop: continuesPrevious ? 0 : 5,
                                 justifyContent: isMine ? "flex-end" : "flex-start",
@@ -4544,7 +4797,7 @@ function MessagesPage() {
 
 
                               <div
-                                style={{
+                                className="parachat-private-bubble-wrap" style={{
                                   ...bubbleWrapStyle,
                                   alignItems: isMine ? "flex-end" : "flex-start",
                                 }}
@@ -4659,23 +4912,26 @@ function MessagesPage() {
                                   isDeletingMessage ||
                                   message.id === latestReadMessage?.id ||
                                   message.id === latestOutgoingMessage?.id ? (
-                                <div style={messageMetaRowStyle}>
-                                  <span style={messageTimeStyle}>
+                                <div className="parachat-private-meta" style={messageMetaRowStyle}>
+                                  <span className="parachat-private-time" style={messageTimeStyle}>
                                     {isDeletingMessage
                                       ? "Deleting..."
                                       : isMine
                                         ? message.is_read === true
                                           ? message.read_at
                                             ? `Read ${new Date(message.read_at).toLocaleTimeString([], {
+                                                hour12: true,
                                                 hour: "numeric",
                                                 minute: "2-digit",
                                               })}`
                                             : "Read"
                                           : `Sent · ${new Date(message.created_at).toLocaleTimeString([], {
+                                              hour12: true,
                                               hour: "numeric",
                                               minute: "2-digit",
                                             })}`
                                         : new Date(message.created_at).toLocaleTimeString([], {
+                                            hour12: true,
                                             hour: "numeric",
                                             minute: "2-digit",
                                           })}
@@ -4818,7 +5074,7 @@ function MessagesPage() {
                   />
 
                   <button
-                    type="submit"
+                    type="submit" className="parachat-private-send"
                     disabled={sendDisabled}
                     style={{
                       ...sendButtonStyle,

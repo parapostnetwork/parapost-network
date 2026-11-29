@@ -58,6 +58,7 @@ export default function ParachatMessageControls({
   const busyRef = useRef(false);
 
   const [pickerOpen, setPickerOpen] = useState(false);
+  const [mobileActionsOpen, setMobileActionsOpen] = useState(false);
   const [position, setPosition] = useState({
     top: 0,
     left: 0,
@@ -68,6 +69,30 @@ export default function ParachatMessageControls({
   const active = reactions.filter(
     (reaction) => (counts[reaction] || 0) > 0
   );
+
+  useEffect(() => {
+    if (!mobileActionsOpen) return;
+
+    function outside(event: PointerEvent) {
+      if (!root.current?.contains(event.target as Node)) {
+        setMobileActionsOpen(false);
+      }
+    }
+
+    function keyboard(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setMobileActionsOpen(false);
+      }
+    }
+
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("keydown", keyboard);
+
+    return () => {
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("keydown", keyboard);
+    };
+  }, [mobileActionsOpen]);
 
   function openPicker() {
     if (!onReact || disabled || busyRef.current) return;
@@ -92,6 +117,7 @@ export default function ParachatMessageControls({
 
     setError("");
     setPickerOpen(true);
+    setMobileActionsOpen(false);
   }
 
   async function react(reaction: ParachatReaction) {
@@ -156,6 +182,7 @@ export default function ParachatMessageControls({
         pickerOpen || menuOpen
           ? styles.active : "",
         active.length ? styles.hasReactions : "",
+        mobileActionsOpen ? styles.mobileExpanded : "",
       ].join(" ")}
     >
       <div
@@ -187,6 +214,22 @@ export default function ParachatMessageControls({
           </button>
         ) : null}
       </div>
+
+      <button
+        type="button"
+        className={styles.compactToggle}
+        aria-label={mobileActionsOpen
+          ? "Hide message actions"
+          : "Show message actions"}
+        aria-expanded={mobileActionsOpen}
+        disabled={disabled}
+        onClick={(event) => {
+          event.stopPropagation();
+          setMobileActionsOpen((previous) => !previous);
+        }}
+      >
+        {mobileActionsOpen ? "×" : "⋯"}
+      </button>
 
       <div className={styles.actions}>
         {onReact ? (
@@ -224,6 +267,7 @@ export default function ParachatMessageControls({
             onClick={() => {
               setPickerOpen(false);
               onReply();
+              setMobileActionsOpen(false);
             }}
           >
             <svg width="19" height="19"
@@ -250,6 +294,7 @@ export default function ParachatMessageControls({
             event.stopPropagation();
             setPickerOpen(false);
             onMore(event.currentTarget);
+            setMobileActionsOpen(false);
           }}
         >
           ⋯
