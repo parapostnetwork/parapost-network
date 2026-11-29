@@ -764,7 +764,7 @@ export default function ProfileSettingsPage() {
           }
 
           .profile-settings-topbar {
-            align-items: flex-start !important;
+            align-items: center !important;
             gap: 12px !important;
           }
 

@@ -206,7 +206,7 @@ export default function ProfileVisibilitySettingsPage() {
           }
 
           .profile-visibility-back-row{
-            align-items:flex-start !important;
+            align-items: center !important;
           }
 
           .profile-visibility-page h1{

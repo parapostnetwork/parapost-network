@@ -462,7 +462,7 @@ export default function PersonalizationSettingsPage() {
           }
 
           .personalization-back-row {
-            align-items: flex-start !important;
+            align-items: center !important;
           }
 
           .parapost-personalization-page h1 {

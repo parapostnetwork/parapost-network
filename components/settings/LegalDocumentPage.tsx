@@ -62,8 +62,8 @@ export default function LegalDocumentPage({
           }
 
           .legal-document-topbar {
-            align-items: flex-start !important;
-            flex-direction: column !important;
+            align-items: center !important;
+            flex-direction: row !important;
           }
 
           .legal-document-hero,

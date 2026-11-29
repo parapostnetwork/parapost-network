@@ -383,7 +383,7 @@ export default function NotificationSettingsPage() {
           }
 
           .notification-settings-back-row {
-            align-items: flex-start !important;
+            align-items: center !important;
           }
 
           .notification-settings-page h1 {

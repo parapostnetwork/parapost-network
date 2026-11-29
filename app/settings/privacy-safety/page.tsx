@@ -285,7 +285,7 @@ export default function PrivacySafetySettingsPage() {
           }
 
           .privacy-safety-back-row {
-            align-items: flex-start !important;
+            align-items: center !important;
           }
 
           .privacy-safety-settings-page h1 {

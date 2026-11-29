@@ -294,7 +294,7 @@ export default function HelpSupportSettingsPage() {
           }
 
           .help-support-back-row {
-            align-items: flex-start !important;
+            align-items: center !important;
           }
 
           .help-support-hero-title {

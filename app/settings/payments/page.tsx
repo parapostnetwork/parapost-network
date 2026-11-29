@@ -185,7 +185,7 @@ export default function PaymentsSettingsPage() {
           }
 
           .payments-back-row {
-            align-items: flex-start !important;
+            align-items: center !important;
           }
 
           .payments-page-pill {

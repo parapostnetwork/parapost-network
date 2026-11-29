@@ -347,7 +347,7 @@ export default function ContentFeedSettingsPage() {
           }
 
           .content-feed-back-row {
-            align-items: flex-start !important;
+            align-items: center !important;
           }
 
           .content-feed-settings-page h1 {

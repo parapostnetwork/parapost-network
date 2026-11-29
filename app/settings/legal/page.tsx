@@ -313,7 +313,7 @@ export default function LegalSettingsPage() {
           }
 
           .legal-settings-topbar {
-            align-items: flex-start !important;
+            align-items: center !important;
           }
 
           .legal-settings-card,
@@ -362,8 +362,8 @@ export default function LegalSettingsPage() {
 
         @media (max-width: 767px) {
           .legal-settings-topbar {
-            flex-direction: column !important;
-            align-items: flex-start !important;
+            flex-direction: row !important;
+            align-items: center !important;
           }
 
           .legal-settings-status-pill {

@@ -462,7 +462,7 @@ export default function FriendRequestsPage() {
               </p>
             </div>
 
-            <div className="friend-request-top-actions" style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
+            <div className="friend-request-top-actions" style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap" }}>
               <BackToPrevious
                 label="Back"
                 fallbackHref="/friends"

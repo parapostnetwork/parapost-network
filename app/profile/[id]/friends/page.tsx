@@ -409,7 +409,7 @@ export default function ProfileFriendsPage() {
                     </p>
                   </div>
 
-                  <div style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap" }}>
                     {profile ? (
                       <BackToPrevious
                           label="Back"
