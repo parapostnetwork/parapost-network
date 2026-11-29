@@ -1,6 +1,7 @@
 import { supabase } from "@/lib/supabase";
 import {
   isCommunityStagingTarget,
+  isCommunityProductionTarget,
 } from "@/lib/community/release-target";
 
 export const GROUP_CHAT_MAX_MEMBERS = 50;
@@ -92,8 +93,9 @@ type GroupAction =
   | { action: "promote"; targetUserId: string };
 
 export function groupChatEnabled(): boolean {
-  return isCommunityStagingTarget(
-    process.env.NEXT_PUBLIC_SUPABASE_URL
+  return (
+    isCommunityStagingTarget(process.env.NEXT_PUBLIC_SUPABASE_URL) ||
+    isCommunityProductionTarget(process.env.NEXT_PUBLIC_SUPABASE_URL)
   );
 }
 

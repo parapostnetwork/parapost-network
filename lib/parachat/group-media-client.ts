@@ -6,6 +6,7 @@ import {
 
 import {
   isCommunityStagingTarget,
+  isCommunityProductionTarget,
 } from "@/lib/community/release-target";
 
 const bucket = "parachat-group-media";
@@ -28,6 +29,9 @@ export const GROUP_MEDIA_ACCEPT = PAGE_IMAGE_ACCEPT;
 function ensureStaging() {
   if (
     !isCommunityStagingTarget(
+      process.env.NEXT_PUBLIC_SUPABASE_URL
+    ) &&
+    !isCommunityProductionTarget(
       process.env.NEXT_PUBLIC_SUPABASE_URL
     )
   ) {

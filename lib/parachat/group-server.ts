@@ -4,6 +4,7 @@ import { createClient } from "@supabase/supabase-js";
 import {
   communityServerTargetAllowed,
   isCommunityStagingTarget,
+  isCommunityProductionTarget,
 } from "@/lib/community/release-target";
 
 export const groupChatHeaders = {
@@ -44,7 +45,8 @@ export function groupChatTarget() {
 
   if (
     !url ||
-    !isCommunityStagingTarget(url) ||
+    (!isCommunityStagingTarget(url) &&
+      !isCommunityProductionTarget(url)) ||
     !communityServerTargetAllowed(url)
   ) {
     throw new GroupChatError(

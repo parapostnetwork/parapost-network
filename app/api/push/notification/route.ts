@@ -3,6 +3,7 @@ import { createClient } from "@supabase/supabase-js";
 import webpush from "web-push";
 import {
   isCommunityStagingTarget,
+  isCommunityProductionTarget,
   communityServerTargetAllowed,
 } from "@/lib/community/release-target";
 
@@ -163,7 +164,8 @@ export async function POST(req: Request) {
 
     if (groupNotification) {
       if (
-        !isCommunityStagingTarget(supabaseUrl) ||
+        (!isCommunityStagingTarget(supabaseUrl) &&
+          !isCommunityProductionTarget(supabaseUrl)) ||
         !communityServerTargetAllowed(supabaseUrl)
       ) {
         return NextResponse.json({ ignored: true });
