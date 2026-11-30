@@ -15775,10 +15775,10 @@ function MobileDashboardMenuDrawer({
     }}
   >
     <span
-      role="heading"
+      id="parapost-main-menu-title" role="heading"
       aria-level={2}
       style={{
-        fontSize: "26px",
+        fontSize: "28px",
         fontWeight: 750,
         lineHeight: 1.2,
         textAlign: "left",
@@ -15800,29 +15800,17 @@ function MobileDashboardMenuDrawer({
   </div>
 ) : (
 <div className="modern-menu-header" style={mobileMenuTopBarStyle}>
-          <button type="button" onClick={goBack} disabled={activeSection === "main"} aria-hidden={activeSection === "main"} tabIndex={activeSection === "main" ? -1 : 0} className="modern-menu-back" style={mobileMenuBackButtonStyle} aria-label={activeSection === "main" ? "Close dashboard menu" : "Back to previous menu"}>
-            {activeSection === "main" ? (
-              <span aria-hidden="true" />
-            ) : (
-              <>
+          <button type="button" onClick={goBack} className="modern-menu-back" style={mobileMenuBackButtonStyle} aria-label="Back to previous menu">
+
                 <span className="modern-menu-back-icon" style={mobileMenuBackArrowStyle}><svg aria-hidden="true" width="16" height="16"
     viewBox="0 0 24 24" fill="none" stroke="currentColor"
     strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
     <path d="m15 18-6-6 6-6" />
   </svg></span>
                 <span style={mobileMenuBackTextStyle}>Back</span>
-              </>
-            )}
+
           </button>
-          <h2
-  id={activeSection === "main" ? "parapost-main-menu-title" : undefined}
-  style={activeSection === "main" ? {
-    ...mobileMenuTitleStyle,
-    fontSize: "28px",
-    fontWeight: 750,
-    textAlign: "left"
-  } : mobileMenuTitleStyle}
->{sectionTitle}</h2>
+          <h2 style={mobileMenuTitleStyle}>{sectionTitle}</h2>
           <button type="button" onClick={onClose} className="modern-menu-close" style={mobileMenuCloseButtonStyle} aria-label="Close dashboard menu">×</button>
         </div>
 )}
