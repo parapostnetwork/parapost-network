@@ -15759,8 +15759,26 @@ function MobileDashboardMenuDrawer({
     <>
       <div className="dashboard-mobile-menu-backdrop" style={mobileMenuBackdropStyle} onClick={onClose} />
       <aside ref={menuDrawerRef} className="dashboard-mobile-menu-drawer modern-control-centre" data-section={activeSection} style={mobileMenuDrawerStyle} role="dialog" aria-modal="true" aria-label="Dashboard menu">
-        {activeSection === "main" ? (
-  <div
+        {activeSection !== "main" ? (
+<div className="modern-menu-header" style={mobileMenuTopBarStyle}>
+          <button type="button" onClick={goBack} className="modern-menu-back" style={mobileMenuBackButtonStyle} aria-label="Back to previous menu">
+
+                <span className="modern-menu-back-icon" style={mobileMenuBackArrowStyle}><svg aria-hidden="true" width="16" height="16"
+    viewBox="0 0 24 24" fill="none" stroke="currentColor"
+    strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="m15 18-6-6 6-6" />
+  </svg></span>
+                <span style={mobileMenuBackTextStyle}>Back</span>
+
+          </button>
+          <h2 style={mobileMenuTitleStyle}>{sectionTitle}</h2>
+          <button type="button" onClick={onClose} className="modern-menu-close" style={mobileMenuCloseButtonStyle} aria-label="Close dashboard menu">×</button>
+        </div>
+) : null}
+
+        <div ref={menuScrollRef} className="dashboard-mobile-menu-scroll-area" style={mobileMenuScrollAreaStyle}>
+{activeSection === "main" ? (
+<div
     className="pp-dedicated-main-menu-header"
     style={{
       display: "flex",
@@ -15768,10 +15786,10 @@ function MobileDashboardMenuDrawer({
       justifyContent: "space-between",
       flexShrink: 0,
       minHeight: "58px",
-      padding: "8px 12px",
+      padding: "8px 0",
       boxSizing: "border-box",
-      background: "#101116",
-      borderBottom: "1px solid rgba(255,255,255,.08)"
+      background: "transparent",
+      borderBottom: "none"
     }}
   >
     <span
@@ -15798,24 +15816,7 @@ function MobileDashboardMenuDrawer({
       ×
     </button>
   </div>
-) : (
-<div className="modern-menu-header" style={mobileMenuTopBarStyle}>
-          <button type="button" onClick={goBack} className="modern-menu-back" style={mobileMenuBackButtonStyle} aria-label="Back to previous menu">
-
-                <span className="modern-menu-back-icon" style={mobileMenuBackArrowStyle}><svg aria-hidden="true" width="16" height="16"
-    viewBox="0 0 24 24" fill="none" stroke="currentColor"
-    strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <path d="m15 18-6-6 6-6" />
-  </svg></span>
-                <span style={mobileMenuBackTextStyle}>Back</span>
-
-          </button>
-          <h2 style={mobileMenuTitleStyle}>{sectionTitle}</h2>
-          <button type="button" onClick={onClose} className="modern-menu-close" style={mobileMenuCloseButtonStyle} aria-label="Close dashboard menu">×</button>
-        </div>
-)}
-
-        <div ref={menuScrollRef} className="dashboard-mobile-menu-scroll-area" style={mobileMenuScrollAreaStyle}>
+) : null}
         {activeSection === "main" ? (
   <div className="pp-menu-main">
 
