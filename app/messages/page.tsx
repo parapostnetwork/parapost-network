@@ -1,5 +1,8 @@
 "use client";
 
+import { PresenceWhen } from "@/components/ParapostPresenceProvider";
+
+
 import ParachatMessageControls, {
   type ParachatReaction,
 } from "@/components/ParachatMessageControls";
@@ -213,7 +216,6 @@ function getProfileName(profile?: ProfileRow | null) {
   return profile?.full_name || profile?.username || "Parapost Member";
 }
 
-const PARACHAT_ONLINE_TIMEOUT_MS = 7 * 60 * 1000;
 const PARACHAT_TYPING_IDLE_MS = 1400;
 const PARACHAT_TYPING_REMOTE_TIMEOUT_MS = 3500;
 const PARACHAT_TYPING_BROADCAST_THROTTLE_MS = 700;
@@ -419,18 +421,7 @@ async function attachSignedImageUrls(messages: MessageRow[]) {
   return Promise.all(messages.map((message) => attachSignedImageUrlToMessage(message)));
 }
 
-function isRecentParachatOnlineTimestamp(value?: string | null) {
-  if (!value) return false;
 
-  const time = new Date(value).getTime();
-  if (!Number.isFinite(time)) return false;
-
-  return Date.now() - time <= PARACHAT_ONLINE_TIMEOUT_MS;
-}
-
-function isParachatProfileActuallyOnline(profile?: ProfileRow | null) {
-  return Boolean(profile?.is_online && isRecentParachatOnlineTimestamp(profile.last_seen_at));
-}
 
 function getConversationOtherUserId(conversation: ConversationRow, viewerId: string) {
   return conversation.user_one_id === viewerId
@@ -504,18 +495,6 @@ async function checkParachatBlockedBetween(viewerId: string, otherUserId: string
   return Boolean(data);
 }
 
-async function updateParachatPresence(viewerId: string, isOnline: boolean) {
-  if (!viewerId) return;
-
-  try {
-    await supabase
-      .from("profiles")
-      .update({ is_online: isOnline, last_seen_at: new Date().toISOString() })
-      .eq("id", viewerId);
-  } catch {
-    // Presence updates should never interrupt Parachat.
-  }
-}
 
 async function ensureParachatConversationsForFriends(viewerId: string, friendIds: string[]) {
   const safeFriendIds = [...new Set(friendIds.filter((friendId) => friendId && friendId !== viewerId))];
@@ -2117,56 +2096,6 @@ function MessagesPage() {
     loadInbox();
   }, [loadInbox]);
 
-  useEffect(() => {
-    if (!viewerId || typeof window === "undefined") return;
-
-    let cancelled = false;
-
-    const updatePresence = async (isOnline: boolean) => {
-      if (cancelled) return;
-      await updateParachatPresence(viewerId, isOnline);
-    };
-
-    const shouldMarkOnline = () => {
-      if (typeof navigator !== "undefined" && !navigator.onLine) return false;
-      if (typeof document !== "undefined" && document.visibilityState === "hidden") return false;
-      return true;
-    };
-
-    const markOnlineIfVisible = () => {
-      if (!shouldMarkOnline()) return;
-      void updatePresence(true);
-    };
-
-    void updatePresence(true);
-
-    const heartbeatId = window.setInterval(markOnlineIfVisible, 5 * 60 * 1000);
-
-    const handleVisibilityChange = () => {
-      if (document.visibilityState === "visible") {
-        markOnlineIfVisible();
-        return;
-      }
-
-      void updatePresence(false);
-    };
-
-    const handlePageHide = () => {
-      void updatePresence(false);
-    };
-
-    document.addEventListener("visibilitychange", handleVisibilityChange);
-    window.addEventListener("pagehide", handlePageHide);
-    window.addEventListener("beforeunload", handlePageHide);
-
-    return () => {
-      cancelled = true;
-      window.clearInterval(heartbeatId);
-      document.removeEventListener("visibilitychange", handleVisibilityChange);
-      window.removeEventListener("pagehide", handlePageHide);
-      window.removeEventListener("beforeunload", handlePageHide);
-    };
-  }, [viewerId]);
 
   useEffect(() => {
     if (!viewerId || !activeConversationId) return;
@@ -4436,7 +4365,7 @@ function MessagesPage() {
                           </div>
                         )}
 
-                        {isParachatProfileActuallyOnline(profile) ? <span style={onlineDotStyle} /> : null}
+                        <PresenceWhen profile={profile}><span style={onlineDotStyle} /></PresenceWhen>
                       </div>
 
                       <div style={conversationTextStyle}>
@@ -4619,16 +4548,14 @@ function MessagesPage() {
                       <div style={avatarFallbackStyle}>{getInitial(activeProfile)}</div>
                     )}
 
-                    {isParachatProfileActuallyOnline(activeProfile) ? <span style={onlineDotStyle} /> : null}
+                    <PresenceWhen profile={activeProfile}><span style={onlineDotStyle} /></PresenceWhen>
                   </div>
 
                   <div style={{ minWidth: 0 }}>
                     <h2 className="parachat-private-name" style={headerTitleStyle}>{activeName}</h2>
                     <div className="parachat-private-subtitle" style={headerSubtitleStyle}>
                       {activeConversationIsAcceptedFriend
-                        ? isParachatProfileActuallyOnline(activeProfile)
-                          ? "Online now"
-                          : activeHandle
+                        ? <PresenceWhen profile={activeProfile} fallback={activeHandle}>Online now</PresenceWhen>
                         : "Parachat requires accepted friendship"}
                     </div>
                   </div>

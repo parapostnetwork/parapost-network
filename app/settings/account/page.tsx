@@ -248,7 +248,6 @@ export default function AccountSecuritySettingsPage() {
       return;
     }
 
-    await supabase.from("profiles").update({ is_online: false }).eq("id", userId);
 
     const { error } = await supabase.auth.signOut();
 

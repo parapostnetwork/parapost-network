@@ -1,5 +1,8 @@
 "use client";
 
+import { PresenceWhen } from "@/components/ParapostPresenceProvider";
+
+
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "@/components/SettingsReturnLink";
 import BackToPrevious from "@/components/BackToPrevious";
@@ -13,6 +16,7 @@ type RequestProfile = {
   full_name: string | null;
   avatar_url: string | null;
   is_online?: boolean | null;
+  last_seen_at?: string | null;
 };
 
 type FriendRequestRow = {
@@ -80,7 +84,7 @@ export default function FriendRequestsPage() {
     if (senderIds.length > 0) {
       const { data: profileRows, error: profileError } = await supabase
         .from("profiles")
-        .select("id, username, full_name, avatar_url, is_online")
+        .select("id, username, full_name, avatar_url, is_online, last_seen_at")
         .in("id", senderIds);
 
       if (profileError) {
@@ -603,8 +607,7 @@ export default function FriendRequestsPage() {
                             </div>
                           )}
 
-                          {sender?.is_online && (
-                            <span
+                          <PresenceWhen profile={sender}><span
                               style={{
                                 position: "absolute",
                                 bottom: "2px",
@@ -616,8 +619,7 @@ export default function FriendRequestsPage() {
                                 border: "2px solid #090611",
                                 boxShadow: "0 0 6px rgba(34,197,94,0.6)",
                               }}
-                            />
-                          )}
+                            /></PresenceWhen>
                         </Link>
 
                         <div className="friend-request-copy" style={{ minWidth: 0 }}>

@@ -1,5 +1,8 @@
 "use client";
 
+import { PresenceWhen } from "@/components/ParapostPresenceProvider";
+
+
 import Link from "next/link";
 import { CSSProperties, useEffect, useMemo, useState } from "react";
 import { supabase } from "@/lib/supabase";
@@ -10,6 +13,7 @@ type ProfileRow = {
   full_name: string | null;
   avatar_url: string | null;
   is_online: boolean | null;
+  last_seen_at: string | null;
 };
 
 type MutualFriendsPreviewCardProps = {
@@ -100,7 +104,7 @@ async function getMutualFriends(
 
   const { data: profiles, error: profilesError } = await supabase
     .from("profiles")
-    .select("id, username, full_name, avatar_url, is_online")
+    .select("id, username, full_name, avatar_url, is_online, last_seen_at")
     .in("id", previewIds);
 
   if (profilesError) {
@@ -110,6 +114,7 @@ async function getMutualFriends(
   const typedProfiles = ((profiles ?? []) as ProfileRow[]).map((profile) => ({
     ...profile,
     is_online: profile.is_online ?? null,
+    last_seen_at: profile.last_seen_at ?? null,
   }));
 
   const orderedProfiles: ProfileRow[] = previewIds
@@ -176,8 +181,7 @@ function Avatar({
         <span>{getInitials(profile)}</span>
       )}
 
-      {profile.is_online ? (
-        <span
+      <PresenceWhen profile={profile}><span
           aria-hidden="true"
           style={{
             position: "absolute",
@@ -190,8 +194,7 @@ function Avatar({
             border: "2px solid #07090d",
             boxShadow: "0 0 8px rgba(34,197,94,0.7)",
           }}
-        />
-      ) : null}
+        /></PresenceWhen>
     </Link>
   );
 }

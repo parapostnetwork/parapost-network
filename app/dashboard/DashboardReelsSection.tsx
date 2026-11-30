@@ -1,5 +1,8 @@
 "use client";
 
+import { PresenceWhen } from "@/components/ParapostPresenceProvider";
+
+
 import { CSSProperties, useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -91,18 +94,6 @@ function formatCompactCount(value?: number | string | null) {
   return `${next >= 10 ? next.toFixed(0) : next.toFixed(1)}M`;
 }
 
-function isRecentlyOnline(profile?: ProfilePreview | null) {
-  if (!profile?.is_online) return false;
-
-  if (!profile.last_seen_at) {
-    return Boolean(profile.is_online);
-  }
-
-  const lastSeenTime = new Date(profile.last_seen_at).getTime();
-  if (Number.isNaN(lastSeenTime)) return false;
-
-  return Date.now() - lastSeenTime <= 3 * 60 * 1000;
-}
 
 function reelOwnerId(reel: ReelRow) {
   return reel.creator_profile_id || reel.user_id || "";
@@ -470,7 +461,7 @@ export default function DashboardReelsSection() {
                         <span>{getInitial(profile?.full_name, profile?.username)}</span>
                       )}
 
-                      {isRecentlyOnline(profile) ? <span style={onlineDotStyle} /> : null}
+                      <PresenceWhen profile={profile}><span style={onlineDotStyle} /></PresenceWhen>
                     </div>
 
                     <span style={reelAuthorMetaStyle}>

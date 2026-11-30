@@ -1,4 +1,7 @@
 "use client";
+
+import { usePresenceStatus } from "@/components/ParapostPresenceProvider";
+
 import ParachatNavIcon from "@/components/ParachatNavIcon";
 import MentionTextarea from "@/components/MentionTextarea";
 
@@ -606,20 +609,8 @@ function getDashboardLiveActionLabel(stream: { status?: string | null }) {
   return "View Live Show";
 }
 
-const ONLINE_STATUS_TIMEOUT_MS = 3 * 60 * 1000;
 
-function isRecentOnlineTimestamp(value?: string | null) {
-  if (!value) return false;
 
-  const time = new Date(value).getTime();
-  if (!Number.isFinite(time)) return false;
-
-  return Date.now() - time <= ONLINE_STATUS_TIMEOUT_MS;
-}
-
-function isProfileActuallyOnline(profile?: { is_online?: boolean | null; last_seen_at?: string | null } | null) {
-  return Boolean(profile?.is_online && isRecentOnlineTimestamp(profile.last_seen_at));
-}
 
 function isVideoMediaUrl(url?: string | null) {
   if (!url) return false;
@@ -1616,7 +1607,7 @@ function Avatar({
     flexShrink: 0,
   };
 
-  const isActuallyOnline = isProfileActuallyOnline(profile);
+  const isActuallyOnline = usePresenceStatus(profile);
 
   const avatar = (
     <div style={getAvatarShellStyle(size, isActuallyOnline)}>
@@ -4242,58 +4233,6 @@ export default function DashboardPage() {
     void fetchDashboardData(true);
   }, [fetchDashboardData]);
 
-  useEffect(() => {
-    if (!currentUserId || typeof window === "undefined") return;
-
-    let cancelled = false;
-
-    const updatePresence = async (isOnline: boolean) => {
-      if (cancelled || !currentUserId) return;
-
-      try {
-        await supabase
-          .from("profiles")
-          .update({ is_online: isOnline, last_seen_at: new Date().toISOString() })
-          .eq("id", currentUserId);
-      } catch {
-        // Presence updates should never interrupt the dashboard.
-      }
-    };
-
-    const markOnlineIfVisible = () => {
-      if (!shouldRunDashboardNetworkRefresh()) return;
-      void updatePresence(true);
-    };
-
-    void updatePresence(true);
-
-    const heartbeatId = window.setInterval(markOnlineIfVisible, 120000);
-
-    const handleVisibilityChange = () => {
-      if (document.visibilityState === "visible") {
-        markOnlineIfVisible();
-        return;
-      }
-
-      void updatePresence(false);
-    };
-
-    const handlePageHide = () => {
-      void updatePresence(false);
-    };
-
-    document.addEventListener("visibilitychange", handleVisibilityChange);
-    window.addEventListener("pagehide", handlePageHide);
-    window.addEventListener("beforeunload", handlePageHide);
-
-    return () => {
-      cancelled = true;
-      window.clearInterval(heartbeatId);
-      document.removeEventListener("visibilitychange", handleVisibilityChange);
-      window.removeEventListener("pagehide", handlePageHide);
-      window.removeEventListener("beforeunload", handlePageHide);
-    };
-  }, [currentUserId]);
 
 
   useEffect(() => {
@@ -15705,10 +15644,6 @@ function MobileDashboardMenuDrawer({
       // Disconnect device push notifications before signing out.
       await cleanupPushBeforeLogout(currentUserId);
 
-      await supabase
-        .from("profiles")
-        .update({ is_online: false, last_seen_at: new Date().toISOString() })
-        .eq("id", currentUserId);
 
       const { error: signOutError } = await supabase.auth.signOut();
 

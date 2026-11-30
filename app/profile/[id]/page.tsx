@@ -1,4 +1,7 @@
 "use client";
+
+import { PresenceWhen, usePresenceStatus } from "@/components/ParapostPresenceProvider";
+
 import ParachatNavIcon from "@/components/ParachatNavIcon";
 import MentionTextarea from "@/components/MentionTextarea";
 
@@ -2290,20 +2293,8 @@ function ParaGhostBadgeIcon({
   );
 }
 
-const ONLINE_STATUS_TIMEOUT_MS = 3 * 60 * 1000;
 
-function isRecentOnlineTimestamp(value?: string | null) {
-  if (!value) return false;
 
-  const time = new Date(value).getTime();
-  if (!Number.isFinite(time)) return false;
-
-  return Date.now() - time <= ONLINE_STATUS_TIMEOUT_MS;
-}
-
-function isProfileActuallyOnline(profile?: { is_online?: boolean | null; last_seen_at?: string | null } | null) {
-  return Boolean(profile?.is_online && isRecentOnlineTimestamp(profile.last_seen_at));
-}
 
 
 function TwoLineExpandableComment({
@@ -2587,8 +2578,7 @@ function ProfileLikesModal({
                       ) : (
                         <span>{(profile?.full_name || profile?.username || "P").charAt(0).toUpperCase()}</span>
                       )}
-                      {isProfileActuallyOnline(profile) ? (
-                        <span
+                      <PresenceWhen profile={profile}><span
                           aria-hidden="true"
                           style={{
                             position: "absolute",
@@ -2600,8 +2590,7 @@ function ProfileLikesModal({
                             background: "#22c55e",
                             border: "2px solid #090b11",
                           }}
-                        />
-                      ) : null}
+                        /></PresenceWhen>
                     </span>
                     <span style={{ minWidth: 0, flex: 1 }}>
                       <strong style={{ display: "block", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", fontSize: 15 }}>
@@ -2666,6 +2655,7 @@ export default function ProfilePage() {
   }, [viewerId]);
 
   const [profile, setProfile] = useState<ProfileRow | null>(null);
+  const liveProfileOnline = usePresenceStatus(profile);
   const [profileThought, setProfileThought] = useState<ProfileThoughtRow | null>(null);
   // v31 desktop thought composer: page-owned state so desktop no longer relies on
   // a programmatic click into a nested ProfileThoughtBubble instance.
@@ -3418,10 +3408,6 @@ const handleProfileLogout = async () => {
     // Disconnect device push notifications before signing out.
     await cleanupPushBeforeLogout(viewerId);
 
-    await supabase
-      .from("profiles")
-      .update({ is_online: false, last_seen_at: new Date().toISOString() })
-      .eq("id", viewerId);
 
     const { error } = await supabase.auth.signOut();
 
@@ -3543,7 +3529,7 @@ const loadRecentlyViewedProfiles = useCallback(async (nextViewerId: string) => {
 
     const { data: recentProfilesData, error: recentProfilesError } = await supabase
       .from("profiles")
-      .select("id, username, full_name, bio, avatar_url, is_online, location, website, occupation, paranormal_focus, experience_years, equipment, favorite_locations, availability")
+      .select("id, username, full_name, bio, avatar_url, is_online, last_seen_at, location, website, occupation, paranormal_focus, experience_years, equipment, favorite_locations, availability")
       .in("id", recentProfileIds);
 
     if (recentProfilesError) {
@@ -4443,64 +4429,6 @@ const closeProfileMobileSearch = useCallback(() => {
   loadPage();
 }, [loadPage]);
 
-  useEffect(() => {
-    if (!viewerId || typeof window === "undefined") return;
-
-    let cancelled = false;
-
-    const updatePresence = async (isOnline: boolean) => {
-      if (cancelled || !viewerId) return;
-
-      try {
-        await supabase
-          .from("profiles")
-          .update({ is_online: isOnline, last_seen_at: new Date().toISOString() })
-          .eq("id", viewerId);
-      } catch {
-        // Presence updates should never interrupt the profile page.
-      }
-    };
-
-    const shouldMarkOnline = () => {
-      if (typeof navigator !== "undefined" && !navigator.onLine) return false;
-      if (typeof document !== "undefined" && document.visibilityState === "hidden") return false;
-      return true;
-    };
-
-    const markOnlineIfVisible = () => {
-      if (!shouldMarkOnline()) return;
-      void updatePresence(true);
-    };
-
-    void updatePresence(true);
-
-    const heartbeatId = window.setInterval(markOnlineIfVisible, 120000);
-
-    const handleVisibilityChange = () => {
-      if (document.visibilityState === "visible") {
-        markOnlineIfVisible();
-        return;
-      }
-
-      void updatePresence(false);
-    };
-
-    const handlePageHide = () => {
-      void updatePresence(false);
-    };
-
-    document.addEventListener("visibilitychange", handleVisibilityChange);
-    window.addEventListener("pagehide", handlePageHide);
-    window.addEventListener("beforeunload", handlePageHide);
-
-    return () => {
-      cancelled = true;
-      window.clearInterval(heartbeatId);
-      document.removeEventListener("visibilitychange", handleVisibilityChange);
-      window.removeEventListener("pagehide", handlePageHide);
-      window.removeEventListener("beforeunload", handlePageHide);
-    };
-  }, [viewerId]);
 
 useEffect(() => {
   if (!profileActionsOpen || typeof window === "undefined") return;
@@ -7321,7 +7249,7 @@ useEffect(() => {
     : profileMissingForOwner
       ? getInitial(profileFallbackName, profileFallbackUsername)
       : "";
-  const profileIsActuallyOnline = isOwnProfile || isProfileActuallyOnline(profile);
+  const profileIsActuallyOnline = liveProfileOnline;
   const profileBioValue = (profile?.bio || "").trim();
   const profileHasUsefulBio =
     profileBioValue.length > 0 &&
@@ -10370,7 +10298,7 @@ return (
           0 0 34px rgba(34,211,238,0.20);
         pointer-events: none;
         z-index: 0;
-        animation: profileAvatarOnlineGlow 2.8s ease-in-out infinite;
+        animation: none;
       }
 
       .profile-avatar-offline-ring {

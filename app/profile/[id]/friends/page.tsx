@@ -1,5 +1,7 @@
 "use client";
 
+import { PresenceWhen, usePresenceProfiles } from "@/components/ParapostPresenceProvider";
+
 import Link from "@/components/SettingsReturnLink";
 import BackToPrevious from "@/components/BackToPrevious";
 import { CSSProperties, useEffect, useMemo, useState } from "react";
@@ -13,6 +15,7 @@ type ProfileRow = {
   avatar_url: string | null;
   bio?: string | null;
   is_online?: boolean | null;
+  last_seen_at?: string | null;
   is_private?: boolean | null;
 };
 
@@ -145,8 +148,7 @@ function FriendAvatar({ profile }: { profile: ProfileRow }) {
         </div>
       )}
 
-      {profile.is_online ? (
-        <span
+      <PresenceWhen profile={profile}><span
           style={{
             position: "absolute",
             right: "-5px",
@@ -158,8 +160,7 @@ function FriendAvatar({ profile }: { profile: ProfileRow }) {
             border: "2px solid #07090d",
             boxShadow: "0 0 8px rgba(34,197,94,0.65)",
           }}
-        />
-      ) : null}
+        /></PresenceWhen>
     </Link>
   );
 }
@@ -175,6 +176,7 @@ export default function ProfileFriendsPage() {
   const [viewerId, setViewerId] = useState("");
   const [profile, setProfile] = useState<ProfileRow | null>(null);
   const [friends, setFriends] = useState<ProfileRow[]>([]);
+  const isFriendOnline = usePresenceProfiles(friends);
   const [mutualFriendIds, setMutualFriendIds] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState("");
@@ -223,7 +225,7 @@ export default function ProfileFriendsPage() {
 
         const { data: profileData, error: profileError } = await supabase
           .from("profiles")
-          .select("id, username, full_name, avatar_url, bio, is_online, is_private")
+          .select("id, username, full_name, avatar_url, bio, is_online, last_seen_at, is_private")
           .eq("id", profileId)
           .maybeSingle();
 
@@ -279,7 +281,7 @@ export default function ProfileFriendsPage() {
         if (profileFriendIds.length) {
           const { data: friendRows, error: friendsError } = await supabase
             .from("profiles")
-            .select("id, username, full_name, avatar_url, is_online")
+            .select("id, username, full_name, avatar_url, is_online, last_seen_at")
             .in("id", profileFriendIds);
 
           if (friendsError) {
@@ -340,7 +342,7 @@ export default function ProfileFriendsPage() {
     if (filterMode === "mutual") {
       next = next.filter((friend) => mutualSet.has(friend.id));
     } else if (filterMode === "online") {
-      next = next.filter((friend) => !!friend.is_online);
+      next = next.filter((friend) => isFriendOnline(friend));
     }
 
     if (sortMode === "name_asc") {
@@ -350,7 +352,7 @@ export default function ProfileFriendsPage() {
     }
 
     return next;
-  }, [canViewFriends, friends, mutualFriendIds, searchTerm, filterMode, sortMode]);
+  }, [canViewFriends, friends, mutualFriendIds, searchTerm, filterMode, sortMode, isFriendOnline]);
 
   const totalPages = Math.max(1, Math.ceil(filteredFriends.length / PAGE_SIZE));
 
@@ -366,7 +368,7 @@ export default function ProfileFriendsPage() {
   }, [currentPage, totalPages]);
 
   const mutualSet = useMemo(() => new Set(mutualFriendIds), [mutualFriendIds]);
-  const onlineCount = useMemo(() => friends.filter((friend) => !!friend.is_online).length, [friends]);
+  const onlineCount = useMemo(() => friends.filter((friend) => isFriendOnline(friend)).length, [friends, isFriendOnline]);
 
   return (
     <div className="min-h-screen text-white" style={pageShellStyle}>
@@ -609,7 +611,7 @@ export default function ProfileFriendsPage() {
                                     marginTop: "10px",
                                   }}
                                 >
-                                  {friend.is_online ? (
+                                  {isFriendOnline(friend) ? (
                                     <span style={onlinePillStyle}>Online</span>
                                   ) : (
                                     <span style={mutedPillStyle}>Offline</span>

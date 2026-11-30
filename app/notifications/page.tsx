@@ -1,4 +1,7 @@
 "use client";
+
+import { PresenceWhen } from "@/components/ParapostPresenceProvider";
+
 import SharedGroupPostEngagement from "@/app/groups/SharedGroupPostEngagement";
 import CommunityMobileBottomNav from "@/components/CommunityMobileBottomNav";
 import MentionTextarea from "@/components/MentionTextarea";
@@ -151,20 +154,8 @@ function getNotificationDateSection(value?: string | null): string {
   return "Earlier";
 }
 
-const NOTIFICATIONS_ONLINE_TIMEOUT_MS = 3 * 60 * 1000;
 
-function isRecentNotificationOnlineTimestamp(value?: string | null) {
-  if (!value) return false;
 
-  const time = new Date(value).getTime();
-  if (!Number.isFinite(time)) return false;
-
-  return Date.now() - time <= NOTIFICATIONS_ONLINE_TIMEOUT_MS;
-}
-
-function isNotificationProfileActuallyOnline(profile?: ProfilePreview | null) {
-  return Boolean(profile?.is_online && isRecentNotificationOnlineTimestamp(profile.last_seen_at));
-}
 
 function isParachatNotificationType(type?: string | null) {
   return type === "parachat_message" || type === "parachat_photo";
@@ -3917,7 +3908,7 @@ export default function NotificationsPage() {
                           )}
                         </span>
 
-                        {isNotificationProfileActuallyOnline(notification.actor) ? <span style={onlineDotStyle} /> : null}
+                        <PresenceWhen profile={notification.actor}><span style={onlineDotStyle} /></PresenceWhen>
 
                         <span style={{
                             ...typeBadgeStyle,

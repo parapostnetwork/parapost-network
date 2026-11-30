@@ -1,5 +1,8 @@
 "use client";
 
+import { PresenceWhen } from "@/components/ParapostPresenceProvider";
+
+
 import {
   ChangeEvent,
   FormEvent,
@@ -21,6 +24,7 @@ type ProfileRow = {
   full_name: string | null;
   avatar_url: string | null;
   is_online?: boolean | null;
+  last_seen_at?: string | null;
 };
 
 type ConversationRow = {
@@ -207,7 +211,7 @@ export default function ConversationPage() {
     if (nextOtherUserId) {
       const { data: profileData, error: profileError } = await supabase
         .from("profiles")
-        .select("id, username, full_name, avatar_url, is_online")
+        .select("id, username, full_name, avatar_url, is_online, last_seen_at")
         .eq("id", nextOtherUserId)
         .maybeSingle();
 
@@ -451,13 +455,13 @@ export default function ConversationPage() {
                   <div style={avatarFallbackStyle}>{getInitial(otherProfile)}</div>
                 )}
 
-                {otherProfile?.is_online ? <span style={onlineDotStyle} /> : null}
+                <PresenceWhen profile={otherProfile}><span style={onlineDotStyle} /></PresenceWhen>
               </div>
 
               <div style={{ minWidth: 0 }}>
                 <h1 style={headerTitleStyle}>{loading ? "Loading conversation..." : displayName}</h1>
                 <div style={headerSubtitleStyle}>
-                  {otherProfile?.is_online ? "Online now" : displayHandle}
+                  <PresenceWhen profile={otherProfile} fallback={displayHandle}>Online now</PresenceWhen>
                 </div>
               </div>
             </div>

@@ -1,5 +1,7 @@
 "use client";
 
+import { usePresenceProfiles } from "@/components/ParapostPresenceProvider";
+
 import { CSSProperties, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "@/components/SettingsReturnLink";
 import BackToPrevious from "@/components/BackToPrevious";
@@ -268,16 +270,8 @@ export default function FriendsListPage() {
     });
   }, [friends, searchTerm]);
 
-  const isFriendOnline = useCallback(
-    (profile?: ProfilePreview | null) => {
-      if (!profile?.is_online || !profile.last_seen_at) return false;
-
-      const lastSeenTime = new Date(profile.last_seen_at).getTime();
-      if (Number.isNaN(lastSeenTime)) return false;
-
-      return onlineNow - lastSeenTime <= 3 * 60 * 1000;
-    },
-    [onlineNow]
+  const isFriendOnline = usePresenceProfiles(
+    friends.map(friend => friend.profile)
   );
 
   const onlineCount = useMemo(() => {

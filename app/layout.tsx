@@ -1,3 +1,4 @@
+import ParapostPresenceManager from "@/components/ParapostPresenceManager";
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import ParapostPreferencesProvider from "@/components/ParapostPreferencesProvider";
@@ -43,7 +44,10 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col">
         <ServiceWorkerRegistration />
         <PushNotificationStartup />
-        <ParapostPreferencesProvider>{children}</ParapostPreferencesProvider>
+
+        <ParapostPresenceManager>
+          <ParapostPreferencesProvider>{children}</ParapostPreferencesProvider>
+        </ParapostPresenceManager>
       </body>
     </html>
   );
