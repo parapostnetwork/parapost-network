@@ -420,7 +420,7 @@ export default function ProfileSettingsPage() {
           >
             <div className="flex items-center gap-4">
               <div
-                className="grid h-20 w-20 shrink-0 place-items-center overflow-hidden rounded-[26px] border text-3xl font-black text-white shadow-2xl"
+                className="grid h-16 w-16 shrink-0 place-items-center overflow-hidden rounded-full border text-2xl font-black text-white"
                 style={{
                   borderColor: "var(--parapost-accent-border)",
                   background: "linear-gradient(135deg, var(--parapost-accent-1), var(--parapost-accent-2), var(--parapost-accent-3))",
@@ -431,11 +431,12 @@ export default function ProfileSettingsPage() {
                   <Image
                     src={displayedAvatarPreviewUrl}
                     alt="Profile avatar preview"
-                    width={80}
-                    height={80}
-                    sizes="80px"
+                    width={64}
+                    height={64}
+                    sizes="64px"
                     unoptimized
-                    className="parapost-settings-avatar h-full w-full object-cover object-center"
+                    className="block h-full w-full rounded-full object-cover object-center"
+                    style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center", borderRadius: "50%" }}
                   />
                 ) : (
                   <span>{getInitial(form.full_name, username)}</span>
