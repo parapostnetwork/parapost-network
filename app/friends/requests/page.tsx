@@ -3,7 +3,7 @@
 import { PresenceWhen } from "@/components/ParapostPresenceProvider";
 
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { type CSSProperties, useCallback, useEffect, useMemo, useState } from "react";
 import Link from "@/components/SettingsReturnLink";
 import BackToPrevious from "@/components/BackToPrevious";
 import Image from "next/image";
@@ -218,454 +218,139 @@ export default function FriendRequestsPage() {
   };
 
   return (
-    <div className="friend-requests-page min-h-screen text-white">
-      <style jsx global>{`
-        .friend-requests-page {
-          min-height: 100svh;
-          min-height: 100dvh;
-          overflow-x: hidden;
-          -webkit-overflow-scrolling: touch;
-          background:
-            radial-gradient(circle at 18% 8%, rgba(124, 58, 237, 0.34), transparent 34%),
-            radial-gradient(circle at 82% 0%, rgba(168, 85, 247, 0.22), transparent 30%),
-            radial-gradient(circle at 50% 100%, rgba(79, 70, 229, 0.18), transparent 42%),
-            linear-gradient(180deg, #090611 0%, #05040a 48%, #030307 100%);
-          color: #f8f5ff;
-        }
+    <main
+      className="parapost-modern-social-page parapost-modern-requests-page"
+      style={pageStyle}
+    >
+      <section
+        className="parapost-modern-social-shell"
+        style={shellStyle}
+      >
+        <div className="parapost-social-back">
+          <BackToPrevious label="Back" fallbackHref="/friends" />
+        </div>
 
-        .friend-requests-page::before {
-          content: "";
-          position: fixed;
-          inset: 0;
-          pointer-events: none;
-          background:
-            linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
-          background-size: 44px 44px;
-          mask-image: linear-gradient(to bottom, rgba(0,0,0,0.75), transparent 72%);
-          opacity: 0.45;
-        }
-
-        .friend-requests-inner {
-          position: relative;
-          z-index: 1;
-        }
-
-        .friend-requests-card {
-          position: relative;
-          overflow: hidden;
-        }
-
-        .friend-requests-card::before {
-          content: "";
-          position: absolute;
-          inset: 0;
-          pointer-events: none;
-          background:
-            radial-gradient(circle at 12% 0%, rgba(168, 85, 247, 0.20), transparent 36%),
-            radial-gradient(circle at 100% 18%, rgba(124, 58, 237, 0.15), transparent 35%);
-        }
-
-        .friend-requests-card > * {
-          position: relative;
-          z-index: 1;
-        }
-
-        .friend-requests-inner {
-          padding-bottom: calc(96px + env(safe-area-inset-bottom));
-        }
-
-        .friend-requests-card,
-        .friend-request-card {
-          box-sizing: border-box;
-        }
-
-        .friend-request-actions button,
-        .friend-request-top-actions a,
-        .friend-request-top-actions span {
-          white-space: nowrap;
-        }
-
-        @media (max-width: 640px) {
-          .friend-requests-inner {
-            padding: 14px 10px calc(104px + env(safe-area-inset-bottom)) !important;
-          }
-
-          .friend-requests-card {
-            border-radius: 24px !important;
-            padding: 15px !important;
-          }
-
-          .friend-requests-header {
-            align-items: stretch !important;
-          }
-
-          .friend-requests-header h1 {
-            font-size: 25px !important;
-            letter-spacing: -0.04em !important;
-          }
-
-          .friend-requests-header p {
-            font-size: 13px !important;
-            line-height: 1.5 !important;
-          }
-
-          .friend-request-top-actions {
-            width: 100% !important;
-            display: grid !important;
-            grid-template-columns: 1fr auto !important;
-            gap: 8px !important;
-          }
-
-          .friend-request-top-actions a {
-            width: 100% !important;
-            min-height: 44px !important;
-            padding: 0 12px !important;
-            font-size: 13px !important;
-          }
-
-          .friend-request-top-actions span {
-            min-height: 44px !important;
-            padding: 0 12px !important;
-            font-size: 13px !important;
-          }
-
-          .friend-requests-empty {
-            border-radius: 20px !important;
-            padding: 20px 16px !important;
-          }
-
-          .friend-requests-list {
-            gap: 12px !important;
-          }
-
-          .friend-request-card {
-            border-radius: 22px !important;
-            padding: 14px !important;
-          }
-
-          .friend-request-row {
-            align-items: flex-start !important;
-          }
-
-          .friend-request-body {
-            width: 100% !important;
-            align-items: flex-start !important;
-          }
-
-          .friend-request-copy {
-            flex: 1 1 auto !important;
-            min-width: 0 !important;
-          }
-
-          .friend-request-actions {
-            width: 100% !important;
-            display: grid !important;
-            grid-template-columns: 1fr 1fr !important;
-            gap: 9px !important;
-          }
-
-          .friend-request-actions button {
-            width: 100% !important;
-            min-height: 44px !important;
-            padding: 0 12px !important;
-            font-size: 14px !important;
-          }
-        }
-
-        @media (max-width: 380px) {
-          .friend-requests-inner {
-            padding-left: 8px !important;
-            padding-right: 8px !important;
-          }
-
-          .friend-requests-card {
-            padding: 12px !important;
-          }
-
-          .friend-request-top-actions {
-            grid-template-columns: 1fr !important;
-          }
-
-          .friend-request-top-actions span {
-            width: 100% !important;
-          }
-
-          .friend-request-actions {
-            grid-template-columns: 1fr !important;
-          }
-        }
-
-        @media (min-width: 641px) and (max-width: 1024px) {
-          .friend-requests-inner {
-            max-width: 860px !important;
-            padding: 22px 18px calc(110px + env(safe-area-inset-bottom)) !important;
-          }
-
-          .friend-requests-card {
-            padding: 20px !important;
-          }
-        }
-
-        @media (min-width: 1025px) and (max-width: 1366px) {
-          .friend-requests-inner {
-            max-width: 980px !important;
-          }
-        }
-
-        @media (max-height: 520px) and (orientation: landscape) {
-          .friend-requests-inner {
-            padding-top: 10px !important;
-            padding-bottom: calc(84px + env(safe-area-inset-bottom)) !important;
-          }
-
-          .friend-requests-card {
-            border-radius: 22px !important;
-          }
-        }
-      `}</style>
-      <div className="friend-requests-inner mx-auto max-w-5xl px-4 py-6 lg:px-6">
         <div
-          className="friend-requests-card"
-          style={{
-            background:
-              "linear-gradient(180deg, rgba(26, 18, 46, 0.86) 0%, rgba(10, 7, 19, 0.92) 100%)",
-            borderRadius: "30px",
-            padding: "22px",
-            border: "1px solid rgba(168, 85, 247, 0.24)",
-            backdropFilter: "blur(18px)",
-            boxShadow:
-              "0 28px 70px rgba(0,0,0,0.45), 0 0 42px rgba(124,58,237,0.16), inset 0 1px 0 rgba(255,255,255,0.08)",
-          }}
+          className="parapost-modern-social-heading"
+          style={headerCardStyle}
+        >
+          <p style={eyebrowStyle}>Parapost Network</p>
+          <h1 data-parapost-social-title="true" style={titleStyle}>
+            Friend Requests
+          </h1>
+          <p style={subtitleStyle}>
+            Review incoming requests and grow your Parapost circle.
+          </p>
+        </div>
+
+        <div
+          className="parapost-modern-social-list"
+          style={listCardStyle}
         >
           <div
-            className="friend-requests-header"
-            style={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "space-between",
-              gap: "12px",
-              flexWrap: "wrap",
-              marginBottom: "18px",
-            }}
+            className="parapost-modern-social-list-header"
+            style={listHeaderStyle}
           >
-            <div>
-              <h1 data-parapost-social-title="true"
-                style={{
-                  margin: 0,
-                  fontSize: "30px",
-                  fontWeight: 900,
-                  letterSpacing: "-0.04em",
-                  textShadow: "0 0 24px rgba(168,85,247,0.22)",
-                }}
-              >
-                Friend Requests
-              </h1>
-              <p style={{ margin: "7px 0 0", color: "#c8bfdc", fontSize: "14px" }}>
-                Review incoming requests and grow your Parapost circle.
-              </p>
-            </div>
-
-            <div className="friend-request-top-actions" style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap" }}>
-              <BackToPrevious
-                label="Back"
-                fallbackHref="/friends"
-              />
-              <span style={countPillStyle}>
-                {pendingCount} pending
-              </span>
-            </div>
+            <span>
+              {pendingCount} pending request{pendingCount === 1 ? "" : "s"}
+            </span>
+            <small style={helperTextStyle}>
+              Manage incoming friend requests.
+            </small>
           </div>
 
-          {statusMessage && (
-            <div
-              style={{
-                marginBottom: "16px",
-                background: "linear-gradient(135deg, rgba(124,58,237,0.18), rgba(168,85,247,0.10))",
-                border: "1px solid rgba(168,85,247,0.25)",
-                color: "#f8f5ff",
-                borderRadius: "18px",
-                padding: "12px 14px",
-              }}
-            >
+          {statusMessage ? (
+            <div role="status" style={statusStyle}>
               {statusMessage}
             </div>
-          )}
+          ) : null}
 
           {loading ? (
-            <p style={{ color: "#c8bfdc", margin: 0 }}>Loading friend requests...</p>
+            <div style={emptyStyle}>Loading friend requests...</div>
           ) : requests.length === 0 ? (
-            <div
-              className="friend-requests-empty"
-              style={{
-                border: "1px solid rgba(168,85,247,0.20)",
-                borderRadius: "24px",
-                padding: "24px",
-                background:
-                  "linear-gradient(180deg, rgba(124,58,237,0.10) 0%, rgba(255,255,255,0.035) 100%)",
-                boxShadow: "inset 0 1px 0 rgba(255,255,255,0.06)",
-              }}
-            >
-              <h2 style={{ marginTop: 0, marginBottom: "8px", fontSize: "20px", color: "#f8f5ff" }}>
+            <div style={emptyStyle}>
+              <strong style={{ display: "block", color: "#f9fafb", marginBottom: 8 }}>
                 No pending requests
-              </h2>
-              <p style={{ margin: 0, color: "#c8bfdc", lineHeight: 1.6 }}>
+              </strong>
+              <span style={{ color: "#9ca3af", lineHeight: 1.6 }}>
                 When someone sends you a friend request, it will show up here.
-              </p>
+              </span>
             </div>
           ) : (
-            <div className="friend-requests-list" style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
+            <div style={rowsStyle}>
               {requests.map((request) => {
                 const sender = request.senderProfile;
-                const label = sender?.full_name || sender?.username || "Unnamed User";
+                const label =
+                  sender?.full_name ||
+                  sender?.username ||
+                  "Unnamed User";
                 const username = sender?.username || "no-username";
                 const isBusy = processingId === request.id;
 
                 return (
-                  <div
-                    key={request.id}
-                    className="friend-request-card"
-                    style={{
-                      background:
-                        "linear-gradient(180deg, rgba(30, 20, 54, 0.82) 0%, rgba(12, 8, 24, 0.88) 100%)",
-                      border: "1px solid rgba(168,85,247,0.22)",
-                      borderRadius: "24px",
-                      padding: "16px",
-                      boxShadow: "0 18px 42px rgba(0,0,0,0.36), 0 0 26px rgba(124,58,237,0.10)",
-                    }}
-                  >
-                    <div
-                      className="friend-request-row"
-                      style={{
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "space-between",
-                        gap: "14px",
-                        flexWrap: "wrap",
-                      }}
+                  <div key={request.id} style={rowStyle}>
+                    <Link
+                      href={`/profile/${request.sender_id}`}
+                      style={profileLinkStyle}
+                      aria-label={`View profile of ${label}`}
                     >
-                      <div
-                        className="friend-request-body"
-                        style={{
-                          display: "flex",
-                          alignItems: "center",
-                          gap: "12px",
-                          minWidth: 0,
-                          flex: 1,
-                        }}
-                      >
-                        <Link
-                          href={`/profile/${request.sender_id}`}
-                          style={{
-                            position: "relative",
-                            width: "54px",
-                            height: "54px",
-                            borderRadius: "50%",
-                            display: "flex",
-                            alignItems: "center",
-                            justifyContent: "center",
-                            textDecoration: "none",
-                            flexShrink: 0,
-                          }}
-                        >
+                      <span style={{ ...avatarShellStyle, position: "relative" }}>
+                        <span style={avatarCropStyle}>
                           {sender?.avatar_url ? (
                             <Image
                               src={sender.avatar_url}
                               alt={label}
-                              width={54}
-                              height={54}
-                              sizes="54px"
+                              width={40}
+                              height={40}
+                              sizes="40px"
                               unoptimized
-                              style={{
-                                width: "54px",
-                                height: "54px",
-                                borderRadius: "50%",
-                                objectFit: "cover",
-                                objectPosition: "center center",
-                                display: "block",
-                                flexShrink: 0,
-                                boxSizing: "border-box",
-                              }}
+                              style={avatarImageStyle}
                             />
                           ) : (
-                            <div
-                              style={{
-                                width: "54px",
-                                height: "54px",
-                                borderRadius: "50%",
-                                background: "linear-gradient(135deg, #7c3aed, #a855f7)",
-                                color: "#ffffff",
-                                boxShadow: "0 0 22px rgba(124,58,237,0.34)",
-                                display: "flex",
-                                alignItems: "center",
-                                justifyContent: "center",
-                                fontWeight: 700,
-                                fontSize: "18px",
-                              }}
-                            >
+                            <span style={avatarFallbackStyle}>
                               {getInitial(sender?.full_name, sender?.username)}
-                            </div>
+                            </span>
                           )}
+                        </span>
 
-                          <PresenceWhen profile={sender}><span
-                              style={{
-                                position: "absolute",
-                                bottom: "2px",
-                                right: "2px",
-                                width: "12px",
-                                height: "12px",
-                                borderRadius: "50%",
-                                background: "#22c55e",
-                                border: "2px solid #090611",
-                                boxShadow: "0 0 6px rgba(34,197,94,0.6)",
-                              }}
-                            /></PresenceWhen>
-                        </Link>
+                        <PresenceWhen profile={sender}>
+                          <span style={onlineDotStyle} aria-label="Online" />
+                        </PresenceWhen>
+                      </span>
 
-                        <div className="friend-request-copy" style={{ minWidth: 0 }}>
-                          <Link
-                            href={`/profile/${request.sender_id}`}
-                            style={{
-                              color: "#f8f5ff",
-                              textDecoration: "none",
-                              fontWeight: 700,
-                              fontSize: "16px",
-                              display: "inline-block",
-                              marginBottom: "4px",
-                            }}
-                          >
-                            {label}
-                          </Link>
+                      <span style={{ minWidth: 0, overflow: "hidden" }}>
+                        <strong style={nameStyle}>{label}</strong>
+                        <small style={usernameStyle}>@{username}</small>
+                        <small style={bioStyle}>
+                          Requested {formatRelativeTime(request.created_at)}
+                        </small>
+                      </span>
+                    </Link>
 
-                          <div style={{ color: "#b8aecb", fontSize: "13px", marginBottom: "6px" }}>
-                            @{username} · {formatRelativeTime(request.created_at)}
-                          </div>
+                    <div className="modern-request-actions" style={actionsStyle}>
+                      <button
+                        type="button"
+                        onClick={() => handleDecline(request)}
+                        disabled={isBusy}
+                        style={{
+                          ...removeButtonStyle,
+                          opacity: isBusy ? 0.65 : 1,
+                        }}
+                      >
+                        {isBusy ? "Working..." : "Decline"}
+                      </button>
 
-                          <div style={{ color: "#ded7ea", fontSize: "14px" }}>
-                            Wants to connect with you on Parapost.
-                          </div>
-                        </div>
-                      </div>
-
-                      <div className="friend-request-actions" style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
-                        <button
-                          type="button"
-                          onClick={() => handleDecline(request)}
-                          disabled={isBusy}
-                          style={declineButtonStyle}
-                        >
-                          {isBusy ? "Working..." : "Decline"}
-                        </button>
-
-                        <button
-                          type="button"
-                          onClick={() => handleAccept(request)}
-                          disabled={isBusy}
-                          style={acceptButtonStyle}
-                        >
-                          {isBusy ? "Working..." : "Accept"}
-                        </button>
-                      </div>
+                      <button
+                        type="button"
+                        onClick={() => handleAccept(request)}
+                        disabled={isBusy}
+                        style={{
+                          ...acceptButtonStyle,
+                          opacity: isBusy ? 0.65 : 1,
+                        }}
+                      >
+                        {isBusy ? "Working..." : "Accept"}
+                      </button>
                     </div>
                   </div>
                 );
@@ -673,60 +358,288 @@ export default function FriendRequestsPage() {
             </div>
           )}
         </div>
-      </div>
-    </div>
+      </section>
+
+      <style jsx global>{`
+        html:has(.parapost-modern-requests-page),
+        body:has(.parapost-modern-requests-page) {
+          height: auto !important;
+          min-height: 100% !important;
+          overflow-x: hidden !important;
+          overflow-y: auto !important;
+        }
+
+        .parapost-modern-requests-page {
+          width: 100%;
+          box-sizing: border-box;
+          min-height: 100dvh;
+          height: auto !important;
+          overflow-y: visible !important;
+          touch-action: pan-y pinch-zoom;
+        }
+
+        @media (max-width: 640px) {
+          .parapost-modern-requests-page .modern-request-actions {
+            width: 100%;
+            display: grid !important;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+          }
+        }
+      `}</style>
+    </main>
   );
 }
 
-const secondaryLinkStyle: React.CSSProperties = {
-  display: "inline-flex",
+const pageStyle: CSSProperties = {
+  overflowWrap: "anywhere",
+  padding: "24px 14px calc(96px + env(safe-area-inset-bottom))",
+  minHeight: "100dvh",
+  background: "radial-gradient(circle at top left, var(--parapost-accent-strong-glow), transparent 34%), #07090d",
+  color: "#fff",
+};
+
+const shellStyle: CSSProperties = {
+  width: "100%",
+  maxWidth: 920,
+  margin: "0 auto",
+};
+
+const headerCardStyle: CSSProperties = {
+  border: "1px solid rgba(255,255,255,0.10)",
+  background: "linear-gradient(135deg, rgba(20,14,38,0.96), rgba(7,9,13,0.98))",
+  borderRadius: 26,
+  padding: "22px",
+  boxShadow: "0 24px 70px rgba(0,0,0,0.34), inset 0 1px 0 rgba(255,255,255,0.08)",
+};
+
+const eyebrowStyle: CSSProperties = {
+  margin: 0,
+  color: "var(--parapost-accent-2)",
+  textTransform: "uppercase",
+  letterSpacing: "0.22em",
+  fontSize: 12,
+  fontWeight: 950,
+};
+
+const titleStyle: CSSProperties = {
+  margin: "8px 0 0",
+  fontSize: "clamp(22px, 2.5vw, 32px)",
+  letterSpacing: "-0.06em",
+  lineHeight: 1,
+  fontWeight: 950,
+};
+
+const subtitleStyle: CSSProperties = {
+  margin: "12px 0 0",
+  color: "#cbd5e1",
+  fontSize: 15,
+  lineHeight: 1.6,
+  fontWeight: 650,
+};
+
+const listCardStyle: CSSProperties = {
+  marginTop: 16,
+  border: "1px solid rgba(255,255,255,0.10)",
+  background: "rgba(10,12,18,0.92)",
+  borderRadius: 26,
+  padding: 14,
+};
+
+const listHeaderStyle: CSSProperties = {
+  flexWrap: "wrap",
+  display: "flex",
   alignItems: "center",
-  justifyContent: "center",
-  minHeight: "42px",
-  padding: "0 16px",
-  borderRadius: "999px",
+  justifyContent: "space-between",
+  gap: 12,
+  padding: "8px 8px 14px",
+  color: "#f8fafc",
+  fontWeight: 950,
+};
+
+const helperTextStyle: CSSProperties = {
+  color: "#9ca3af",
+  fontSize: 12,
+  fontWeight: 700,
+};
+
+const rowsStyle: CSSProperties = {
+  display: "grid",
+  gap: 10,
+};
+
+const rowStyle: CSSProperties = {
+  flexWrap: "wrap",
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "space-between",
+  gap: 12,
+  minWidth: 0,
+  minHeight: 66,
+  overflow: "visible",
+  border: "1px solid rgba(255,255,255,0.08)",
+  background: "rgba(255,255,255,0.045)",
+  borderRadius: 20,
+  padding: "10px 12px",
+};
+
+const profileLinkStyle: CSSProperties = {
+  flex: "1 1 160px",
+  display: "flex",
+  alignItems: "center",
+  gap: 12,
+  minWidth: 0,
+  overflow: "hidden",
+  color: "#fff",
   textDecoration: "none",
-  color: "#f8f5ff",
-  background: "linear-gradient(135deg, rgba(124,58,237,0.24), rgba(168,85,247,0.12))",
-  border: "1px solid rgba(168,85,247,0.28)",
-  boxShadow: "0 0 20px rgba(124,58,237,0.14), inset 0 1px 0 rgba(255,255,255,0.07)",
-  fontWeight: 800,
 };
 
-const countPillStyle: React.CSSProperties = {
-  display: "inline-flex",
+const avatarShellStyle: CSSProperties = {
+  width: 46,
+  height: 46,
+  minWidth: 46,
+  maxWidth: 46,
+  flex: "0 0 46px",
+  alignSelf: "center",
+  borderRadius: 999,
+  display: "grid",
+  placeItems: "center",
+  overflow: "visible",
+  boxSizing: "border-box",
+  background: "linear-gradient(135deg, var(--parapost-accent-1), var(--parapost-accent-2))",
+  boxShadow: "0 0 12px var(--parapost-accent-glow)",
+  lineHeight: 0,
+};
+
+const avatarCropStyle: CSSProperties = {
+  width: 40,
+  height: 40,
+  minWidth: 40,
+  maxWidth: 40,
+  minHeight: 40,
+  maxHeight: 40,
+  borderRadius: 999,
+  overflow: "hidden",
+  display: "block",
+  background: "#07090d",
+  border: "2px solid #07090d",
+  boxSizing: "border-box",
+  flex: "0 0 40px",
+  lineHeight: 0,
+};
+
+const avatarFallbackStyle: CSSProperties = {
+  width: "100%",
+  height: "100%",
+  borderRadius: 999,
+  display: "grid",
+  placeItems: "center",
+  background: "rgba(7,9,13,0.92)",
+  color: "#fff",
+  fontWeight: 950,
+  fontSize: 14,
+  lineHeight: 1,
+};
+
+const avatarImageStyle: CSSProperties = {
+  display: "block",
+  flexShrink: 0,
+  boxSizing: "border-box",
+  width: "100%",
+  height: "100%",
+  minWidth: "100%",
+  minHeight: "100%",
+  objectFit: "cover",
+  objectPosition: "center",
+  borderRadius: "999px",
+};
+
+const onlineDotStyle: CSSProperties = {
+  position: "absolute",
+  bottom: "3px",
+  right: "3px",
+  width: "13px",
+  height: "13px",
+  borderRadius: "999px",
+  background: "#22c55e",
+  border: "2px solid #07090d",
+  boxShadow: "0 0 10px rgba(34,197,94,0.75)",
+  zIndex: 3,
+};
+
+const nameStyle: CSSProperties = {
+  display: "block",
+  color: "#fff",
+  fontSize: 15,
+  lineHeight: 1.2,
+};
+
+const usernameStyle: CSSProperties = {
+  display: "block",
+  color: "#9ca3af",
+  marginTop: 3,
+  fontSize: 12,
+  fontWeight: 750,
+};
+
+const bioStyle: CSSProperties = {
+  display: "block",
+  overflow: "hidden",
+  textOverflow: "ellipsis",
+  whiteSpace: "nowrap",
+  color: "#cbd5e1",
+  marginTop: 5,
+  fontSize: 12,
+  lineHeight: 1.35,
+};
+
+const removeButtonStyle: CSSProperties = {
   alignItems: "center",
-  justifyContent: "center",
-  minHeight: "42px",
-  padding: "0 14px",
-  borderRadius: "999px",
-  color: "#f8f5ff",
-  background: "rgba(124,58,237,0.16)",
-  border: "1px solid rgba(168,85,247,0.30)",
-  boxShadow: "0 0 20px rgba(124,58,237,0.12)",
-  fontWeight: 800,
-  fontSize: "14px",
-};
-
-const declineButtonStyle: React.CSSProperties = {
-  minHeight: "44px",
-  borderRadius: "999px",
-  padding: "0 18px",
-  border: "1px solid rgba(255,255,255,0.12)",
-  background: "rgba(255,255,255,0.055)",
-  color: "#f8f5ff",
-  fontWeight: 800,
-  cursor: "pointer",
-};
-
-const acceptButtonStyle: React.CSSProperties = {
-  minHeight: "44px",
-  borderRadius: "999px",
-  padding: "0 18px",
-  border: "1px solid rgba(196,181,253,0.42)",
-  background: "linear-gradient(135deg, #8b5cf6 0%, #7c3aed 48%, #6d28d9 100%)",
-  color: "#ffffff",
-  boxShadow: "0 12px 28px rgba(124,58,237,0.34), inset 0 1px 0 rgba(255,255,255,0.22)",
+  display: "inline-flex",
+  minHeight: 44,
+  flex: "0 0 auto",
+  border: "1px solid rgba(248,113,113,0.30)",
+  background: "rgba(127,29,29,0.28)",
+  color: "#fecaca",
+  borderRadius: 999,
+  padding: "9px 12px",
+  fontSize: 12,
   fontWeight: 900,
+  cursor: "pointer",
+  whiteSpace: "nowrap",
+};
+
+const emptyStyle: CSSProperties = {
+  color: "#9ca3af",
+  textAlign: "center",
+  padding: "34px 14px",
+  fontWeight: 750,
+};
+
+const statusStyle: CSSProperties = {
+  marginBottom: 12,
+  padding: "10px 12px",
+  borderRadius: 12,
+  border: "1px solid rgba(34,197,94,0.24)",
+  background: "rgba(34,197,94,0.08)",
+  color: "#86efac",
+  fontSize: 14,
+};
+
+const actionsStyle: CSSProperties = {
+  display: "flex",
+  alignItems: "center",
+  gap: 8,
+  flexWrap: "wrap",
+};
+
+const acceptButtonStyle: CSSProperties = {
+  minHeight: 44,
+  borderRadius: 999,
+  padding: "10px 14px",
+  border: "1px solid var(--parapost-accent-active-border)",
+  background: "var(--parapost-accent-2)",
+  color: "var(--parapost-accent-button-text, #ffffff)",
+  fontWeight: 750,
+  fontSize: 13,
   cursor: "pointer",
 };
