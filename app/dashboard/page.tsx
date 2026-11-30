@@ -15759,7 +15759,47 @@ function MobileDashboardMenuDrawer({
     <>
       <div className="dashboard-mobile-menu-backdrop" style={mobileMenuBackdropStyle} onClick={onClose} />
       <aside ref={menuDrawerRef} className="dashboard-mobile-menu-drawer modern-control-centre" data-section={activeSection} style={mobileMenuDrawerStyle} role="dialog" aria-modal="true" aria-label="Dashboard menu">
-        <div className="modern-menu-header" style={mobileMenuTopBarStyle}>
+        {activeSection === "main" ? (
+  <div
+    className="pp-dedicated-main-menu-header"
+    style={{
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "space-between",
+      flexShrink: 0,
+      minHeight: "58px",
+      padding: "8px 12px",
+      boxSizing: "border-box",
+      background: "#101116",
+      borderBottom: "1px solid rgba(255,255,255,.08)"
+    }}
+  >
+    <span
+      role="heading"
+      aria-level={2}
+      style={{
+        fontSize: "26px",
+        fontWeight: 750,
+        lineHeight: 1.2,
+        textAlign: "left",
+        color: "#f5f4fa",
+        margin: 0
+      }}
+    >
+      Menu
+    </span>
+    <button
+      type="button"
+      onClick={onClose}
+      className="modern-menu-close"
+      style={mobileMenuCloseButtonStyle}
+      aria-label="Close dashboard menu"
+    >
+      ×
+    </button>
+  </div>
+) : (
+<div className="modern-menu-header" style={mobileMenuTopBarStyle}>
           <button type="button" onClick={goBack} disabled={activeSection === "main"} aria-hidden={activeSection === "main"} tabIndex={activeSection === "main" ? -1 : 0} className="modern-menu-back" style={mobileMenuBackButtonStyle} aria-label={activeSection === "main" ? "Close dashboard menu" : "Back to previous menu"}>
             {activeSection === "main" ? (
               <span aria-hidden="true" />
@@ -15774,9 +15814,18 @@ function MobileDashboardMenuDrawer({
               </>
             )}
           </button>
-          <h2 style={mobileMenuTitleStyle}>{sectionTitle}</h2>
+          <h2
+  id={activeSection === "main" ? "parapost-main-menu-title" : undefined}
+  style={activeSection === "main" ? {
+    ...mobileMenuTitleStyle,
+    fontSize: "28px",
+    fontWeight: 750,
+    textAlign: "left"
+  } : mobileMenuTitleStyle}
+>{sectionTitle}</h2>
           <button type="button" onClick={onClose} className="modern-menu-close" style={mobileMenuCloseButtonStyle} aria-label="Close dashboard menu">×</button>
         </div>
+)}
 
         <div ref={menuScrollRef} className="dashboard-mobile-menu-scroll-area" style={mobileMenuScrollAreaStyle}>
         {activeSection === "main" ? (
