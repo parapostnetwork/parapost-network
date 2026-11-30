@@ -2208,3 +2208,36 @@ html body .modern-control-centre .pp-menu-profile-link:focus-visible {
     padding: 10px !important;
   }
 }
+
+
+/* PARAPOST MAIN MENU HEADER REFINEMENT */
+
+html body .modern-control-centre[data-section="main"]
+.modern-menu-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 8px 12px !important;
+  min-height: 58px !important;
+}
+
+html body .modern-control-centre[data-section="main"]
+.modern-menu-header > :first-child:not(h2) {
+  display: none !important;
+}
+
+html body .modern-control-centre[data-section="main"]
+.modern-menu-header h2 {
+  font-size: 25px !important;
+  font-weight: 750 !important;
+  line-height: 1.2 !important;
+  text-align: left !important;
+  margin: 0 !important;
+  flex: 1 !important;
+}
+
+html body .modern-control-centre[data-section="main"]
+.modern-menu-close {
+  flex-shrink: 0 !important;
+  margin-left: auto !important;
+}
