@@ -334,106 +334,121 @@ export default function FriendsListPage() {
   };
 
   return (
-    <main className="friends-page-root" style={pageStyle}>
-      <div style={backgroundGlowOneStyle} />
-      <div style={backgroundGlowTwoStyle} />
-      <div className="friends-page-inner" style={pageInnerStyle}>
-        <section className="friends-hero-shell" style={heroShellStyle}>
-          <div className="friends-hero-top" style={heroTopStyle}>
-            <div>
-              <div className="parapost-social-topbar"><div className="parapost-social-back">
-              <BackToPrevious
-                label="Back"
-                fallbackHref="/dashboard"
-              />
-            </div><div style={eyebrowStyle}>Parapost Network</div></div>
-              <h1 data-parapost-social-title="true" style={titleStyle}>Friends</h1>
-              <p style={subtitleStyle}>Your accepted connections across Parapost.</p>
-            </div>
+    <main
+      className="parapost-modern-social-page parapost-modern-friends-page"
+      style={pageStyle}
+    >
+      <section
+        className="parapost-modern-social-shell"
+        style={shellStyle}
+      >
+        <div className="parapost-social-back">
+          <BackToPrevious label="Back" fallbackHref="/dashboard" />
+        </div>
 
-            <div className="friends-top-actions" style={topActionsStyle}>
-              <Link href="/friends/requests" style={secondaryLinkStyle}>
-                View Friend Requests
-              </Link>
-              <span style={countPillStyle}>{friends.length} total</span>
-              <span style={onlinePillStyle}>{onlineCount} online</span>
-            </div>
+        <div
+          className="parapost-modern-social-heading"
+          style={headerCardStyle}
+        >
+          <p style={eyebrowStyle}>Parapost Network</p>
+          <h1 data-parapost-social-title="true" style={titleStyle}>
+            Friends
+          </h1>
+          <p style={subtitleStyle}>
+            Your accepted connections across Parapost.
+          </p>
+
+          <div style={{ marginTop: 16 }}>
+            <Link href="/friends/requests" style={smallLinkStyle}>
+              View Friend Requests
+            </Link>
+          </div>
+        </div>
+
+        <div
+          className="parapost-modern-social-list"
+          style={listCardStyle}
+        >
+          <div
+            className="parapost-modern-social-list-header"
+            style={listHeaderStyle}
+          >
+            <span>
+              {friends.length} friend{friends.length === 1 ? "" : "s"}
+            </span>
+            <small style={helperTextStyle}>
+              You can remove friends from this list.
+            </small>
           </div>
 
           {statusMessage ? (
-            <div style={statusMessageStyle}>
-              <span style={statusAccentDotStyle} />
+            <div role="status" style={statusStyle}>
               {statusMessage}
             </div>
           ) : null}
 
-          <div className="friends-control-row" style={controlRowStyle}>
-            <input
-              type="text"
-              value={searchTerm}
-              onChange={(event) => setSearchTerm(event.target.value)}
-              placeholder="Search friends by name or username..."
-              className="friends-search-input"
-              style={searchInputStyle}
-            />
+          <input
+            type="text"
+            aria-label="Search friends"
+            value={searchTerm}
+            onChange={(event) => setSearchTerm(event.target.value)}
+            placeholder="Search friends by name or username..."
+            style={searchStyle}
+          />
 
-
-          </div>
-
-          <div className="friends-stats-grid" style={statsGridStyle}>
-            <div style={statCardStyle}>
+          <div style={statsStyle}>
+            <div style={statStyle}>
               <span style={statLabelStyle}>Accepted Friends</span>
-              <strong style={statValueStyle}>{friends.length}</strong>
+              <strong style={statNumberStyle}>{friends.length}</strong>
             </div>
-            <div style={statCardStyle}>
+            <div style={statStyle}>
               <span style={statLabelStyle}>Online Now</span>
-              <strong style={statValueStyle}>{onlineCount}</strong>
+              <strong style={{ ...statNumberStyle, color: "#86efac" }}>
+                {onlineCount}
+              </strong>
             </div>
-            <div style={statCardStyle}>
+            <div style={statStyle}>
               <span style={statLabelStyle}>Search Results</span>
-              <strong style={statValueStyle}>{filteredFriends.length}</strong>
+              <strong style={statNumberStyle}>{filteredFriends.length}</strong>
             </div>
           </div>
 
           {loading ? (
-            <div style={emptyStateStyle}>
-              <div style={emptyIconStyle}>⌛</div>
-              <h2 style={emptyTitleStyle}>Loading friends...</h2>
-              <p style={emptyTextStyle}>Getting your Parapost connections ready.</p>
-            </div>
+            <div style={emptyStyle}>Loading friends...</div>
           ) : filteredFriends.length === 0 ? (
-            <div style={emptyStateStyle}>
-              <div style={emptyIconStyle}>👥</div>
-              <h2 style={emptyTitleStyle}>
-                {friends.length === 0 ? "No friends yet" : "No matching friends"}
-              </h2>
-              <p style={emptyTextStyle}>
-                {friends.length === 0
-                  ? "Once requests are accepted, your friends will appear here."
-                  : "Try a different search term."}
-              </p>
+            <div style={emptyStyle}>
+              {friends.length === 0
+                ? "No friends yet."
+                : "No matching friends."}
             </div>
           ) : (
-            <div className="friends-grid" style={friendsGridStyle}>
+            <div style={rowsStyle}>
               {filteredFriends.map((friend) => {
                 const profile = friend.profile;
-                const label = profile?.full_name || profile?.username || "Unnamed User";
+                const label =
+                  profile?.full_name ||
+                  profile?.username ||
+                  "Unnamed User";
                 const username = profile?.username || "no-username";
                 const isBusy = processingFriendId === friend.friendId;
                 const isOnline = isFriendOnline(profile);
 
                 return (
-                  <article key={friend.requestId} className="friends-card" style={friendCardStyle}>
-                    <div className="friends-friend-top" style={friendTopStyle}>
-                      <Link href={`/profile/${friend.friendId}`} className="friends-avatar-shell" style={avatarShellStyle}>
+                  <div key={friend.requestId} style={rowStyle}>
+                    <Link
+                      href={`/profile/${friend.friendId}`}
+                      aria-label={`View profile of ${label}${isOnline ? ", online" : ""}`}
+                      style={profileLinkStyle}
+                    >
+                      <span style={{ ...avatarShellStyle, position: "relative" }}>
                         <span style={avatarCropStyle}>
                           {profile?.avatar_url ? (
                             <Image
                               src={profile.avatar_url}
                               alt={label}
-                              width={56}
-                              height={56}
-                              sizes="56px"
+                              width={40}
+                              height={40}
+                              sizes="40px"
                               unoptimized
                               style={avatarImageStyle}
                             />
@@ -443,270 +458,64 @@ export default function FriendsListPage() {
                             </span>
                           )}
                         </span>
-
                         {isOnline ? <span style={onlineDotStyle} /> : null}
-                      </Link>
+                      </span>
 
-                      <div style={friendInfoStyle}>
-                        <Link href={`/profile/${friend.friendId}`} style={friendNameStyle}>
-                          {label}
-                        </Link>
-
-                        <div style={friendUsernameStyle}>@{username}</div>
-
-                        <div style={friendSinceStyle}>
+                      <span style={{ minWidth: 0, overflow: "hidden" }}>
+                        <strong style={nameStyle}>{label}</strong>
+                        <small style={usernameStyle}>@{username}</small>
+                        <small style={bioStyle}>
                           Friends since {formatRelativeTime(friend.createdAt)}
-                        </div>
-                      </div>
-                    </div>
+                        </small>
+                      </span>
+                    </Link>
 
-                    <div className="friends-friend-actions" style={friendActionsStyle}>
-                      <Link href={`/profile/${friend.friendId}`} className="friends-card-action" style={primaryLinkStyle}>
-                        View Profile
-                      </Link>
-
-                      <button
-                        type="button"
-                        className="friends-card-action"
-                        onClick={() => handleRemoveFriend(friend)}
-                        disabled={isBusy}
-                        style={{
-                          ...dangerButtonStyle,
-                          opacity: isBusy ? 0.65 : 1,
-                          cursor: isBusy ? "not-allowed" : "pointer",
-                        }}
-                      >
-                        {isBusy ? "Working..." : "Remove Friend"}
-                      </button>
-                    </div>
-                  </article>
+                    <button
+                      type="button"
+                      onClick={() => handleRemoveFriend(friend)}
+                      disabled={isBusy}
+                      style={{
+                        ...removeButtonStyle,
+                        opacity: isBusy ? 0.65 : 1,
+                        cursor: isBusy ? "not-allowed" : "pointer",
+                      }}
+                    >
+                      {isBusy ? "Removing..." : "Remove"}
+                    </button>
+                  </div>
                 );
               })}
             </div>
           )}
-        </section>
-      </div>
+        </div>
+      </section>
 
       <style jsx global>{`
-        html:has(.friends-page-root),
-        body:has(.friends-page-root) {
+        html:has(.parapost-modern-friends-page),
+        body:has(.parapost-modern-friends-page) {
           height: auto !important;
           min-height: 100% !important;
           overflow-x: hidden !important;
           overflow-y: auto !important;
-          overscroll-behavior-y: auto;
+          scroll-behavior: auto !important;
         }
 
-        body:has(.friends-page-root) {
-          touch-action: pan-y pinch-zoom;
-          -webkit-overflow-scrolling: touch;
-        }
-
-        .friends-page-root {
+        .parapost-modern-friends-page {
+          box-sizing: border-box;
           width: 100%;
-          min-height: 100svh;
           min-height: 100dvh;
           height: auto !important;
-          max-height: none !important;
-          overflow-x: hidden !important;
           overflow-y: visible !important;
-          position: relative;
-          display: block;
-          touch-action: pan-y;
-          overscroll-behavior-y: auto;
-          -webkit-overflow-scrolling: touch;
+          touch-action: pan-y pinch-zoom;
         }
 
-        .friends-page-inner {
-          min-height: 100dvh;
-          box-sizing: border-box;
+        .parapost-modern-friends-page input::placeholder {
+          color: #9ca3af;
         }
 
-        .friends-hero-shell,
-        .friends-card,
-        .friends-search-input,
-        .friends-pill-action,
-        .friends-card-action {
-          box-sizing: border-box;
-        }
-
-        .friends-pill-action,
-        .friends-card-action {
-          transition: transform 160ms ease, filter 160ms ease, border-color 160ms ease;
-        }
-
-        .friends-back-mobile {
-          display: none !important;
-          gap: 6px;
-          line-height: 1;
-        }
-
-        .friends-back-mobile > span {
-          display: inline-flex;
-          align-items: center;
-          line-height: 1;
-        }
-
-        .friends-pill-action:hover,
-        .friends-card-action:hover {
-          transform: translateY(-1px);
-          filter: brightness(1.06);
-        }
-
-        .friends-search-input::placeholder {
-          color: rgba(203, 213, 225, 0.70);
-        }
-
-        @media (max-width: 1024px) {
-          .friends-back-desktop {
-            display: none !important;
-          }
-
-          .friends-back-mobile {
-            display: inline-flex !important;
-          }
-        }
-
-        @media (max-width: 760px) {
-          html:has(.friends-page-root),
-          body:has(.friends-page-root) {
-            height: auto !important;
-            max-height: none !important;
-            overflow-x: hidden !important;
-            overflow-y: auto !important;
-          }
-
-          .friends-page-root {
-            min-height: 100svh !important;
-            min-height: 100dvh !important;
-            height: auto !important;
-            max-height: none !important;
-            overflow-y: visible !important;
-            align-items: stretch !important;
-            padding-bottom: max(32px, env(safe-area-inset-bottom)) !important;
-          }
-
-          .friends-page-inner {
-            width: 100% !important;
-            max-width: 100% !important;
-            min-height: 100dvh !important;
-            padding: 14px 10px calc(72px + env(safe-area-inset-bottom)) !important;
-          }
-
-          .friends-hero-shell {
-            width: 100% !important;
-            max-width: 100% !important;
-            border-radius: 24px !important;
-            padding: 14px !important;
-          }
-
-          .friends-hero-top {
-            gap: 12px !important;
-            margin-bottom: 14px !important;
-          }
-
-          .friends-top-actions,
-          .friends-control-row,
-          .friends-friend-actions {
-            width: 100% !important;
-            display: grid !important;
-            grid-template-columns: 1fr !important;
-            gap: 9px !important;
-            justify-content: stretch !important;
-          }
-
-          .friends-top-actions > *,
-          .friends-control-row > *,
-          .friends-friend-actions > * {
-            width: 100% !important;
-            max-width: none !important;
-            box-sizing: border-box !important;
-            text-align: center !important;
-          }
-
-          .friends-search-input {
-            max-width: none !important;
-            font-size: 16px !important;
-          }
-
-          .friends-stats-grid {
-            grid-template-columns: 1fr !important;
-            gap: 10px !important;
-          }
-
-          .friends-grid {
-            grid-template-columns: 1fr !important;
-            gap: 12px !important;
-            padding-bottom: 48px !important;
-          }
-
-          .friends-card {
-            border-radius: 22px !important;
-            padding: 14px !important;
-          }
-
-          .friends-friend-top {
-            align-items: center !important;
-          }
-        }
-
-        @media (max-width: 380px) {
-          .friends-page-inner {
-            padding-left: 8px !important;
-            padding-right: 8px !important;
-            padding-bottom: calc(72px + env(safe-area-inset-bottom)) !important;
-          }
-
-          .friends-hero-shell {
-            padding: 12px !important;
-          }
-
-          .friends-avatar-shell {
-            width: 56px !important;
-            height: 56px !important;
-          }
-        }
-
-        @media (min-width: 761px) and (max-width: 1024px) {
-          .friends-page-inner {
-            max-width: 940px !important;
-            padding: 22px 16px calc(96px + env(safe-area-inset-bottom)) !important;
-          }
-
-          .friends-hero-shell {
-            padding: 18px !important;
-            border-radius: 28px !important;
-          }
-
-          .friends-grid {
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)) !important;
-          }
-
-          .friends-search-input {
-            max-width: 100% !important;
-          }
-        }
-
-        @media (min-width: 1025px) and (max-width: 1366px) {
-          .friends-page-inner {
-            max-width: 1080px !important;
-          }
-
-          .friends-grid {
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)) !important;
-          }
-        }
-
-        @media (max-height: 540px) and (orientation: landscape) {
-          .friends-page-inner {
-            padding-top: 10px !important;
-            padding-bottom: calc(64px + env(safe-area-inset-bottom)) !important;
-          }
-
-          .friends-hero-shell {
-            padding: 12px !important;
-            border-radius: 22px !important;
-          }
+        .parapost-modern-friends-page input:focus-visible {
+          outline: 2px solid var(--parapost-accent-2);
+          outline-offset: 2px;
         }
       `}</style>
     </main>
@@ -714,217 +523,216 @@ export default function FriendsListPage() {
 }
 
 const pageStyle: CSSProperties = {
-  width: "100%",
+  overflowWrap: "anywhere",
+  padding: "24px 14px calc(96px + env(safe-area-inset-bottom))",
   minHeight: "100dvh",
-  height: "auto",
-  maxHeight: "none",
-  overflowX: "hidden",
-  overflowY: "visible",
-  position: "relative",
-  display: "block",
-  background:
-    "radial-gradient(circle at 12% 0%, var(--parapost-accent-soft), transparent 35%), radial-gradient(circle at 88% 18%, var(--parapost-accent-muted-bg), transparent 32%), linear-gradient(180deg, #05050b 0%, #07090d 45%, #05050b 100%)",
-  color: "#ffffff",
-  overscrollBehaviorY: "auto",
-  WebkitOverflowScrolling: "touch",
+  background: "radial-gradient(circle at top left, var(--parapost-accent-strong-glow), transparent 34%), #07090d",
+  color: "#fff",
 };
 
-const backgroundGlowOneStyle: CSSProperties = {
-  position: "fixed",
-  top: "-180px",
-  left: "-140px",
-  width: "420px",
-  height: "420px",
-  borderRadius: "999px",
-  background: "var(--parapost-accent-soft)",
-  filter: "blur(70px)",
-  pointerEvents: "none",
-};
-
-const backgroundGlowTwoStyle: CSSProperties = {
-  position: "fixed",
-  right: "-180px",
-  bottom: "-220px",
-  width: "520px",
-  height: "520px",
-  borderRadius: "999px",
-  background: "var(--parapost-accent-muted-bg)",
-  filter: "blur(84px)",
-  pointerEvents: "none",
-};
-
-const pageInnerStyle: CSSProperties = {
-  position: "relative",
-  zIndex: 1,
+const shellStyle: CSSProperties = {
   width: "100%",
-  maxWidth: "1180px",
-  minHeight: "100%",
+  maxWidth: 920,
   margin: "0 auto",
-  padding: "26px 16px calc(200px + env(safe-area-inset-bottom))",
-  boxSizing: "border-box",
 };
 
-const heroShellStyle: CSSProperties = {
-  border: "1px solid var(--parapost-accent-border)",
-  borderRadius: "32px",
+const headerCardStyle: CSSProperties = {
+  border: "1px solid rgba(255,255,255,0.10)",
+  background: "linear-gradient(135deg, rgba(20,14,38,0.96), rgba(7,9,13,0.98))",
+  borderRadius: 26,
   padding: "22px",
-  background:
-    "linear-gradient(135deg, var(--parapost-accent-muted-bg), rgba(255,255,255,0.045), rgba(15,23,42,0.56))",
-  boxShadow: "0 26px 70px rgba(0,0,0,0.38), 0 0 38px var(--parapost-accent-glow)",
-  backdropFilter: "blur(18px)",
-  WebkitBackdropFilter: "blur(18px)",
-};
-
-const heroTopStyle: CSSProperties = {
-  display: "flex",
-  alignItems: "flex-start",
-  justifyContent: "space-between",
-  gap: "16px",
-  flexWrap: "wrap",
-  marginBottom: "18px",
+  boxShadow: "0 24px 70px rgba(0,0,0,0.34), inset 0 1px 0 rgba(255,255,255,0.08)",
 };
 
 const eyebrowStyle: CSSProperties = {
-  color: "var(--parapost-accent-text)",
-  fontSize: "11px",
-  fontWeight: 950,
-  letterSpacing: "0.18em",
+  margin: 0,
+  color: "var(--parapost-accent-2)",
   textTransform: "uppercase",
-  marginBottom: "8px",
+  letterSpacing: "0.22em",
+  fontSize: 12,
+  fontWeight: 950,
 };
 
 const titleStyle: CSSProperties = {
-  margin: 0,
+  margin: "8px 0 0",
   fontSize: "clamp(22px, 2.5vw, 32px)",
-  lineHeight: 0.95,
   letterSpacing: "-0.06em",
+  lineHeight: 1,
   fontWeight: 950,
-  color: "#ffffff",
 };
 
 const subtitleStyle: CSSProperties = {
   margin: "12px 0 0",
   color: "#cbd5e1",
-  fontSize: "15px",
+  fontSize: 15,
   lineHeight: 1.6,
+  fontWeight: 650,
 };
 
-const topActionsStyle: CSSProperties = {
-  display: "flex",
-  gap: "10px",
-  flexWrap: "wrap",
-  justifyContent: "flex-end",
-};
-
-const statusMessageStyle: CSSProperties = {
-  marginBottom: "16px",
-  display: "flex",
+const smallLinkStyle: CSSProperties = {
   alignItems: "center",
-  gap: "10px",
-  background: "var(--parapost-accent-muted-bg)",
-  border: "1px solid var(--parapost-accent-border)",
-  color: "#f9fafb",
-  borderRadius: "18px",
-  padding: "12px 14px",
+  display: "inline-flex",
+  minHeight: 44,
+  color: "#fff",
+  textDecoration: "none",
+  border: "1px solid rgba(255,255,255,0.12)",
+  background: "rgba(255,255,255,0.06)",
+  borderRadius: 999,
+  padding: "9px 12px",
+  fontSize: 13,
   fontWeight: 850,
 };
 
-const statusAccentDotStyle: CSSProperties = {
-  width: "9px",
-  height: "9px",
-  borderRadius: "999px",
-  background: "var(--parapost-accent-2)",
-  boxShadow: "0 0 16px var(--parapost-accent-glow)",
-  flexShrink: 0,
+const listCardStyle: CSSProperties = {
+  marginTop: 16,
+  border: "1px solid rgba(255,255,255,0.10)",
+  background: "rgba(10,12,18,0.92)",
+  borderRadius: 26,
+  padding: 14,
 };
 
-const controlRowStyle: CSSProperties = {
+const listHeaderStyle: CSSProperties = {
+  flexWrap: "wrap",
   display: "flex",
   alignItems: "center",
   justifyContent: "space-between",
-  gap: "12px",
+  gap: 12,
+  padding: "8px 8px 14px",
+  color: "#f8fafc",
+  fontWeight: 950,
+};
+
+const helperTextStyle: CSSProperties = {
+  color: "#9ca3af",
+  fontSize: 12,
+  fontWeight: 700,
+};
+
+const rowsStyle: CSSProperties = {
+  display: "grid",
+  gap: 10,
+};
+
+const rowStyle: CSSProperties = {
   flexWrap: "wrap",
-  marginBottom: "16px",
-};
-
-const statsGridStyle: CSSProperties = {
-  display: "grid",
-  gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))",
-  gap: "12px",
-  marginBottom: "16px",
-};
-
-const statCardStyle: CSSProperties = {
-  border: "1px solid var(--parapost-accent-border)",
-  borderRadius: "22px",
-  padding: "14px",
-  background: "rgba(255,255,255,0.045)",
-  boxShadow: "inset 0 1px 0 rgba(255,255,255,0.04)",
-};
-
-const statLabelStyle: CSSProperties = {
-  display: "block",
-  color: "#94a3b8",
-  fontSize: "11px",
-  fontWeight: 950,
-  letterSpacing: "0.12em",
-  textTransform: "uppercase",
-  marginBottom: "8px",
-};
-
-const statValueStyle: CSSProperties = {
-  display: "block",
-  color: "#ffffff",
-  fontSize: "28px",
-  fontWeight: 950,
-  lineHeight: 1,
-};
-
-const friendsGridStyle: CSSProperties = {
-  display: "grid",
-  gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
-  gap: "14px",
-};
-
-const friendCardStyle: CSSProperties = {
-  background:
-    "linear-gradient(135deg, rgba(255,255,255,0.065), var(--parapost-accent-muted-bg), rgba(255,255,255,0.035))",
-  border: "1px solid var(--parapost-accent-border)",
-  borderRadius: "26px",
-  padding: "16px",
-  boxShadow: "0 16px 36px rgba(0,0,0,0.28)",
-};
-
-const friendTopStyle: CSSProperties = {
   display: "flex",
-  alignItems: "flex-start",
-  gap: "12px",
-  marginBottom: "14px",
+  alignItems: "center",
+  justifyContent: "space-between",
+  gap: 12,
+  minWidth: 0,
+  minHeight: 66,
+  overflow: "visible",
+  border: "1px solid rgba(255,255,255,0.08)",
+  background: "rgba(255,255,255,0.045)",
+  borderRadius: 20,
+  padding: "10px 12px",
+};
+
+const profileLinkStyle: CSSProperties = {
+  flex: "1 1 160px",
+  display: "flex",
+  alignItems: "center",
+  gap: 12,
+  minWidth: 0,
+  overflow: "hidden",
+  color: "#fff",
+  textDecoration: "none",
 };
 
 const avatarShellStyle: CSSProperties = {
-  position: "relative",
-  width: "62px",
-  height: "62px",
-  borderRadius: "999px",
+  width: 46,
+  height: 46,
+  minWidth: 46,
+  maxWidth: 46,
+  flex: "0 0 46px",
+  alignSelf: "center",
+  borderRadius: 999,
   display: "grid",
   placeItems: "center",
-  textDecoration: "none",
-  flexShrink: 0,
   overflow: "visible",
-  background: "linear-gradient(135deg, var(--parapost-accent-1), var(--parapost-accent-2), var(--parapost-accent-3))",
-  boxShadow: "0 0 0 1px var(--parapost-accent-active-border), 0 0 22px var(--parapost-accent-glow)",
+  boxSizing: "border-box",
+  background: "linear-gradient(135deg, var(--parapost-accent-1), var(--parapost-accent-2))",
+  boxShadow: "0 0 12px var(--parapost-accent-glow)",
+  lineHeight: 0,
 };
 
 const avatarCropStyle: CSSProperties = {
-  width: "56px",
-  height: "56px",
-  borderRadius: "999px",
+  width: 40,
+  height: 40,
+  minWidth: 40,
+  maxWidth: 40,
+  minHeight: 40,
+  maxHeight: 40,
+  borderRadius: 999,
   overflow: "hidden",
+  display: "block",
+  background: "#07090d",
+  border: "2px solid #07090d",
+  boxSizing: "border-box",
+  flex: "0 0 40px",
+  lineHeight: 0,
+};
+
+const avatarFallbackStyle: CSSProperties = {
+  width: "100%",
+  height: "100%",
+  borderRadius: 999,
   display: "grid",
   placeItems: "center",
-  border: "2px solid #07090d",
-  background: "#0b0f17",
+  background: "rgba(7,9,13,0.92)",
+  color: "#fff",
+  fontWeight: 950,
+  fontSize: 14,
+  lineHeight: 1,
+};
+
+const nameStyle: CSSProperties = {
+  display: "block",
+  color: "#fff",
+  fontSize: 15,
+  lineHeight: 1.2,
+};
+
+const usernameStyle: CSSProperties = {
+  display: "block",
+  color: "#9ca3af",
+  marginTop: 3,
+  fontSize: 12,
+  fontWeight: 750,
+};
+
+const bioStyle: CSSProperties = {
+  display: "block",
+  overflow: "hidden",
+  textOverflow: "ellipsis",
+  whiteSpace: "nowrap",
+  color: "#cbd5e1",
+  marginTop: 5,
+  fontSize: 12,
+  lineHeight: 1.35,
+};
+
+const removeButtonStyle: CSSProperties = {
+  alignItems: "center",
+  display: "inline-flex",
+  minHeight: 44,
+  flex: "0 0 auto",
+  border: "1px solid rgba(248,113,113,0.30)",
+  background: "rgba(127,29,29,0.28)",
+  color: "#fecaca",
+  borderRadius: 999,
+  padding: "9px 12px",
+  fontSize: 12,
+  fontWeight: 900,
+  cursor: "pointer",
+  whiteSpace: "nowrap",
+};
+
+const emptyStyle: CSSProperties = {
+  color: "#9ca3af",
+  textAlign: "center",
+  padding: "34px 14px",
+  fontWeight: 750,
 };
 
 const avatarImageStyle: CSSProperties = {
@@ -940,18 +748,6 @@ const avatarImageStyle: CSSProperties = {
   borderRadius: "999px",
 };
 
-const avatarFallbackStyle: CSSProperties = {
-  width: "100%",
-  height: "100%",
-  borderRadius: "999px",
-  background: "linear-gradient(135deg, var(--parapost-accent-1), #111827)",
-  color: "#f9fafb",
-  display: "grid",
-  placeItems: "center",
-  fontWeight: 950,
-  fontSize: "20px",
-};
-
 const onlineDotStyle: CSSProperties = {
   position: "absolute",
   bottom: "3px",
@@ -965,157 +761,59 @@ const onlineDotStyle: CSSProperties = {
   zIndex: 3,
 };
 
-const friendInfoStyle: CSSProperties = {
-  minWidth: 0,
-  flex: 1,
-};
-
-const friendNameStyle: CSSProperties = {
-  color: "#f9fafb",
-  textDecoration: "none",
-  fontWeight: 950,
-  fontSize: "17px",
-  display: "inline-block",
-  marginBottom: "4px",
-};
-
-const friendUsernameStyle: CSSProperties = {
-  color: "var(--parapost-accent-text)",
-  fontSize: "13px",
-  marginBottom: "6px",
-  fontWeight: 750,
-};
-
-const friendSinceStyle: CSSProperties = {
-  color: "#d1d5db",
-  fontSize: "14px",
-};
-
-const friendActionsStyle: CSSProperties = {
-  display: "flex",
-  gap: "10px",
-  flexWrap: "wrap",
-};
-
-const secondaryLinkStyle: CSSProperties = {
-  display: "inline-flex",
-  alignItems: "center",
-  justifyContent: "center",
-  minHeight: "42px",
-  padding: "0 16px",
-  borderRadius: "999px",
-  textDecoration: "none",
-  color: "#f9fafb",
-  background: "rgba(255,255,255,0.06)",
-  border: "1px solid var(--parapost-accent-border)",
-  fontWeight: 850,
-  touchAction: "manipulation",
-  WebkitTapHighlightColor: "transparent",
-};
-
-const primaryLinkStyle: CSSProperties = {
-  display: "inline-flex",
-  alignItems: "center",
-  justifyContent: "center",
-  minHeight: "44px",
-  padding: "0 18px",
-  borderRadius: "999px",
-  textDecoration: "none",
-  color: "var(--parapost-accent-button-text)",
-  background:
-    "linear-gradient(135deg, var(--parapost-accent-1), var(--parapost-accent-2), var(--parapost-accent-3))",
-  border: "1px solid var(--parapost-accent-active-border)",
-  fontWeight: 950,
-  boxShadow: "0 12px 26px var(--parapost-accent-glow)",
-  touchAction: "manipulation",
-  WebkitTapHighlightColor: "transparent",
-};
-
-const countPillStyle: CSSProperties = {
-  display: "inline-flex",
-  alignItems: "center",
-  justifyContent: "center",
-  minHeight: "42px",
-  padding: "0 14px",
-  borderRadius: "999px",
-  color: "#f9fafb",
-  background: "rgba(255,255,255,0.055)",
-  border: "1px solid var(--parapost-accent-border)",
-  fontWeight: 850,
-  fontSize: "14px",
-};
-
-const onlinePillStyle: CSSProperties = {
-  display: "inline-flex",
-  alignItems: "center",
-  justifyContent: "center",
-  minHeight: "42px",
-  padding: "0 14px",
-  borderRadius: "999px",
-  color: "#86efac",
-  background: "rgba(34,197,94,0.10)",
-  border: "1px solid rgba(34,197,94,0.24)",
-  fontWeight: 850,
-  fontSize: "14px",
-};
-
-const searchInputStyle: CSSProperties = {
+const searchStyle: CSSProperties = {
   width: "100%",
-  maxWidth: "min(460px, 100%)",
-  minHeight: "46px",
-  borderRadius: "18px",
-  background: "rgba(255,255,255,0.055)",
-  border: "1px solid var(--parapost-accent-border)",
+  minWidth: 0,
+  minHeight: 44,
+  boxSizing: "border-box",
+  borderRadius: 12,
+  border: "1px solid rgba(255,255,255,0.12)",
+  background: "rgba(255,255,255,0.045)",
   color: "#f9fafb",
-  padding: "0 14px",
-  boxShadow: "inset 0 1px 0 rgba(255,255,255,0.04)",
-  outline: "none",
+  fontSize: 16,
+  padding: "10px 12px",
+  marginBottom: 12,
 };
 
-const dangerButtonStyle: CSSProperties = {
-  minHeight: "44px",
-  borderRadius: "999px",
-  padding: "0 18px",
-  border: "1px solid rgba(248,113,113,0.25)",
-  background: "rgba(248,113,113,0.10)",
-  color: "#fecaca",
-  fontWeight: 850,
-  cursor: "pointer",
-  touchAction: "manipulation",
-  WebkitTapHighlightColor: "transparent",
-};
-
-const emptyStateStyle: CSSProperties = {
-  border: "1px solid var(--parapost-accent-border)",
-  borderRadius: "26px",
-  padding: "26px",
-  background: "rgba(255,255,255,0.035)",
-  textAlign: "center",
-};
-
-const emptyIconStyle: CSSProperties = {
-  width: "60px",
-  height: "60px",
-  borderRadius: "22px",
+const statsStyle: CSSProperties = {
   display: "grid",
-  placeItems: "center",
-  margin: "0 auto 12px",
-  background: "var(--parapost-accent-muted-bg)",
-  border: "1px solid var(--parapost-accent-border)",
-  boxShadow: "0 0 22px var(--parapost-accent-glow)",
-  fontSize: "24px",
+  gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
+  gap: 8,
+  marginBottom: 14,
 };
 
-const emptyTitleStyle: CSSProperties = {
-  margin: "0 0 8px",
-  color: "#ffffff",
-  fontSize: "22px",
-  fontWeight: 950,
-  letterSpacing: "-0.03em",
+const statStyle: CSSProperties = {
+  minWidth: 0,
+  border: "1px solid rgba(255,255,255,0.10)",
+  borderRadius: 12,
+  background: "rgba(255,255,255,0.035)",
+  padding: "10px",
 };
 
-const emptyTextStyle: CSSProperties = {
-  margin: 0,
+const statLabelStyle: CSSProperties = {
+  display: "block",
+  fontSize: 11,
   color: "#9ca3af",
-  lineHeight: 1.6,
+  fontWeight: 650,
+  lineHeight: 1.4,
+  marginBottom: 6,
+  overflowWrap: "anywhere",
+};
+
+const statNumberStyle: CSSProperties = {
+  display: "block",
+  color: "#fff",
+  fontSize: 22,
+  fontWeight: 800,
+  lineHeight: 1.2,
+};
+
+const statusStyle: CSSProperties = {
+  marginBottom: 12,
+  padding: "10px 12px",
+  borderRadius: 12,
+  border: "1px solid rgba(34,197,94,0.24)",
+  background: "rgba(34,197,94,0.08)",
+  color: "#86efac",
+  fontSize: 14,
 };
