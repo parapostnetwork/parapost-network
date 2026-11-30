@@ -1957,3 +1957,254 @@ html body .friends-page-root .friends-top-actions > * {
     font-size: 14px !important;
   }
 }
+
+/* PARAPOST APPROVED CONTROL CENTRE DESIGN */
+
+html body .modern-control-centre[data-section="main"]
+.pp-menu-main {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: 540px;
+  min-width: 0;
+  margin: 0 auto;
+  padding: 14px 0 20px;
+  box-sizing: border-box;
+}
+
+/* Profile card */
+
+html body .modern-control-centre .pp-menu-profile-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 70px;
+  padding: 12px;
+  border-radius: 14px;
+  background: #211b31;
+  border: 1px solid rgba(190,164,239,.14);
+  color: #f5f1fb;
+  text-decoration: none;
+  box-sizing: border-box;
+}
+
+html body .modern-control-centre .pp-menu-profile-avatar {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  border-radius: 50%;
+}
+
+html body .modern-control-centre .pp-menu-profile-avatar img {
+  object-fit: cover;
+  object-position: center;
+}
+
+html body .modern-control-centre .pp-menu-profile-copy {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  gap: 3px;
+}
+
+html body .modern-control-centre .pp-menu-profile-copy strong {
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+html body .modern-control-centre
+.pp-menu-profile-copy > span {
+  color: #b4adbf;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+html body .modern-control-centre .pp-menu-profile-link > svg {
+  flex-shrink: 0;
+  color: #a9a1b9;
+  display: block;
+}
+
+/* Section labels */
+
+html body .modern-control-centre .pp-menu-section {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+}
+
+html body .modern-control-centre .pp-menu-heading {
+  font-size: 11px !important;
+  font-weight: 650 !important;
+  letter-spacing: .09em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: #aca7bb;
+  margin: 0 !important;
+  padding: 0 2px !important;
+}
+
+/* Community: four tiles in two columns */
+
+html body .modern-control-centre .pp-menu-community-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 8px;
+}
+
+html body .modern-control-centre[data-section="main"]
+.pp-menu-community-grid > .modern-menu-row {
+  position: relative;
+  display: flex !important;
+  align-items: flex-start !important;
+  justify-content: flex-start !important;
+  min-height: 76px !important;
+  padding: 12px !important;
+  border-radius: 13px !important;
+  background: #1c1e28 !important;
+  border: 1px solid rgba(255,255,255,.07) !important;
+}
+
+html body .modern-control-centre[data-section="main"]
+.pp-menu-community-grid .modern-menu-label {
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: flex-start !important;
+  gap: 8px !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+}
+
+html body .modern-control-centre
+.pp-menu-community-grid .modern-menu-chevron {
+  display: none !important;
+}
+
+html body .modern-control-centre
+.pp-menu-community-grid > .modern-menu-row
+> span:last-child:not(.modern-menu-label) {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+
+/* Explore & Create: one shared panel */
+
+html body .modern-control-centre .pp-menu-group {
+  display: flex;
+  flex-direction: column;
+  background: #1c1e28;
+  border: 1px solid rgba(255,255,255,.07);
+  border-radius: 13px;
+  padding: 2px 12px;
+  box-sizing: border-box;
+}
+
+html body .modern-control-centre[data-section="main"]
+.pp-menu-group > .modern-menu-row {
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid rgba(255,255,255,.075) !important;
+  border-radius: 0 !important;
+  min-height: 48px !important;
+  padding: 7px 0 !important;
+  align-items: center !important;
+}
+
+html body .modern-control-centre[data-section="main"]
+.pp-menu-group > .modern-menu-row:last-child {
+  border-bottom: none !important;
+}
+
+html body .modern-control-centre[data-section="main"]
+.pp-menu-group .modern-menu-label,
+html body .modern-control-centre[data-section="main"]
+.pp-menu-preferences .modern-menu-label {
+  font-size: 14px !important;
+  font-weight: 550 !important;
+}
+
+/* Settings & Support */
+
+html body .modern-control-centre[data-section="main"]
+.pp-menu-preferences > .modern-menu-row {
+  min-height: 52px !important;
+  background: #1c1e28 !important;
+  border-radius: 13px !important;
+  align-items: center !important;
+}
+
+/* Log out: separated from regular navigation */
+
+html body .modern-control-centre .pp-menu-logout {
+  border-top: 1px solid rgba(255,255,255,.09);
+  padding-top: 8px;
+}
+
+html body .modern-control-centre[data-section="main"]
+.pp-menu-logout > .modern-menu-row {
+  justify-content: flex-start !important;
+  background: transparent !important;
+  border: none !important;
+  min-height: 44px !important;
+  padding: 8px 4px !important;
+  color: #ed9daa !important;
+}
+
+/* Icons and arrow alignment */
+
+html body .modern-control-centre[data-section="main"]
+.pp-menu-main .modern-menu-icon {
+  display: grid !important;
+  place-items: center !important;
+  width: 30px !important;
+  height: 30px !important;
+  flex: 0 0 30px !important;
+  border-radius: 8px !important;
+}
+
+html body .modern-control-centre[data-section="main"]
+.pp-menu-main .modern-menu-chevron {
+  align-self: center !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin: 0 !important;
+  transform: none !important;
+}
+
+html body .modern-control-centre .pp-menu-profile-link:focus-visible {
+  outline: 2px solid #b99ae7;
+  outline-offset: 2px;
+}
+
+/* Keep the same arrangement on larger screens */
+
+@media (min-width: 701px) {
+  html body .modern-control-centre[data-section="main"]
+  .pp-menu-main {
+    max-width: 540px;
+    padding-top: 20px;
+    gap: 18px;
+  }
+}
+
+@media (max-width: 360px) {
+  html body .modern-control-centre[data-section="main"]
+  .pp-menu-main {
+    gap: 12px;
+  }
+
+  html body .modern-control-centre[data-section="main"]
+  .pp-menu-community-grid > .modern-menu-row {
+    padding: 10px !important;
+  }
+}

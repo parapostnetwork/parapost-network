@@ -15780,22 +15780,73 @@ function MobileDashboardMenuDrawer({
 
         <div ref={menuScrollRef} className="dashboard-mobile-menu-scroll-area" style={mobileMenuScrollAreaStyle}>
         {activeSection === "main" ? (
-          <div className="modern-menu-list" style={mobileMenuListWrapStyle}>
-            <div className="modern-menu-section" style={mobileMenuSectionHeadingStyle}>Dashboard Extras</div>
-            <MobileMenuLink returnMenu={activeSection} href="/friends" label="Friends" badge={pendingFriendRequestCount || undefined} />
-            <MobileMenuLink returnMenu={activeSection} href={currentUserId ? `/profile/${currentUserId}/followers` : "/dashboard"} label="Followers" />
-            <MobileMenuLink returnMenu={activeSection} href={currentUserId ? `/profile/${currentUserId}/following` : "/dashboard"} label="Following" />
-            {groupsNavigationEnabled() ? <MobileMenuLink href="/groups" label="Groups" /> : <MobileMenuMutedRow label="Groups" />}
-            <MobileMenuButton label="Discover" onClick={() => setActiveSection("discover")} />
-            <MobileMenuButton label="Parapost Hub" onClick={() => setActiveSection("hub")} />
-            <MobileMenuButton label="Creator Tools" onClick={() => setActiveSection("creator")} />
-            <MobileMenuButton label="Ads & Sponsors" onClick={() => setActiveSection("ads")} />
-            <MobileMenuButton label="Settings & Support" onClick={() => setActiveSection("settings")} />
-            <MobileMenuInfoCardText text="Quick access to extra dashboard areas without crowding the main mobile feed." />
-            <div style={mobileMenuDividerStyle} />
-            <MobileMenuLogoutButton label="Log out" onClick={handleLogout} />
-          </div>
-        ) : null}
+  <div className="pp-menu-main">
+
+    {currentUserId ? (
+      <Link
+        href={`/profile/${currentUserId}`}
+        onClick={onClose}
+        className="pp-menu-profile-link"
+      >
+        <span className="pp-menu-profile-avatar">
+          {currentProfile ? (
+            <Avatar profile={currentProfile} size={44} />
+          ) : (
+            <MobileControlCentreIcon label="Your Account" />
+          )}
+        </span>
+
+        <span className="pp-menu-profile-copy">
+          <strong>
+            {currentProfile?.full_name ||
+             currentProfile?.username ||
+             "Your profile"}
+          </strong>
+          <span>View your profile</span>
+        </span>
+
+        <svg aria-hidden="true" width="18" height="18"
+          viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" strokeWidth="2"
+          strokeLinecap="round" strokeLinejoin="round">
+          <path d="m9 18 6-6-6-6" />
+        </svg>
+      </Link>
+    ) : null}
+
+    <section className="pp-menu-section">
+      <h3 className="pp-menu-heading">Your Community</h3>
+      <div className="pp-menu-community-grid">
+        <MobileMenuLink returnMenu={activeSection} href="/friends" label="Friends" badge={pendingFriendRequestCount || undefined} />
+        <MobileMenuLink returnMenu={activeSection} href={currentUserId ? `/profile/${currentUserId}/followers` : "/dashboard"} label="Followers" />
+        <MobileMenuLink returnMenu={activeSection} href={currentUserId ? `/profile/${currentUserId}/following` : "/dashboard"} label="Following" />
+        {groupsNavigationEnabled() ? <MobileMenuLink href="/groups" label="Groups" /> : <MobileMenuMutedRow label="Groups" />}
+      </div>
+    </section>
+
+    <section className="pp-menu-section">
+      <h3 className="pp-menu-heading">Explore &amp; Create</h3>
+      <div className="pp-menu-group">
+        <MobileMenuButton label="Discover" onClick={() => setActiveSection("discover")} />
+        <MobileMenuButton label="Parapost Hub" onClick={() => setActiveSection("hub")} />
+        <MobileMenuButton label="Creator Tools" onClick={() => setActiveSection("creator")} />
+        <MobileMenuButton label="Ads & Sponsors" onClick={() => setActiveSection("ads")} />
+      </div>
+    </section>
+
+    <section className="pp-menu-section">
+      <h3 className="pp-menu-heading">Preferences</h3>
+      <div className="pp-menu-preferences">
+        <MobileMenuButton label="Settings & Support" onClick={() => setActiveSection("settings")} />
+      </div>
+    </section>
+
+    <div className="pp-menu-logout">
+      <MobileMenuLogoutButton label="Log out" onClick={handleLogout} />
+    </div>
+
+  </div>
+) : null}
 
         {activeSection === "discover" ? (
           <div className="modern-menu-list" style={mobileMenuListWrapStyle}>
