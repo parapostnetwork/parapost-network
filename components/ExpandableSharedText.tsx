@@ -91,12 +91,12 @@ export default function ExpandableSharedText({
         <button
           type="button"
           aria-expanded={expanded}
+          className="parapost-expandable-post-toggle"
           aria-controls={descriptionId}
           onClick={() => setExpanded(value => !value)}
           style={{
             border: 0,
             background: "transparent",
-            color: "var(--parapost-accent-readable-text, #c4b5fd)",
             padding: "4px 0 8px",
             fontSize: 13,
             fontWeight: 900,
