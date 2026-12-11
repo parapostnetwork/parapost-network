@@ -103,7 +103,7 @@ export default function ExpandableSharedText({
             cursor: "pointer",
           }}
         >
-          {expanded ? "Show less" : "More"}
+          {expanded ? "Less" : "More"}
         </button>
       )}
     </>
