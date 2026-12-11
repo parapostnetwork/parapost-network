@@ -9,6 +9,7 @@ import SharedGroupPromotionCard from './SharedGroupPromotionCard';
 import type {GroupPromotion} from '@/lib/groups/sharing';
 import GroupPostMedia from './GroupPostMedia';
 import SharedGroupPostEngagement from './SharedGroupPostEngagement';
+import ExpandableSharedText from '@/components/ExpandableSharedText';
 import SharedGroupDeleteMenu from './SharedGroupDeleteMenu';
 import styles from './groupPosting.module.css';
 
@@ -69,7 +70,7 @@ function OriginalGroupPostCard({ share, sharerName, authorName }: {
           {author ? profileName(author) : authorName || 'Original author'}
         </Link><time dateTime={share.original_created_at}>{new Date(share.original_created_at).toLocaleString()}</time></div>
       </div>
-      {share.original_content && <p style={postContentStyle}>{share.original_content}</p>}
+      {share.original_content && <ExpandableSharedText text={share.original_content} style={postContentStyle} />}
       <GroupPostMedia groupId={share.group_id} postId={share.post_id} media={share.media ?? []} />
       <p className={styles.sharedContext}><Link href={`/groups/${share.group_id}`}>View discussion in {share.group_name}</Link></p>
     </div>
